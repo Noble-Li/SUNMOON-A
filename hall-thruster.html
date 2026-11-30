@@ -396,15 +396,7 @@ body { -webkit-user-select: none; user-select: none; }
           <span><span class="k">右键拖拽</span> 平移</span>
           <span><span class="k">单击部件</span> 拆解 / 收起</span>
         </div>
-        <div class="titleblock" aria-hidden="true">
-          <div class="tb-name"><span class="tb-l">图名</span>SMH-20K 霍尔电推进系统 · 装配示意</div>
-          <div class="tb-grid">
-            <span class="tb-l">图号</span><span class="tb-v tb-no">SMH-20K-00</span>
-            <span class="tb-l">比例</span><span class="tb-v">1:50</span>
-            <span class="tb-l">单位</span><span class="tb-v">mm</span>
-            <span class="tb-l">投影</span><span class="tb-v">第一角法</span>
-          </div>
-        </div>
+
       </div>
     </section>
     <section class="col col-right">
@@ -1256,24 +1248,33 @@ addPart('thrInnerPole', (function () {
 /* 7 外励磁线圈 */
 addPart('thrCoilOuter', (function () {
   var g = new THREE.Group();
-  var copper = metal(0xC87A3C, 0.3, 0.88);
+  var copper = metal(0xC87A3C, 0.32, 0.86);
+  var dark = metal(0x2A333F, 0.55, 0.65);
+  var zc = -0.30;
+  /* 中间一只大线圈：绕推力器轴线（Z）多层绕包 */
   for (var i = 0; i < 5; i++) {
-    var t = torusX(0, 0.98, 0.055, copper);
-    t.position.z = -0.05 - i * 0.13;
-    g.add(t);
+    g.add(ringZ(0.98, 0.055, zc - i * 0.13, copper));
   }
-  g.add(ringAnn(0.90, 1.10, 0.62, -0.40, metal(0x1B2530, 0.6, 0.7), 64));
+  g.add(ringAnn(0.90, 1.10, 0.66, zc - 0.26, dark));
+  /* 四个拐角各一只小线圈 */
+  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) {
+    var x = c[0] * 0.76, y = c[1] * 0.76;
+    for (var k = 0; k < 4; k++) {
+      var t = new THREE.Mesh(new THREE.TorusGeometry(0.235, 0.046, 10, 40), copper);
+      t.position.set(x, y, zc - k * 0.105);
+      g.add(t);
+    }
+    g.add(cylAt(0.068, 0.46, dark, x, y, zc - 0.20, 'z'));
+  });
   return g;
 })()).labelOffset.set(2.00, 0.30, -0.60);
 
 /* 8 内励磁线圈 */
 addPart('thrCoilInner', (function () {
   var g = new THREE.Group();
-  var copper = metal(0xC87A3C, 0.3, 0.88);
+  var copper = metal(0xC87A3C, 0.32, 0.86);
   for (var i = 0; i < 7; i++) {
-    var t = torusX(0, 0.32, 0.048, copper);
-    t.position.z = -0.10 - i * 0.11;
-    g.add(t);
+    g.add(ringZ(0.32, 0.048, -0.10 - i * 0.11, copper));
   }
   return g;
 })()).labelOffset.set(-0.30, -1.20, -1.15);
@@ -1520,7 +1521,7 @@ function sGroup() { var g = new THREE.Group(); g.position.copy(SUP.pos); return 
 addPart('supPlate', (function () {
   var g = sGroup();
   var m = metal(0x3F4956, 0.52, 0.78);
-  g.add(boxAt(SUP.W, 0.12, SUP.D, m, 0, -0.06, 0));
+  g.add(boxAt(SUP.W, 0.12, SUP.D, m, 0, 0.06, 0));
   var trim = metal(0x76828F, 0.44, 0.86);
   g.add(boxAt(SUP.W, 0.14, 0.10, trim, 0, 0.01, SUP.D / 2 - 0.05));
   g.add(boxAt(SUP.W, 0.14, 0.10, trim, 0, 0.01, -SUP.D / 2 + 0.05));
@@ -2223,8 +2224,13 @@ function onPointerMove(e) {
   }
   spin = false;
   document.getElementById('btnSpin').setAttribute('aria-pressed', 'false');
-  want.yaw -= dx * 0.0062;
-  want.pitch = clamp(want.pitch + dy * 0.0052, -1.32, 1.32);
+  var dyaw = -dx * 0.0062;
+  var dpitch = dy * 0.0052;
+  want.yaw += dyaw;
+  want.pitch = clamp(want.pitch + dpitch, -1.32, 1.32);
+  spinVel.yaw = dyaw;
+  spinVel.pitch = dpitch;
+  lastMoveAt = performance.now();
 }
 
 function onPointerUp(e) {
@@ -2664,6 +2670,8 @@ function easeInOut(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 -
 
 /* === 主循环 === */
 var tmpVec = new THREE.Vector3();
+var spinVel = { yaw: 0, pitch: 0 };
+var lastMoveAt = 0;
 var animTick = 0;
 var lastTime = performance.now();
 var triReported = false;
@@ -2686,7 +2694,17 @@ function frame() {
     if (animating) want.dist = fitDistFor(want.yaw, want.pitch) * 1.05;
   }
 
-  if (spin) want.yaw += dt * 0.16;
+  if (spin) {
+    want.yaw += dt * 0.16;
+  } else if (!dragging && performance.now() - lastMoveAt > 45 &&
+             (Math.abs(spinVel.yaw) > 1e-5 || Math.abs(spinVel.pitch) > 1e-5)) {
+    /* 松手后的惯性：按帧叠加剩余角速度并指数衰减，避免"戛然而止" */
+    var decay = Math.pow(0.015, dt);
+    spinVel.yaw *= decay;
+    spinVel.pitch *= decay;
+    want.yaw += spinVel.yaw;
+    want.pitch = clamp(want.pitch + spinVel.pitch, -1.32, 1.32);
+  }
 
   // 深空：星空极缓慢自转 + 亮星闪烁
   if (typeof sky !== 'undefined') {
@@ -2722,12 +2740,12 @@ function frame() {
 
     var glowTarget = p.selected ? 1 : (p.hover ? 0.45 : 0);
     p.glow += (glowTarget - p.glow) * k;
-    if (p.sprite) p.sprite.material.opacity = 0.30 * p.glow;
+    if (p.sprite) p.sprite.material.opacity = 0.46 * p.glow;
     for (var i = 0; i < p.materials.length; i++) {
       var m = p.materials[i];
       if (!m.emissive) continue;
-      m.emissive.setHex(p.selected ? 0xE8AE6C : 0x86B7D8);
-      m.emissiveIntensity = 0.20 * p.glow;
+      m.emissive.setHex(0x000000);
+      m.emissiveIntensity = 0;
     }
   });
 
