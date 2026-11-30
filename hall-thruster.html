@@ -1399,6 +1399,52 @@ addPart('ppuBody', (function () {
   });
   g.add(boxAt(PPU.W, 0.06, PPU.WALL, pAluD, 0, PPU.BASE + PPU_H - 0.03, PPU.D / 2 - PPU.WALL / 2));
   g.add(boxAt(PPU.W, 0.06, PPU.WALL, pAluD, 0, PPU.BASE + PPU_H - 0.03, -PPU.D / 2 + PPU.WALL / 2));
+
+  /* 前脸铭牌：让机箱读成一台有型号的设备，而不是一只方箱 */
+  (function nameplate() {
+    var cv = document.createElement('canvas');
+    cv.width = 512; cv.height = 148;
+    var x = cv.getContext('2d');
+    x.fillStyle = '#151A20'; x.fillRect(0, 0, 512, 148);
+    x.strokeStyle = 'rgba(198,210,220,0.5)'; x.lineWidth = 3;
+    x.strokeRect(7, 7, 498, 134);
+    x.strokeStyle = 'rgba(198,210,220,0.22)'; x.lineWidth = 2;
+    x.beginPath(); x.moveTo(16, 92); x.lineTo(496, 92); x.stroke();
+    x.fillStyle = 'rgba(230,238,246,0.97)';
+    x.font = '700 46px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.textAlign = 'left'; x.textBaseline = 'alphabetic';
+    x.fillText('PPU-20K', 26, 74);
+    x.fillStyle = 'rgba(150,196,226,0.92)';
+    x.font = '600 25px "Microsoft YaHei","PingFang SC",sans-serif';
+    x.fillText('电源处理与控制单元', 26, 126);
+    x.textAlign = 'right';
+    x.fillStyle = 'rgba(230,238,246,0.85)';
+    x.font = '600 24px "Cascadia Mono",Consolas,monospace';
+    x.fillText('600 W', 486, 66);
+    x.fillStyle = 'rgba(150,196,226,0.85)';
+    x.font = '600 21px "Cascadia Mono",Consolas,monospace';
+    x.fillText('28 V · 1:50', 486, 126);
+    var tex = new THREE.CanvasTexture(cv);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    var pl = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.58, 0.46),
+      new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+    );
+    pl.position.set(0.34, PPU.BASE + 0.42, PPU.D / 2 + 0.006);
+    g.add(pl);
+  })();
+
+  /* 侧墙电缆接头（朝推力器那一面，三处格兰头） */
+  (function glands() {
+    var nut = metal(0x8D98A4, 0.4, 0.9);
+    var cap = metal(0x2E3946, 0.55, 0.4);
+    [-1.05, -0.05, 0.95].forEach(function (z) {
+      g.add(cylAt(0.135, 0.10, nut, PPU.W / 2 + 0.03, PPU.BASE + 0.42, z, 'x'));
+      g.add(cylAt(0.09, 0.13, cap, PPU.W / 2 + 0.10, PPU.BASE + 0.42, z, 'x'));
+    });
+  })();
+
   return g;
 })()).labelOffset.set(-2.85, 0.35, 0);
 
@@ -1597,8 +1643,8 @@ addPart('sysRack', (function () {
     g.add(cylAt(0.22, 0.20, foot, PCX + c[0] * 5.75, RACK_TOP - 0.32, PCZ + c[1] * 3.20, 'y'));
   });
   /* 推力器安装座（随推力器一起移到中前方） */
-  g.add(boxAt(2.10, 0.42, 1.20, metal(0x505A66, 0.58, 0.55), 0.10, RACK_TOP + 0.21, 0.05));
-  g.add(boxAt(1.70, 0.09, 0.90, metal(0x8A9299, 0.45, 0.85), 0.10, RACK_TOP + 0.465, 0.05));
+  g.add(boxAt(2.10, 0.42, 1.20, metal(0x505A66, 0.58, 0.55), 0.10, RACK_TOP + 0.21, -0.12));
+  g.add(boxAt(1.70, 0.09, 0.90, metal(0x8A9299, 0.45, 0.85), 0.10, RACK_TOP + 0.465, -0.12));
   /* 走线/走管夹 */
   g.add(boxAt(0.30, 0.18, 0.30, metal(0x8A9299, 0.45, 0.85), 0.60, RACK_TOP + 0.09, -1.55));
   g.add(boxAt(0.30, 0.18, 0.30, metal(0x8A9299, 0.45, 0.85), 2.60, RACK_TOP + 0.09, -2.90));
@@ -1644,10 +1690,29 @@ addPart('sysRack', (function () {
   g.add(tube([[1.96, -1.00, -0.75], [1.62, -0.92, -0.58], [0.86, -0.62, -0.34], [0.36, -0.10, -0.28], [0.14, 0.40, -0.32]], 0.088));
   g.add(tube([[2.18, -1.10, -0.62], [1.90, -1.16, -0.42], [1.10, -1.02, -0.30], [0.40, -0.72, -0.34], [0.18, -0.30, -0.42], [0.12, 0.10, -0.46]], 0.070));
 
+  /* 电缆槽：沿 PPU 与推力器之间的通道纵铺一条 U 形走线槽，把散线收成整机走线 */
+  (function cableTray() {
+    var trA = metal(0x707B87, 0.42, 0.66);
+    var trB = metal(0x4E5864, 0.55, 0.50);
+    var z1 = -3.30, z2 = -0.58, cz2 = (z1 + z2) / 2, len = z2 - z1;
+    var xc = -1.62, w = 0.44, hw = 0.140;
+    g.add(boxAt(w, 0.04, len, trB, xc, RACK_TOP + 0.05, cz2));
+    [1, -1].forEach(function (s) {
+      g.add(boxAt(0.03, hw, len, trA, xc + s * (w / 2 - 0.015), RACK_TOP + 0.05 + hw / 2, cz2));
+    });
+    for (var bz = z1 + 0.45; bz < z2 - 0.08; bz += 1.28) {
+      g.add(boxAt(w + 0.12, 0.11, 0.10, trA, xc, RACK_TOP + 0.015, bz));
+    }
+    g.add(boxAt(w + 0.12, 0.11, 0.10, trA, xc, RACK_TOP + 0.015, z2 - 0.05));
+    /* 槽尾的束线夹：把三根线收进一只卡箍 */
+    g.add(cylAt(0.20, 0.16, trA, xc, RACK_TOP + 0.20, z2 + 0.10, 'z'));
+    g.add(cylAt(0.155, 0.18, metal(0x2E3946, 0.6, 0.3), xc, RACK_TOP + 0.20, z2 + 0.10, 'z'));
+  })();
+
   var cable = metal(0x2B3644, 0.65, 0.3);
-  g.add(tube([[-2.95, -1.05, -1.42], [-2.30, -1.12, -1.30], [-1.50, -1.10, -1.14], [-0.70, -1.02, -0.96], [-0.16, -0.72, -0.70]], 0.115, cable));
-  g.add(tube([[-2.55, -1.02, -1.46], [-2.05, -1.08, -1.34], [-1.40, -1.06, -1.18], [-0.80, -0.98, -1.00], [-0.22, -0.66, -0.76]], 0.095, cable));
-  g.add(tube([[-3.40, -1.04, -1.44], [-2.70, -1.10, -1.28], [-1.90, -1.08, -1.10], [-1.10, -1.00, -0.92], [-0.40, -0.62, -0.66]], 0.085, cable));
+  g.add(tube([[-2.95, -1.14, -1.52], [-2.42, -1.23, -1.72], [-1.95, -1.245, -1.86], [-1.66, -1.245, -1.60], [-1.62, -1.245, -1.05], [-1.30, -1.16, -0.50], [-0.62, -0.80, -0.34], [-0.16, -0.60, -0.52]], 0.110, cable));
+  g.add(tube([[-2.62, -1.12, -1.50], [-2.20, -1.22, -1.66], [-1.86, -1.235, -1.70], [-1.70, -1.235, -1.42], [-1.66, -1.235, -0.92], [-1.34, -1.12, -0.42], [-0.72, -0.74, -0.30], [-0.24, -0.52, -0.44]], 0.092, cable));
+  g.add(tube([[-3.42, -1.14, -1.56], [-2.86, -1.23, -1.76], [-2.30, -1.245, -1.92], [-1.78, -1.245, -1.86], [-1.58, -1.245, -1.36], [-1.52, -1.20, -0.80], [-1.16, -0.98, -0.34], [-0.58, -0.62, -0.24], [-0.14, -0.44, -0.38]], 0.082, cable));
   /* ---- 底板技术标注层：刻度尺、坐标网格、基准符号、编号 ---- */
   (function plateDecal() {
     var CW = 2048, CH = Math.round(CW * PD / PW), S = CW / PW;
@@ -1925,7 +1990,7 @@ addPart('pressureSensor', (function () {
 })()).labelOffset.set(-0.35, -0.90, 0.35);
 
 /* === 装配定位：把推力器组整体移到推力器安装座上方 === */
-var THR_OFFSET = new THREE.Vector3(0.10, 0.44, 0.05);
+var THR_OFFSET = new THREE.Vector3(0.10, 0.44, -0.12);
 ['thrShell', 'thrChannel', 'thrAnode', 'thrOuterPole', 'thrInnerPole',
  'thrCoilOuter', 'thrCoilInner', 'thrMagShield', 'thrFlange', 'plume'].forEach(function (id) {
   for (var i = 0; i < PARTS.length; i++) {
