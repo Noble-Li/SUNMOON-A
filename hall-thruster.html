@@ -1358,9 +1358,9 @@ var PPU = { W: 3.70, D: 3.38, H: 1.62, WALL: 0.06, BASE: 0.10, LID: 0.10 };
 var PPU_H = PPU.H - PPU.BASE - PPU.LID;
 PPU.pos = new THREE.Vector3(-3.95, RACK_TOP_Y, -3.05);
 
-var pAlu   = metal(0x93A0AC, 0.45, 0.85);
-var pAluD  = metal(0x606B77, 0.55, 0.75);
-var pPaint = metal(0x4A5563, 0.44, 0.6);
+var pAlu   = metal(0xB6C2CD, 0.42, 0.88);
+var pAluD  = metal(0x7C8894, 0.52, 0.78);
+var pPaint = metal(0x8D99A6, 0.46, 0.62);
 var pPcb   = metal(0x1C4A38, 0.6, 0.2);
 var pChip  = metal(0x0D1015, 0.6, 0.4);
 var pCopper= metal(0xC08447, 0.32, 0.9);
@@ -1583,11 +1583,11 @@ addPart('supFlow', (function () {
 var RACK_TOP = -1.36;
 addPart('sysRack', (function () {
   var g = new THREE.Group();
-  var plate = metal(0x353D47, 0.92, 0.12);
+  var plate = metal(0x4B5462, 0.74, 0.32);
   /* 底板收到刚好包住三套组件；四周加一圈低边框，把三块框成一台设备 */
-  var PW = 12.60, PD = 8.20, PCX = 0.15, PCZ = -2.15, LIP = 0.14, LIPH = 0.30;
+  var PW = 12.60, PD = 7.40, PCX = 0.15, PCZ = -2.55, LIP = 0.14, LIPH = 0.30;
   g.add(boxAt(PW, 0.24, PD, plate, PCX, RACK_TOP - 0.12, PCZ));
-  var lipM = metal(0x373F4A, 0.42, 0.58);
+  var lipM = metal(0x59636F, 0.42, 0.58);
   g.add(boxAt(PW, LIPH, LIP, lipM, PCX, RACK_TOP + LIPH / 2, PCZ + PD / 2 - LIP / 2));
   g.add(boxAt(PW, LIPH, LIP, lipM, PCX, RACK_TOP + LIPH / 2, PCZ - PD / 2 + LIP / 2));
   g.add(boxAt(LIP, LIPH, PD - LIP * 2, lipM, PCX - PW / 2 + LIP / 2, RACK_TOP + LIPH / 2, PCZ));
@@ -1645,9 +1645,9 @@ addPart('sysRack', (function () {
   g.add(tube([[2.18, -1.10, -0.62], [1.90, -1.16, -0.42], [1.10, -1.02, -0.30], [0.40, -0.72, -0.34], [0.18, -0.30, -0.42], [0.12, 0.10, -0.46]], 0.070));
 
   var cable = metal(0x2B3644, 0.65, 0.3);
-  g.add(tube([[-2.95, 0.24, -1.42], [-2.30, 0.46, -1.20], [-1.50, 0.52, -0.95], [-0.70, 0.58, -0.70], [-0.16, 0.60, -0.62]], 0.115, cable));
-  g.add(tube([[-2.55, 0.26, -1.46], [-2.05, 0.20, -1.30], [-1.40, 0.10, -1.10], [-0.80, 0.16, -0.86], [-0.22, 0.34, -0.76]], 0.095, cable));
-  g.add(tube([[-3.40, 0.26, -1.44], [-2.70, 0.34, -1.24], [-1.90, 0.30, -1.02], [-1.10, 0.22, -0.80], [-0.40, 0.20, -0.66]], 0.085, cable));
+  g.add(tube([[-2.95, -1.05, -1.42], [-2.30, -1.12, -1.30], [-1.50, -1.10, -1.14], [-0.70, -1.02, -0.96], [-0.16, -0.72, -0.70]], 0.115, cable));
+  g.add(tube([[-2.55, -1.02, -1.46], [-2.05, -1.08, -1.34], [-1.40, -1.06, -1.18], [-0.80, -0.98, -1.00], [-0.22, -0.66, -0.76]], 0.095, cable));
+  g.add(tube([[-3.40, -1.04, -1.44], [-2.70, -1.10, -1.28], [-1.90, -1.08, -1.10], [-1.10, -1.00, -0.92], [-0.40, -0.62, -0.66]], 0.085, cable));
   /* ---- 底板技术标注层：刻度尺、坐标网格、基准符号、编号 ---- */
   (function plateDecal() {
     var CW = 2048, CH = Math.round(CW * PD / PW), S = CW / PW;
@@ -2657,12 +2657,12 @@ function frame() {
 
     var glowTarget = p.selected ? 1 : (p.hover ? 0.45 : 0);
     p.glow += (glowTarget - p.glow) * k;
-    if (p.sprite) p.sprite.material.opacity = 0.42 * p.glow;
+    if (p.sprite) p.sprite.material.opacity = 0.30 * p.glow;
     for (var i = 0; i < p.materials.length; i++) {
       var m = p.materials[i];
       if (!m.emissive) continue;
-      m.emissive.setHex(p.selected ? 0xF2B675 : 0x86B7D8);
-      m.emissiveIntensity = 0.30 * p.glow;
+      m.emissive.setHex(p.selected ? 0xE8AE6C : 0x86B7D8);
+      m.emissiveIntensity = 0.20 * p.glow;
     }
   });
 
@@ -2773,4 +2773,3 @@ boot();
 </script>
 </body>
 </html>
-
