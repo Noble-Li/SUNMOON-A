@@ -1027,6 +1027,29 @@ function addPart(id, group) {
       part.materials.push(o.material);
     }
   });
+
+  /* 描边：给每个网格套一层"外扩的反向壳"（BackSide + 加法混合）。
+     它只在选中 / 拆开时显形，看起来就是沿着零件轮廓的一条细亮边，
+     而不是从器件中心散开的一团光。 */
+  part.outlineMat = new THREE.MeshBasicMaterial({
+    color: 0xC8E8FF, side: THREE.BackSide, transparent: true, opacity: 0,
+    depthWrite: false, blending: THREE.NormalBlending, fog: false
+  });
+  var outMeshes = [];
+  group.traverse(function (o) { if (o.isMesh && o.geometry && !o.userData.isOutline) outMeshes.push(o); });
+  outMeshes.forEach(function (o) {
+    if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere();
+    var r = (o.geometry.boundingSphere && o.geometry.boundingSphere.radius) || 0.5;
+    /* 外扩量按几何尺寸折算，保证粗细在世界空间里大致一致（约 2 mm） */
+    var grow = 1 + Math.min(0.13, Math.max(0.022, 0.085 / Math.max(r, 0.05)));
+    var ol = new THREE.Mesh(o.geometry, part.outlineMat);
+    ol.position.set(0, 0, 0);
+    ol.scale.setScalar(grow);
+    ol.renderOrder = 15;
+    ol.userData.isOutline = true;
+    o.add(ol);
+  });
+
   root.add(group);
   return part;
 }
@@ -2717,9 +2740,9 @@ function frame() {
 
     if (p.id === 'plume') p.group.visible = (p.open > 0.03 || p.selected || p.hover);
 
-    var glowTarget = p.selected ? 1 : (p.hover ? 0.55 : (p.open > 0.35 ? 0.24 : 0));
+    var glowTarget = p.selected ? 1 : (p.hover ? 0.55 : (p.open > 0.35 ? 0.16 : 0));
     p.glow += (glowTarget - p.glow) * k;
-    if (p.sprite) p.sprite.material.opacity = 0.38 * p.glow;
+    if (p.outlineMat) p.outlineMat.opacity = p.glow;
     for (var i = 0; i < p.materials.length; i++) {
       var m = p.materials[i];
       if (!m.emissive) continue;
