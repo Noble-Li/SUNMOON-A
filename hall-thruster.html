@@ -73,15 +73,7 @@
   .topbar h1 { font-size: 15.5px; font-weight: 600; letter-spacing: 0.01em; }
   .topbar h1 .sub { color: var(--ink-3); font-weight: 400; margin-left: 8px; }
   .topbar .spacer { margin-left: auto; }
-  /* 把"实时渲染"假状态改成图纸上的比例与图号戳记 */
-  .stamp {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 4px 10px;
-    border: 1px solid var(--line-bright); border-radius: var(--r);
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.06em;
-    color: var(--ink-3); text-transform: uppercase;
-  }
-  .stamp b { color: var(--mark); font-weight: 600; letter-spacing: 0.08em; }
+
 
   .layout {
     flex: 1; min-height: 0;
@@ -137,25 +129,7 @@
     color: var(--ink-3); font-size: 13px; letter-spacing: 0.08em; animation: breathe 1.6s infinite;
   }
 
-  /* 右下角标题栏：图名一行，下面图号 / 比例 / 单位 / 投影两行。
-     宽度写死，图名再长也在格子里折行，不会顶出边框。 */
-  .titleblock {
-    position: absolute; right: 22px; bottom: 22px; pointer-events: none;
-    width: 404px; max-width: calc(100% - 44px);
-    border: 1px solid var(--line-bright);
-    background: rgba(11, 12, 14, 0.90);
-    font-size: 12px; line-height: 1.4; color: var(--ink-2);
-  }
-  .titleblock .tb-name {
-    padding: 5px 9px; border-bottom: 1px solid var(--line);
-    font-weight: 600; color: var(--ink); font-size: 12.5px; letter-spacing: 0.02em;
-  }
-  .titleblock .tb-name .tb-l { margin-right: 8px; font-weight: 400; letter-spacing: 0.08em; }
-  .titleblock .tb-grid { display: grid; grid-template-columns: 46px minmax(0, 1fr) 44px minmax(0, 1fr); gap: 1px; background: var(--line); }
-  .titleblock .tb-grid > * { background: rgba(11, 12, 14, 0.90); padding: 4px 9px; }
-  .titleblock .tb-l { color: var(--ink-3); font-size: 10.5px; letter-spacing: 0.08em; }
-  .titleblock .tb-v { font-family: var(--mono); letter-spacing: 0.02em; white-space: nowrap; }
-  .titleblock .tb-no { color: var(--mark); }
+
 
   .labels { position: absolute; inset: 0; pointer-events: none; }
   /* 标注退成图纸注释：直角小牌 + 左侧一道标记色，不再是发光的玻璃药丸 */
@@ -204,8 +178,8 @@
 
   .hud { position: absolute; left: 22px; top: 22px; display: flex; flex-wrap: wrap; gap: 1px; }
   .hint {
-    position: absolute; left: 22px; bottom: 22px; width: 216px;
-    display: flex; flex-wrap: wrap; gap: 4px var(--s150);
+    position: absolute; left: 22px; bottom: 22px; width: auto; max-width: calc(100% - 44px);
+    display: flex; flex-wrap: wrap; gap: 6px var(--s250);
     font-size: 12.5px; color: var(--ink-3);
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
   }
@@ -311,8 +285,7 @@
   body.is-clean .guide,
   body.is-clean .hud,
   body.is-clean .hint,
-  body.is-clean .titleblock,
-  body.is-clean .frame,
+    body.is-clean .frame,
   body.is-clean .labels { display: none; }
   body.is-clean .app { height: 100vh; }
   body.is-clean .layout { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 0; border: 0; background: #000; }
@@ -333,14 +306,12 @@
     .stage { height: 62vh; min-height: 380px; }
     .col-right { flex-direction: column; }
     .col-left .panel { max-height: 46vh; }
-    .titleblock { display: none; }
     .hint { display: none; }
   }
   @media (max-width: 600px) {
     .topbar { padding: var(--s100) var(--s200); gap: var(--s75); }
     .topbar h1 { font-size: 12.5px; }
     .topbar h1 .sub { display: none; }
-    .stamp { display: none; }
     .stage { height: 54vh; }
     .hud { left: 12px; top: 12px; gap: 4px; }
     .btn { padding: 5px 9px; font-size: 12px; }
@@ -360,7 +331,6 @@ body { -webkit-user-select: none; user-select: none; }
     <a class="back" href="./index.html"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5l-5 5 5 5M6 10h9"/></svg>返回日报</a>
     <h1>SMH-20K 霍尔电推进系统<span class="sub">三维拆解 · 装配示意</span></h1>
     <span class="spacer"></span>
-    <span class="stamp">图号 <b>SMH-20K-00</b> 比例 1:50</span>
   </header>
   <main class="layout">
     <section class="col col-left">
