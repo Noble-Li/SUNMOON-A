@@ -1969,17 +1969,25 @@ var THR_OFFSET = new THREE.Vector3(0.10, 0.44, -0.12);
   }
 });
 
-/* === 选中时的发光光晕（canvas 生成的径向贴图，随部件大小缩放） === */
+/* === 选中/拆解时的光晕：一圈冷白蓝的环形辉光，中间完全透明 ===
+   视频里的做法是"沿着器件轮廓外面套一圈光"，不是从器件中心往外发光，
+   所以贴图做成空心环：0 → 0.62 全透明，0.74 起一圈亮带，1.0 渐隐。 */
 var glowTex = (function () {
+  var S = 256;
   var c = document.createElement('canvas');
-  c.width = c.height = 128;
+  c.width = c.height = S;
   var ctx = c.getContext('2d');
-  var grad = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
-  grad.addColorStop(0, 'rgba(255, 226, 178, 0.95)');
-  grad.addColorStop(0.35, 'rgba(226, 170, 92, 0.34)');
-  grad.addColorStop(1, 'rgba(226, 170, 92, 0)');
+  var cx = S / 2;
+  var grad = ctx.createRadialGradient(cx, cx, 0, cx, cx, cx);
+  grad.addColorStop(0.00, 'rgba(198,232,255,0)');
+  grad.addColorStop(0.60, 'rgba(198,232,255,0)');
+  grad.addColorStop(0.70, 'rgba(176,220,255,0.30)');
+  grad.addColorStop(0.79, 'rgba(222,244,255,0.92)');
+  grad.addColorStop(0.87, 'rgba(160,214,255,0.42)');
+  grad.addColorStop(0.94, 'rgba(120,186,255,0.12)');
+  grad.addColorStop(1.00, 'rgba(120,186,255,0)');
   ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 128, 128);
+  ctx.fillRect(0, 0, S, S);
   var tex = new THREE.CanvasTexture(c);
   if ('colorSpace' in tex) tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
@@ -1997,13 +2005,13 @@ PARTS.forEach(function (p) {
 
 /* 光晕 Sprite 加在部件自身分组里：它的位置是世界坐标，必须换算回该分组的局部坐标 */
 PARTS.forEach(function (p) {
-  var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xE8B678, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
-  sp.scale.setScalar(Math.max(1.1, Math.min(p.radius * 1.75, 2.5)));
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xD5ECFF, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+  sp.scale.setScalar(Math.max(1.4, Math.min(p.radius * 2.9, 8.0)));
   p.group.updateMatrixWorld(true);
   sp.position.copy(p.center);
   p.group.worldToLocal(sp.position);
-  if (p.id === 'hollowCathode') sp.scale.setScalar(1.5);
-  if (p.id === 'plume') { sp.position.set(0, 0, 1.6); sp.scale.setScalar(2.2); }
+  if (p.id === 'hollowCathode') sp.scale.setScalar(2.6);
+  if (p.id === 'plume') { sp.position.set(0, 0, 1.6); sp.scale.setScalar(4.4); }
   sp.renderOrder = 20;
   p.group.add(sp);
   p.sprite = sp;
@@ -2061,7 +2069,7 @@ var HOME = { target: new THREE.Vector3(0, -0.5, -2.0), dist: 13.4, size: new THR
     /* 组间：从装配体中心把这一组整体推开 */
     grp.subVectors(center, c);
     if (grp.length() < 0.25) grp.set(0, 0.5, 0);
-    grp.normalize().multiplyScalar(name === 'misc' ? 1.55 : 1.35);
+    grp.normalize().multiplyScalar(name === 'misc' ? 2.15 : 1.90);
     /* 组内：从本组中心朝部件自身散开，并加一点扇形错位 */
     rad.subVectors(p.center, center);
     var ang = k * 2.399963;
@@ -2070,7 +2078,7 @@ var HOME = { target: new THREE.Vector3(0, -0.5, -2.0), dist: 13.4, size: new THR
     rad.x += Math.cos(ang) * 0.60;
     rad.z += Math.sin(ang) * 0.60;
     rad.y += 0.30;
-    rad.normalize().multiplyScalar(1.05 + Math.min(p.radius || 1, 1.4) * 0.55 + (k % 3) * 0.32);
+    rad.normalize().multiplyScalar(1.42 + Math.min(p.radius || 1, 1.4) * 0.74 + (k % 3) * 0.44);
     p.vec = [grp.x + rad.x, grp.y + rad.y, grp.z + rad.z];
   });
 })();
@@ -2709,7 +2717,7 @@ function frame() {
 
     if (p.id === 'plume') p.group.visible = (p.open > 0.03 || p.selected || p.hover);
 
-    var glowTarget = p.selected ? 1 : (p.hover ? 0.50 : 0);
+    var glowTarget = p.selected ? 1 : (p.hover ? 0.55 : (p.open > 0.35 ? 0.24 : 0));
     p.glow += (glowTarget - p.glow) * k;
     if (p.sprite) p.sprite.material.opacity = 0.38 * p.glow;
     for (var i = 0; i < p.materials.length; i++) {
