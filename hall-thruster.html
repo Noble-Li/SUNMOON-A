@@ -1360,7 +1360,7 @@ PPU.pos = new THREE.Vector3(-3.95, RACK_TOP_Y, -3.05);
 
 var pAlu   = metal(0xB6C2CD, 0.42, 0.88);
 var pAluD  = metal(0x7C8894, 0.52, 0.78);
-var pPaint = metal(0x8D99A6, 0.46, 0.62);
+var pPaint = metal(0x59646F, 0.54, 0.55);
 var pPcb   = metal(0x1C4A38, 0.6, 0.2);
 var pChip  = metal(0x0D1015, 0.6, 0.4);
 var pCopper= metal(0xC08447, 0.32, 0.9);
@@ -1583,7 +1583,7 @@ addPart('supFlow', (function () {
 var RACK_TOP = -1.36;
 addPart('sysRack', (function () {
   var g = new THREE.Group();
-  var plate = metal(0x4B5462, 0.74, 0.32);
+  var plate = metal(0x424B58, 0.78, 0.26);
   /* 底板收到刚好包住三套组件；四周加一圈低边框，把三块框成一台设备 */
   var PW = 12.60, PD = 7.40, PCX = 0.15, PCZ = -2.55, LIP = 0.14, LIPH = 0.30;
   g.add(boxAt(PW, 0.24, PD, plate, PCX, RACK_TOP - 0.12, PCZ));
