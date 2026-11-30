@@ -454,7 +454,7 @@ try {
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 renderer.setClearColor(0x05070C, 1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.3;
+renderer.toneMappingExposure = 1.42;
 if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 var scene = new THREE.Scene();
@@ -1467,7 +1467,7 @@ addPart('ppuModules', (function () {
    横卧的氪气瓶坐在三道箍带与鞍座上，右侧是调压筒与阀组，管路沿底板前缘走到推力器。
    ===================================================================== */
 var SUP = { W: 6.140, D: 5.1362, T: 2.2414 };
-SUP.pos = new THREE.Vector3(3.15, RACK_TOP_Y, -2.35);
+SUP.pos = new THREE.Vector3(3.15, RACK_TOP_Y, -3.05);
 function sGroup() { var g = new THREE.Group(); g.position.copy(SUP.pos); return g; }
 
 /* 17 贮供单元安装板：平放的一块机加板，四周折边，四角安装耳 */
@@ -1585,7 +1585,7 @@ addPart('sysRack', (function () {
   var g = new THREE.Group();
   var plate = metal(0x353D47, 0.92, 0.12);
   /* 底板收到刚好包住三套组件；四周加一圈低边框，把三块框成一台设备 */
-  var PW = 12.60, PD = 7.60, PCX = 0.15, PCZ = -1.75, LIP = 0.14, LIPH = 0.30;
+  var PW = 12.60, PD = 8.20, PCX = 0.15, PCZ = -2.15, LIP = 0.14, LIPH = 0.30;
   g.add(boxAt(PW, 0.24, PD, plate, PCX, RACK_TOP - 0.12, PCZ));
   var lipM = metal(0x373F4A, 0.42, 0.58);
   g.add(boxAt(PW, LIPH, LIP, lipM, PCX, RACK_TOP + LIPH / 2, PCZ + PD / 2 - LIP / 2));
@@ -1597,8 +1597,8 @@ addPart('sysRack', (function () {
     g.add(cylAt(0.22, 0.20, foot, PCX + c[0] * 5.75, RACK_TOP - 0.32, PCZ + c[1] * 3.20, 'y'));
   });
   /* 推力器安装座（随推力器一起移到中前方） */
-  g.add(boxAt(2.10, 0.60, 1.60, metal(0x505A66, 0.58, 0.55), 0.10, RACK_TOP + 0.30, 0.05));
-  g.add(boxAt(1.70, 0.10, 1.20, metal(0x8A9299, 0.45, 0.85), 0.10, RACK_TOP + 0.65, 0.05));
+  g.add(boxAt(2.10, 0.42, 1.20, metal(0x505A66, 0.58, 0.55), 0.10, RACK_TOP + 0.21, 0.05));
+  g.add(boxAt(1.70, 0.09, 0.90, metal(0x8A9299, 0.45, 0.85), 0.10, RACK_TOP + 0.465, 0.05));
   /* 走线/走管夹 */
   g.add(boxAt(0.30, 0.18, 0.30, metal(0x8A9299, 0.45, 0.85), 0.60, RACK_TOP + 0.09, -1.55));
   g.add(boxAt(0.30, 0.18, 0.30, metal(0x8A9299, 0.45, 0.85), 2.60, RACK_TOP + 0.09, -2.90));
@@ -1925,7 +1925,7 @@ addPart('pressureSensor', (function () {
 })()).labelOffset.set(-0.35, -0.90, 0.35);
 
 /* === 装配定位：把推力器组整体移到推力器安装座上方 === */
-var THR_OFFSET = new THREE.Vector3(0.10, 0.55, 0.05);
+var THR_OFFSET = new THREE.Vector3(0.10, 0.44, 0.05);
 ['thrShell', 'thrChannel', 'thrAnode', 'thrOuterPole', 'thrInnerPole',
  'thrCoilOuter', 'thrCoilInner', 'thrMagShield', 'thrFlange', 'plume'].forEach(function (id) {
   for (var i = 0; i < PARTS.length; i++) {
@@ -2773,5 +2773,4 @@ boot();
 </script>
 </body>
 </html>
-
 
