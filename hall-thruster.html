@@ -465,19 +465,19 @@ scene.fog = new THREE.FogExp2(DEEP, 0.0016);
   bg.addColorStop(0.00, '#010206');
   bg.addColorStop(0.28, '#04060f');
   bg.addColorStop(0.50, '#070a14');
-  bg.addColorStop(0.66, '#0b0a0d');
-  bg.addColorStop(0.80, '#140d08');
-  bg.addColorStop(1.00, '#1b1207');
+  bg.addColorStop(0.66, '#080c16');
+  bg.addColorStop(0.80, '#0a1220');
+  bg.addColorStop(1.00, '#0c1626');
   g.fillStyle = bg;
   g.fillRect(0, 0, W, H);
 
-  /* 地平线暖光带：下方一圈暗琥珀光，让模型下缘有反射色，像真空舱里的背景灯 */
+  /* 地平线冷光带：下方一圈极暗的冷蓝光，像真空舱里的背景灯 */
   (function horizon() {
     var hg = g.createRadialGradient(W * 0.5, H * 1.02, 0, W * 0.5, H * 1.02, H * 0.62);
-    hg.addColorStop(0.00, 'rgba(255,150,64,0.30)');
-    hg.addColorStop(0.26, 'rgba(226,120,52,0.16)');
-    hg.addColorStop(0.58, 'rgba(150,78,38,0.07)');
-    hg.addColorStop(1.00, 'rgba(120,60,30,0)');
+    hg.addColorStop(0.00, 'rgba(96,164,232,0.18)');
+    hg.addColorStop(0.26, 'rgba(70,126,196,0.10)');
+    hg.addColorStop(0.58, 'rgba(46,86,140,0.05)');
+    hg.addColorStop(1.00, 'rgba(30,58,96,0)');
     g.fillStyle = hg;
     g.fillRect(0, H * 0.42, W, H * 0.58);
   })();
@@ -1997,13 +1997,14 @@ PARTS.forEach(function (p) {
 
 /* 光晕 Sprite 加在部件自身分组里：它的位置是世界坐标，必须换算回该分组的局部坐标 */
 PARTS.forEach(function (p) {
-  var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xE8B678, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }));
-  sp.scale.setScalar(Math.max(0.9, Math.min(p.radius * 1.5, 2.0)));
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xE8B678, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending }));
+  sp.scale.setScalar(Math.max(1.1, Math.min(p.radius * 1.75, 2.5)));
   p.group.updateMatrixWorld(true);
   sp.position.copy(p.center);
   p.group.worldToLocal(sp.position);
   if (p.id === 'hollowCathode') sp.scale.setScalar(1.5);
   if (p.id === 'plume') { sp.position.set(0, 0, 1.6); sp.scale.setScalar(2.2); }
+  sp.renderOrder = 20;
   p.group.add(sp);
   p.sprite = sp;
 });
@@ -2491,7 +2492,7 @@ function updateLabels() {
     });
     p.dot.style.display = 'none';
     p.labelEl.classList.add('is-on');
-    var emph = !!(p.selected || p.hover);
+    var emph = !!(p.selected || p.hover || p.open > 0.35);
     p.labelEl.classList.toggle('is-active', emph);
     p.labelEl.classList.toggle('is-text', emph);
   });
@@ -2499,8 +2500,8 @@ function updateLabels() {
   // 同屏最多 12 个标签：选中/悬停优先，其余按离镜头远近取，避免 26 个部件全拆时糊成一片
   if (live.length > 26) {
     live.sort(function (m, n) {
-      var pa = m.p.selected ? 0 : (m.p.hover ? 1 : 2);
-      var pb = n.p.selected ? 0 : (n.p.hover ? 1 : 2);
+      var pa = m.p.selected ? 0 : (m.p.hover ? 1 : (m.p.open > 0.35 ? 2 : 3));
+      var pb = n.p.selected ? 0 : (n.p.hover ? 1 : (n.p.open > 0.35 ? 2 : 3));
       if (pa !== pb) return pa - pb;
       return m.dist - n.dist;
     });
@@ -2708,9 +2709,9 @@ function frame() {
 
     if (p.id === 'plume') p.group.visible = (p.open > 0.03 || p.selected || p.hover);
 
-    var glowTarget = p.selected ? 1 : (p.hover ? 0.45 : 0);
+    var glowTarget = p.selected ? 1 : (p.hover ? 0.50 : 0);
     p.glow += (glowTarget - p.glow) * k;
-    if (p.sprite) p.sprite.material.opacity = 0.46 * p.glow;
+    if (p.sprite) p.sprite.material.opacity = 0.38 * p.glow;
     for (var i = 0; i < p.materials.length; i++) {
       var m = p.materials[i];
       if (!m.emissive) continue;
