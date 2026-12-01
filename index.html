@@ -393,7 +393,7 @@
           "name": "这份日报多久更新一次？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐，补更覆盖的日期范围写在当日条目开头。"
+            "text": "每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐。"
           }
         },
         {
@@ -454,7 +454,7 @@
         </div>
       </div>
       <h1 class="hero-title">把散在十几个平台的公告，<br>收进一页每天自动更新的台账。</h1>
-      <p class="hero-lede">只记录能从公开渠道核到的条目：招标、采购、中标、成交，以及每个项目下一个关键节点。每天 08:00 更新，漏跑会写明补更范围。</p>
+      <p class="hero-lede">只记录能从公开渠道核到的条目：招标、采购、中标、成交，以及每个项目下一个关键节点。每天 08:00 更新，漏跑会在下一次运行补齐。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#today" id="heroTodayBtn">查看最新一期<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a class="btn btn-quiet" href="#archive">浏览历史归档</a>
@@ -578,7 +578,7 @@
     <div class="faq">
       <div>
         <h3>多久更新一次？</h3>
-        <p>每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐，补更覆盖的日期范围写在当日条目开头，不假装那天有更新。</p>
+        <p>每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐，不假装那天有更新。</p>
       </div>
       <div>
         <h3>数据从哪里来？</h3>
@@ -732,17 +732,22 @@ function weekHtml(r) {
 }
 
 function entryHtml(r) {
-  var brief = r.summary.length > 60 ? r.summary.slice(0, 60) + "…" : r.summary;
+  // 折叠行只放事实：几条新增、几个节点；日报 summary 里的流水账不再上页面
+  var nNew = (r.new_items && typeof r.new_items === "object") ? r.new_items.length : (r.new_items ? 1 : 0);
+  var nUp = (r.upcoming || []).length;
+  var brief = [];
+  if (nNew) brief.push(nNew + " 条新增");
+  if (nUp) brief.push(nUp + " 个时间节点");
+  brief = brief.join(" · ");
   var p = [];
   p.push('<details class="entry">');
   p.push('<summary>');
   p.push('<span class="entry-date">' + icon("cal") + r.date + ' ' + escapeHtml(r.weekday) + '</span>');
   p.push(r.has_new ? '<span class="badge badge-new">有新</span>' : '<span class="badge badge-none">无新增</span>');
   if (r.backfill) p.push('<span class="badge badge-back">回填</span>');
-  p.push('<span class="entry-brief">' + escapeHtml(brief) + '</span>');
+  if (brief) p.push('<span class="entry-brief">' + escapeHtml(brief) + '</span>');
   p.push('</summary>');
   p.push('<div class="entry-body">');
-  p.push('<p>' + escapeHtml(r.summary) + '</p>');
   p.push('<h4>新增</h4>');
   p.push(itemsHtml(r.new_items, false));
   var ups = (r.upcoming || []).map(upcomingHtml).join("");
@@ -799,7 +804,9 @@ function render() {
   document.getElementById("reportCount").textContent = reports.length;
   document.getElementById("todayDateLong").textContent = today.date + " " + today.weekday;
 
-  document.getElementById("todaySummary").textContent = today.summary;
+  // 日报的 summary 字段是流水账（补更说明、巡检轮次），读者不需要，只在加载/出错时用这一行
+  var sumEl = document.getElementById("todaySummary");
+  if (sumEl) sumEl.hidden = true;
   document.getElementById("todayNew").innerHTML = itemsHtml(today.new_items, true);
 
   var ups = (today.upcoming || []).map(upcomingHtml).join("");
