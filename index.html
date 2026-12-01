@@ -20,7 +20,7 @@
   :root {
     --ink: #0F1115;
     --ink-2: #4A5361;
-    --ink-3: #8A93A0;
+    --ink-3: #667080;
     --line: #E5E8EC;
     --line-2: #EFF1F4;
     --surface: #FFFFFF;
@@ -76,12 +76,15 @@
 
   /* === 顶栏：通高发丝线，像报头而不是浮动胶囊 === */
   .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0;
-    display: flex; align-items: center; gap: var(--s25);
+    background: rgba(255, 255, 255, 0.96); border-bottom: 1px solid var(--line); }
+  .nav-inner { display: flex; align-items: center; gap: var(--s25);
     padding: 0 max(var(--s300), calc((100vw - 1120px) / 2));
-    overflow-x: auto; scrollbar-width: none;
-    background: rgba(255, 255, 255, 0.96);
-    border-bottom: 1px solid var(--line); }
-  .nav::-webkit-scrollbar { display: none; }
+    overflow-x: auto; scrollbar-width: none; }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  /* 窄屏导航放不下，右缘一道渐隐提示还能横向滑动 */
+  .nav::after { content: ""; position: absolute; top: 0; right: 0; bottom: 1px; width: 28px;
+    pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.96)); }
+  @media (min-width: 641px) { .nav::after { display: none; } }
   .nav a { padding: 15px var(--s100) 13px; border-radius: 0;
     border-bottom: 2px solid transparent; margin-bottom: -1px;
     font-size: 14px; font-weight: 600; color: var(--ink-2); white-space: nowrap; text-decoration: none;
@@ -94,7 +97,8 @@
   @media (max-width: 640px) { .page { padding: 76px var(--s200) var(--s600); } }
 
   /* === Hero：左文右图，图是这台设备的真实渲染 === */
-  .hero { padding: var(--s300) 0 var(--s400); }
+  .hero { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: var(--s600); align-items: center; padding: var(--s300) 0 var(--s400); }
   .hero-brand { display: flex; align-items: center; gap: var(--s150) 14px; }
   .hero-logo { height: 48px; width: 48px; border-radius: var(--r-full); background: var(--surface);
     box-shadow: 0 0 0 1px var(--line); flex: none; }
@@ -106,6 +110,17 @@
   .hero-lede { margin: var(--s250) 0 0; font-size: 17px; line-height: 28px; color: var(--ink-2);
     max-width: 32em; text-wrap: pretty; }
   .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s100); margin-top: var(--s400); }
+
+  /* 右图：真实 3D 渲染，整套图就是一个指向拆解页的链接 */
+  .hero-visual { margin: 0; }
+  .hero-shot { display: block; border-radius: var(--r-xl); overflow: hidden;
+    border: 1px solid var(--line); background: #0B1226;
+    box-shadow: 0 24px 56px -32px rgba(15, 17, 21, 0.55);
+    transition: border-color 200ms var(--ease); }
+  .hero-shot:hover { border-color: var(--ink-3); text-decoration: none; }
+  .hero-shot img { display: block; width: 100%; height: auto; }
+  .hero-cap { display: block; padding: var(--s75) var(--s100);
+    font-size: 13px; line-height: 20px; color: var(--ink-3); background: var(--surface); }
 
   .btn { display: inline-flex; align-items: center; gap: var(--s75);
     padding: var(--s75) var(--s100); border-radius: var(--r-md); border: 1px solid transparent;
@@ -123,7 +138,8 @@
   .stat-v { margin: var(--s25) 0 0; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--ink); }
 
   @media (max-width: 960px) {
-    .hero { gap: var(--s400); }
+    .hero { grid-template-columns: minmax(0, 1fr); gap: var(--s400); }
+    .hero-title { max-width: 20em; }
   }
   @media (max-width: 640px) {
     .hero { padding: var(--s400) 0 var(--s300); }
@@ -245,8 +261,12 @@
   .kc-pick input { padding: var(--s25) var(--s75); border: 1px solid var(--line);
     border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2);
     font: inherit; font-size: 13px; line-height: 20px; }
-  .kc-hist { margin: var(--s200) 0 0; padding: 0; list-style: none;
-    display: grid; gap: var(--s25); max-height: 320px; overflow-y: auto; }
+  .kc-hist { margin: var(--s200) 0 0; padding: 0; list-style: none; display: grid; gap: var(--s25); }
+  .kc-hist.is-collapsed li:nth-child(n + 7) { display: none; }
+  .kc-more { margin-top: var(--s75); padding: var(--s50) var(--s100); border: 1px solid var(--line);
+    border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2);
+    font: inherit; font-size: 13px; line-height: 20px; cursor: pointer; }
+  .kc-more:hover { border-color: var(--ink-3); color: var(--ink); }
   .kc-hist li { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s75); }
   .kc-hist button { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s75);
     width: 100%; padding: var(--s50) var(--s75); border: 1px solid transparent;
@@ -260,11 +280,13 @@
     background: var(--kc-bg); color: var(--kc-ink); font-size: 12px; line-height: 18px; }
   .kc-hist li.is-on button { background: var(--kc-bg); border-color: var(--kc-line); color: var(--kc-ink); font-weight: 600; }
   .kc-hist .kc-hnow { color: var(--ink-3); font-size: 12px; }
+  /* 手机上把状态标记收起来：它会把每行撑成两行，信息价值不如版面整洁 */
+  @media (max-width: 640px) { .kc-hist .kc-hnow { display: none; } }
 
   /* === 历史归档 === */
-  .month { display: flex; align-items: center; gap: var(--s75); margin: var(--s300) 0 var(--s100);
-    font-size: 18px; line-height: 28px; font-weight: 600; color: var(--accent-ink); }
-  .month::before { content: ""; width: 3px; height: 16px; background: var(--accent); border-radius: var(--r-sm); }
+  .month { display: flex; align-items: baseline; gap: var(--s75); margin: var(--s400) 0 var(--s150);
+    padding-bottom: var(--s50); border-bottom: 1px solid var(--line);
+    font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); }
   .month:first-child { margin-top: 0; }
   .entry { border: 1px solid var(--line); border-radius: 0; margin-bottom: var(--s75); background: var(--surface);
     transition: border-color 300ms var(--ease);
@@ -318,12 +340,17 @@
   .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s75); margin-top: var(--s200); }
   .footer-links a { color: var(--ink-2); font-weight: 600; }
 
-  /* === 检索受限说明：页脚之前的一条窄注记，不占正文视觉重量 === */
-  .limits { margin-top: var(--s500); padding-top: var(--s250); border-top: 1px solid var(--line-2); }
-  .limits-title { margin: 0 0 var(--s50); font-size: 13px; line-height: 18px; font-weight: 600;
-    color: var(--ink-3); letter-spacing: 0.01em; }
-  .limits p { margin: 0; font-size: 13px; line-height: 21px; color: var(--ink-3); max-width: 88ch;
-    text-wrap: pretty; }
+  /* === 检索受限说明：页脚之前的附注，默认收起，需要时再展开 === */
+  .limits { margin-top: var(--s500); padding-top: var(--s200); border-top: 1px solid var(--line-2); }
+  .limits-title { cursor: pointer; display: flex; align-items: baseline; gap: var(--s50);
+    font-size: 13px; line-height: 18px; font-weight: 600; color: var(--ink-3);
+    letter-spacing: 0.01em; list-style: none; }
+  .limits-title::-webkit-details-marker { display: none; }
+  .limits-title::after { content: "展开"; font-weight: 400; }
+  .limits-box[open] .limits-title::after { content: "收起"; }
+  .limits-title:hover { color: var(--ink-2); }
+  .limits p { margin: var(--s75) 0 0; font-size: 13px; line-height: 21px; color: var(--ink-3);
+    max-width: 74ch; text-wrap: pretty; }
 
   /* === 滚动进入：轻量淡入，一屏以上的长区块只淡化不位移 === */
   .reveal { opacity: 0; transform: translateY(var(--s300));
@@ -403,6 +430,7 @@
 <a class="skip" href="#main">跳到主要内容</a>
 
 <nav class="nav" aria-label="页面导航">
+  <div class="nav-inner">
   <a href="#today" id="navToday">最新一期</a>
   <a href="#card">每日知识卡</a>
   <a href="#week">本周汇总</a>
@@ -410,6 +438,7 @@
   <a href="#tracked">跟踪项目</a>
   <a href="#about">关于</a>
   <a href="./hall-thruster.html?v=22">3D 拆解</a>
+  </div>
 </nav>
 
 <div class="page">
@@ -425,12 +454,19 @@
         </div>
       </div>
       <h1 class="hero-title">把散在十几个平台的公告，<br>收进一页每天自动更新的台账。</h1>
-      <p class="hero-lede">只记录能从公开渠道核到的条目：招标、采购、中标、成交，以及每个项目下一个关键节点。每天 08:00 更新一版，漏跑会在下一条里写明补更范围。</p>
+      <p class="hero-lede">只记录能从公开渠道核到的条目：招标、采购、中标、成交，以及每个项目下一个关键节点。每天 08:00 更新，漏跑会写明补更范围。</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#today" id="heroTodayBtn">查看最新一期<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a class="btn btn-quiet" href="#archive">浏览历史归档</a>
       </div>
     </div>
+    <figure class="hero-visual">
+      <a class="hero-shot" href="./hall-thruster.html?v=22" aria-label="霍尔电推进系统 3D 拆解">
+        <img src="./assets/hall-thruster.jpg" width="720" height="700" loading="eager" decoding="async"
+          alt="霍尔电推进系统结构渲染：放电室、磁路、储供单元与推力器本体">
+        <span class="hero-cap">霍尔电推进系统 · 点开看 3D 拆解 →</span>
+      </a>
+    </figure>
   </header>
 
   <dl class="stats">
@@ -485,6 +521,7 @@
         </div>
       </div>
       <ol class="kc-hist" id="kcHist"></ol>
+            <button class="kc-more" id="kcMore" type="button" hidden>展开全部</button>
     </div>
 
     <p class="kc-foot" id="kcFoot"></p>
@@ -560,8 +597,10 @@
 
   <!-- 检索受限说明：放在页面最末，只在这期确实有覆盖不到的平台时才显示 -->
   <section class="limits" id="limits">
-    <h2 class="limits-title">检索受限说明</h2>
-    <p id="todayConstraints">—</p>
+    <details class="limits-box">
+      <summary class="limits-title">检索受限说明</summary>
+      <p id="todayConstraints">—</p>
+    </details>
   </section>
 
 </main>
@@ -587,11 +626,13 @@ var siteData = null;
 var cardLib = null;
 var cardLog = null;
 var kcSelected = "";
+var kcExpanded = false;
 
 function loadJson(path, inlineId) {
   var inline = document.getElementById(inlineId);
   if (inline) return Promise.resolve(JSON.parse(inline.textContent));
-  return fetch(path + "?v=" + Date.now()).then(function (res) {
+  // no-cache 走条件请求：数据没变时服务端回 304，省掉整包重复下载；数据每天更新，仍能及时拿到新版
+  return fetch(path, { cache: "no-cache" }).then(function (res) {
     if (!res.ok) throw new Error("加载失败：" + path);
     return res.json();
   });
@@ -606,15 +647,13 @@ function loadData() {
       '<span class="error-inline">数据加载失败：' + escapeHtml(err.message) + '，请稍后刷新页面。</span>';
     document.getElementById("today").setAttribute("aria-busy", "false");
   });
-  // 知识卡单独加载：它挂了不影响日报
-  loadJson("./data/knowledge_cards.json", "offline-cards").then(function (lib) {
-    cardLib = lib;
-    return loadJson("./data/daily_cards.json", "offline-cardlog").then(function (log) {
-      cardLog = log;
-    }).catch(function () {
-      cardLog = null;
-    });
-  }).then(function () {
+  // 知识卡单独加载：它挂了不影响日报；两份 JSON 并发取，省掉一个串行往返
+  Promise.all([
+    loadJson("./data/knowledge_cards.json", "offline-cards"),
+    loadJson("./data/daily_cards.json", "offline-cardlog").catch(function () { return null; })
+  ]).then(function (res) {
+    cardLib = res[0];
+    cardLog = res[1];
     setupCardReview();
     renderDailyCard();
   }).catch(function () {
@@ -991,6 +1030,17 @@ function renderKcHistory(today, want) {
   }
   var box = document.getElementById("kcHist");
   box.innerHTML = rows.join("");
+  // 只有 6 行可见，其余折起：避免在页面里再套一个滚动区（手机上尤其难用）
+  var more = document.getElementById("kcMore");
+  if (more) {
+    var KC_VISIBLE = 6;
+    more.hidden = rows.length <= KC_VISIBLE;
+    if (!more.hidden) {
+      more.textContent = kcExpanded ? "收起" : "展开全部 " + rows.length + " 天";
+      more.onclick = function () { kcExpanded = !kcExpanded; renderKcHistory(today, want); };
+    }
+    box.classList.toggle("is-collapsed", !kcExpanded && rows.length > KC_VISIBLE);
+  }
   Array.prototype.forEach.call(box.querySelectorAll("button[data-kc-date]"), function (b) {
     b.addEventListener("click", function () {
       renderDailyCard(b.getAttribute("data-kc-date"));
