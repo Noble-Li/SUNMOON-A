@@ -917,8 +917,15 @@ var PARTS = [
     id: 'hollowCathode', name: '空心阴极', en: 'Hollow cathode',
     role: '电子源 / 中和', labelSpec: 'Ø48 / 92.4 mm',
     specs: [['发射体工作温度', '1500～1700 ℃'], ['放电电流范围', '0.5～20 A'], ['典型放电电压', '20～35 V'], ['工作气体', 'Xe、Kr 等'], ['额定流量', '2～20 SCCM'], ['启动时间', '5～10 min'], ['触持极加热功率', '≤100 W'], ['触持极电压', '通常数十伏'], ['启动方式', '加热器加热启动 / 无加热器启动'], ['设计寿命', '≥28000 小时'], ['外形尺寸', '法兰 Ø48 mm、本体 Ø20 mm、总长 92.4 mm（图纸）'], ['质量', '0.01 kg（图纸）']],
-    desc: '给放电通道注入原初电子，同时向羽流提供等量电子实现中和，否则航天器会持续带负电。选型册给出设计寿命 ≥28000 小时与 Ø48 / 92.4 mm 的外形。',
+    desc: '给放电通道注入原初电子，同时向羽流提供等量电子实现中和，否则航天器会持续带负电。选型册给出设计寿命 ≥28000 小时与 Ø48 / 92.4 mm 的外形。本页按工程示意把它外张约 33° 装在推力器出口侧的安装支架上，筒口朝下游，便于原初电子直接进入羽流。',
     vec: [0.8, -1.2, 0.9]
+  },
+  {
+    id: 'cathodeMount', name: '空心阴极安装支架与供气管', en: 'Cathode bracket and feed line',
+    role: '安装 / 供气', labelSpec: '工程示意',
+    specs: [['材料', '铝合金钣金 + 不锈钢管件（工程估算）'], ['与推力器连接', '底板抱机架侧壁，4 颗沉头螺钉'], ['法兰座', 'Ø48 螺栓圆托座，与阴极法兰 6 颗螺钉对位'], ['阴极安装角', '相对推力器轴线外张约 33°'], ['供气管', 'Ø3 mm 不锈钢管，随阴极 2 SCCM'], ['电缆', '加热器 / 触持极 2 芯，沿侧壁引至后端板'], ['说明', '选型册未提供阴极安装结构，按装配示意补齐']],
+    desc: '把空心阴极托到推力器出口侧：侧壁底板用 4 颗螺钉抱在机架 +X 面，前伸托臂托住与阴极六瓣法兰同轴的 Ø48 法兰座，法兰与座面螺栓圆对位后由 6 颗螺钉紧固；供气管和加热 / 触持极电缆沿侧壁外侧下行，从推力器后端板穿入。整件是装配示意，不是选型册图纸件。',
+    vec: [0, 0, 0]
   },
   {
     id: 'ppuLid', name: 'PPU 机箱上盖', en: 'PPU lid',
@@ -1061,6 +1068,9 @@ function addPart(id, group) {
    外侧为深色方形机架。轴向 +Z，羽流朝 +Z。1 场景单位 = 50 mm。
    ===================================================================== */
 
+/* 推力器组整体装配偏移：装配定位段与 computeExplode 都要用，先在此声明 */
+var THR_OFFSET = new THREE.Vector3(0.10, 0.44, -0.12);
+
 /* 厚壁回转环：轴向 Y（用 ringAnn 直接放到 Z 轴指定位置） */
 function annulus(rIn, rOut, h, mat, seg) {
   var pts = [
@@ -1077,6 +1087,16 @@ function ringAnn(rIn, rOut, h, z, mat, seg) {
   m.rotation.x = Math.PI / 2;
   m.position.z = z;
   return m;
+}
+/* 三角形加强筋：局部 XY 平面的三点多边形，沿 Z 挤出厚 t（居中），用于支架筋板 */
+function extrudeTri(pts, t, mat) {
+  var s = new THREE.Shape();
+  s.moveTo(pts[0][0], pts[0][1]);
+  for (var i = 1; i < pts.length; i++) s.lineTo(pts[i][0], pts[i][1]);
+  s.closePath();
+  var geo = new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false });
+  geo.translate(0, 0, -t / 2);
+  return new THREE.Mesh(geo, mat);
 }
 /* 绕 X 轴的回转件（卡箍等） */
 function torusX(x, r, tube, mat) {
@@ -1305,13 +1325,22 @@ addPart('plume', (function () {
   return g;
 })()).labelOffset.set(0, 1.15, 2.20);
 
-/* 11 空心阴极（图纸：六瓣法兰 Ø48、本体 Ø20、总长 92.4、下端 Ø6.35、质量 0.01 kg） */
+/* 11 空心阴极（图纸：六瓣法兰 Ø48、本体 Ø20、总长 92.4、下端 Ø6.35、质量 0.01 kg）
+   装配姿态由 CATH_C（法兰面中心）与 CATH_D（轴线）给出，与 12 号支架共用：
+   轴线相对推力器 +Z 外张约 33°、微微上翘，筒口（+Y 端）朝下游，进气管朝机架侧。 */
+var CATH_C = new THREE.Vector3(1.50, 0.10, 0.62);
+var CATH_D = new THREE.Vector3(0.545, 0.030, 0.838).normalize();
+var CATH_UP = new THREE.Vector3(0, 1, 0);
 addPart('hollowCathode', (function () {
   var g = new THREE.Group();
-  var body = metal(0xD6D9DC, 0.38, 0.5);
-  var flangeM = metal(0xC2C7CC, 0.4, 0.65);
+  /* 参考视频里阴极本体是一段橘铜色的加热器组件（带两道箍/缠绕段），
+     根部是深色法兰与绿色接线块，端部伸出细长的中性粒 / 供气管。 */
+  var copper = metal(0xC9762A, 0.42, 0.85);
+  var copperD = metal(0x9E5518, 0.48, 0.80);
+  var flangeM = metal(0xB9BFC6, 0.4, 0.7);
   var bolt = metal(0xA8B2BF, 0.3, 0.95);
-  var cap = metal(0x1A1D21, 0.5, 0.4);
+  var cap = metal(0x2A2E33, 0.55, 0.45);
+  var green = metal(0x3F7F5A, 0.45, 0.5);
   /* 六瓣法兰：Ø48 = 0.96，瓣中心半径 0.33 */
   g.add(cylAt(0.28, 0.12, flangeM, 0, 0.06, 0, 'y'));
   for (var i = 0; i < 6; i++) {
@@ -1320,26 +1349,102 @@ addPart('hollowCathode', (function () {
     g.add(cylAt(0.15, 0.12, flangeM, x, 0.06, z, 'y'));
     g.add(cylAt(0.052, 0.08, bolt, x, 0.145, z, 'y'));
   }
-  /* 法兰下台阶 + 下端 Ø6.35 出气管（法兰底 y=0 → 管底 y=-0.46） */
+  /* 法兰下台阶 + 绿色接线块（加热器 / 触持极引出） */
   g.add(cylAt(0.24, 0.10, flangeM, 0, -0.05, 0, 'y'));
+  g.add(boxAt(0.30, 0.16, 0.16, green, 0, -0.13, 0.14));
+  /* 进气管：Ø6.35 = 0.127，从法兰底 y=-0.10 往下 0.36 */
   g.add(cylAt(0.064, 0.36, metal(0x9FB6C6, 0.4, 0.6), 0, -0.28, 0, 'y'));
-  /* 本体 Ø20 = 0.40（y 0.12 → 1.24）+ 侧壁减重窗口 */
-  g.add(cylAt(0.20, 1.12, body, 0, 0.68, 0, 'y'));
+  /* 本体：Ø20 = 0.40，y 0.12 → 1.24，分三段做出视频里的"竹节"感 */
+  g.add(cylAt(0.20, 1.12, copper, 0, 0.68, 0, 'y'));
+  [0.30, 0.52, 0.74, 0.96].forEach(function (yy) {
+    g.add(cylAt(0.214, 0.045, copperD, 0, yy, 0, 'y'));
+  });
+  /* 侧壁轴向导线槽（三道，深色） */
   for (var k = 0; k < 3; k++) {
     var aa = k * Math.PI * 2 / 3;
-    g.add(boxAt(0.055, 0.62, 0.03, metal(0x9AA3AC, 0.5, 0.4), Math.cos(aa) * 0.195, 0.60, Math.sin(aa) * 0.195).rotateY(-aa));
+    g.add(boxAt(0.055, 0.62, 0.03, copperD, Math.cos(aa) * 0.195, 0.60, Math.sin(aa) * 0.195).rotateY(-aa));
   }
-  /* 顶部黑色端盖（总长收在 92.4 mm = 1.848） */
+  /* 顶部深色端盖 + 中性粒 / 喷嘴细管（总长收在 92.4 mm = 1.848，视频里管端再伸出一截） */
   g.add(cylAt(0.20, 0.148, cap, 0, 1.314, 0, 'y'));
-  g.add(cylAt(0.045, 0.06, metal(0x6E7A86, 0.4, 0.8), 0, 1.40, 0, 'y'));
-  /* 法兰下四根悬挂螺杆 */
-  [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) {
-    g.add(cylAt(0.033, 0.30, bolt, c[0] * 0.19, -0.19, c[1] * 0.19, 'y'));
-  });
-  g.position.set(1.88, 0.00, 0.45);
-  g.rotation.set(0.10, 0.35, 0.05);
+  g.add(cylAt(0.038, 0.30, cap, 0, 1.46, 0, 'y'));
+  g.add(cylAt(0.062, 0.05, copper, 0, 1.35, 0, 'y'));
+  /* 原来"法兰下悬挂螺杆"已去掉：改由 12 号支架的法兰座承托 */
+  g.position.copy(CATH_C).add(THR_OFFSET);
+  g.quaternion.setFromUnitVectors(CATH_UP, CATH_D);
   return g;
-})()).labelOffset.set(0.90, -1.05, 0.45);
+})()).labelOffset.set(0.30, 0.05, 0.72);
+
+/* 12 空心阴极安装支架与供气管（工程示意）
+   选型册没有给阴极安装结构，这里按"侧壁钣金底板 + 前伸托臂 + Ø48 螺栓圆法兰座"补齐：
+   底板抱在机架 +X 侧壁（4 颗沉头螺钉），托臂前伸到推力器出口侧，法兰座与阴极六瓣法兰
+   同轴对位并有三块压板把法兰压住；供气管与加热/触持极电缆沿侧壁外侧下行，从后端板穿入。
+   全部使用推力器局部坐标（1 单位 = 50 mm），随推力器整体偏移。 */
+addPart('cathodeMount', (function () {
+  var g = new THREE.Group();
+  var plate = metal(0xAEB7C0, 0.42, 0.66);      /* 铝钣金支架 */
+  var seatM = metal(0x9FA9B4, 0.40, 0.72);      /* 法兰座 */
+  var dark = metal(0x606B76, 0.50, 0.50);       /* 衬套 / 管卡 / 接线座 */
+  var bolt = metal(0xC6CDD4, 0.28, 0.95);
+  var gasP = metal(0xA7B4C4, 0.30, 0.95);       /* 不锈钢供气管 */
+  var cable = metal(0x2A3441, 0.62, 0.35);      /* 加热 / 触持极电缆 */
+
+  /* 1) 侧壁底板 + 4 颗沉头螺钉（贴 +X 壁面 x = 1.35） */
+  g.add(boxAt(0.10, 0.74, 0.62, plate, 1.40, 0.10, -0.24));
+  [[0.34, -0.44], [0.34, -0.02], [-0.14, -0.44], [-0.14, -0.02]].forEach(function (c) {
+    g.add(cylAt(0.076, 0.02, dark, 1.452, c[0], c[1], 'x'));
+    g.add(cylAt(0.050, 0.05, bolt, 1.468, c[0], c[1], 'x'));
+  });
+  /* 2) 托臂：从底板前缘伸到法兰座背后 */
+  g.add(boxAt(0.24, 0.26, 0.68, plate, 1.47, 0.10, 0.30));
+  /* 3) 两道三角加强筋（rotation.y = -90° 使局部 X → 世界 +Z） */
+  [1.412, 1.508].forEach(function (rx) {
+    var rib = extrudeTri([[0, 0], [0.60, 0], [0, 0.54]], 0.050, plate);
+    rib.position.set(rx, 0.23, 0.00);
+    rib.rotation.y = -Math.PI / 2;
+    g.add(rib);
+  });
+  g.add(boxAt(0.150, 0.06, 0.20, plate, 1.460, 0.300, 0.10));
+
+  /* 4) 法兰座：Ø48 螺栓圆托座 + 背面加强环 + 4 个压耳，与阴极六瓣法兰同轴对位 */
+  var seat = cylAt(0.46, 0.11, seatM, 0, 0, 0, 'y');
+  seat.quaternion.setFromUnitVectors(CATH_UP, CATH_D);
+  seat.position.copy(CATH_C).addScaledVector(CATH_D, -0.055);
+  g.add(seat);
+  var hub = annulus(0.16, 0.40, 0.06, dark, 56);
+  hub.quaternion.setFromUnitVectors(CATH_UP, CATH_D);
+  hub.position.copy(CATH_C).addScaledVector(CATH_D, -0.135);
+  g.add(hub);
+  /* 阴极自带的 6 颗法兰螺钉即与座面螺栓圆对应，不另加压紧件 */
+
+
+  /* 5) 供气管：从阴极 Ø6.35 进气管端引出，沿侧壁外侧下行，穿入后端板 */
+  function pipe(pts, r, mat, seg) {
+    var curve = new THREE.CatmullRomCurve3(pts.map(function (p) {
+      return new THREE.Vector3(p[0], p[1], p[2]);
+    }));
+    return new THREE.Mesh(new THREE.TubeGeometry(curve, seg || 96, r, 10, false), mat);
+  }
+  var inlet = CATH_C.clone().addScaledVector(CATH_D, -0.46);
+  g.add(pipe([
+    [inlet.x, inlet.y, inlet.z], [1.41, 0.03, 0.06], [1.47, -0.18, -0.14],
+    [1.50, -0.54, -0.44], [1.50, -0.88, -0.72], [1.42, -1.04, -0.84],
+    [1.18, -1.06, -0.88], [1.02, -1.00, -0.90]
+  ], 0.045, gasP));
+  /* 6) 接线座 + 加热/触持极电缆：走托臂外侧，汇到后端板同一处接头 */
+  g.add(boxAt(0.18, 0.16, 0.22, dark, 1.47, -0.06, 0.30));
+  g.add(pipe([
+    [1.47, -0.16, 0.34], [1.56, -0.16, 0.10], [1.60, -0.42, -0.32],
+    [1.58, -0.78, -0.64], [1.44, -1.02, -0.80], [1.16, -1.14, -0.84],
+    [1.00, -1.12, -0.88]
+  ], 0.055, cable));
+  /* 7) 管卡 ×2：把管 / 缆压在侧壁与托臂上 */
+  g.add(boxAt(0.20, 0.10, 0.09, dark, 1.50, -0.54, -0.44));
+  g.add(boxAt(0.20, 0.10, 0.09, dark, 1.52, -0.78, -0.64));
+  /* 8) 后端板入口衬套 ×2 */
+  g.add(hexAt(0.15, 0.07, dark, 1.02, -1.00, -0.885, 'z'));
+  g.add(hexAt(0.15, 0.07, dark, 1.00, -1.12, -0.885, 'z'));
+  return g;
+})()).labelOffset.set(0.35, -0.55, -0.30);
 
 /* =====================================================================
    B 组：PPU 电源处理与控制单元（外形按选型册图纸）
@@ -1983,10 +2088,9 @@ addPart('pressureSensor', (function () {
   return g;
 })()).labelOffset.set(-0.35, -0.90, 0.35);
 
-/* === 装配定位：把推力器组整体移到推力器安装座上方 === */
-var THR_OFFSET = new THREE.Vector3(0.10, 0.44, -0.12);
+/* === 装配定位：把推力器组整体移到推力器安装座上方（THR_OFFSET 在 A 组开头声明） === */
 ['thrShell', 'thrChannel', 'thrAnode', 'thrOuterPole', 'thrInnerPole',
- 'thrCoilOuter', 'thrCoilInner', 'thrMagShield', 'thrFlange', 'plume'].forEach(function (id) {
+ 'thrCoilOuter', 'thrCoilInner', 'thrMagShield', 'thrFlange', 'plume', 'cathodeMount'].forEach(function (id) {
   for (var i = 0; i < PARTS.length; i++) {
     if (PARTS[i].id === id && PARTS[i].group) PARTS[i].group.position.copy(THR_OFFSET);
   }
@@ -2066,7 +2170,8 @@ var HOME = { target: new THREE.Vector3(0, -0.5, -2.0), dist: 13.4, size: new THR
 (function computeExplode() {
   var c = HOME.target.clone();
   var THRSET = { thrShell: 1, thrChannel: 1, thrAnode: 1, thrOuterPole: 1, thrInnerPole: 1,
-                 thrCoilOuter: 1, thrCoilInner: 1, thrMagShield: 1, thrFlange: 1, plume: 1 };
+                 thrCoilOuter: 1, thrCoilInner: 1, thrMagShield: 1, thrFlange: 1, plume: 1,
+                 cathodeMount: 1 };
   var PPUSET = { ppuLid: 1, ppuBody: 1, ppuBase: 1, ppuConn: 1, ppuModules: 1 };
   var SUPSET = { supPlate: 1, supTank: 1, supRegulator: 1, supFlow: 1 };
   var gc = {

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>国内霍尔电推进招标采购日报</title>
-<meta name="description" content="每日跟踪国内霍尔电推进相关招标、采购、中标、成交公告。每天 08:00 自动更新，附每日知识卡、最近 7 天动态与跟踪项目台账。">
+<meta name="description" content="每日跟踪国内霍尔电推进相关招标、采购、中标、成交公告。每天 08:00 自动更新，附每日知识卡、本周汇总与跟踪项目台账。">
 <link rel="canonical" href="https://noble-li.github.io/SUNMOON-A/">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
@@ -14,385 +14,338 @@
 <meta property="og:url" content="https://noble-li.github.io/SUNMOON-A/">
 <meta property="og:locale" content="zh_CN">
 <meta name="twitter:card" content="summary">
-<link rel="icon" type="image/png" href="./assets/logo.png">
-<link rel="preload" as="image" href="./assets/hall-thruster.jpg" fetchpriority="high">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
 <style>
-  /* === 设计令牌 ===
-     一套：墨色三级 + 发丝线两级 + 一个主色。字号只取 11/12/13/15/17/21/24/34。
-     版式向「每天印一版」的公报靠：报头、双线、栏线、等宽数字，不用卡片盒子。 */
+  /* === 设计令牌：类型尺寸取自 Tailwind 默认标尺，间距与圆角只取限定档位 === */
   :root {
     --ink: #0F1115;
-    --ink-2: #454E5C;
-    --ink-3: #5F6979;
-    --line: #E3E6EA;
-    --line-2: #EEF0F3;
+    --ink-2: #4A5361;
+    --ink-3: #8A93A0;
+    --line: #E5E8EC;
+    --line-2: #EFF1F4;
+    --surface: #FFFFFF;
+    --page: #F4F5F7;
+    --tint: #FAFBFC;
     --accent: #0F4C81;
     --accent-ink: #0B3A62;
-    --accent-soft: #EEF3F8;
-    --new-bg: #FDF1EF;
-    --new-ink: #A61B12;
-    --none-bg: #F3F4F6;
+    --accent-tint: #EEF3F8;
+    --new-bg: #FEF3F2;
+    --new-ink: #B42318;
+    --none-bg: #F2F3F5;
     --none-ink: #5B6675;
     --back-bg: #EEF1F5;
-    --back-ink: #39465A;
-    --warn-bg: #FEF7E6;
-    --warn-ink: #7A4A0B;
-    --warn-line: #F1E0BC;
-    --paper: #FFFFFF;
+    --back-ink: #3A4757;
+    --kc-bg: #F3F6FA;
+    --kc-ink: #0B3A62;
+    --kc-line: #DFE6EE;
     --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  :root {
-    --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
-    --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+    --s25: 2px;  --s50: 4px;  --s75: 8px;  --s100: 12px;
+    --s200: 16px; --s300: 24px; --s400: 32px; --s500: 40px;
+    --s600: 48px; --s700: 64px; --s800: 80px; --s900: 96px;
+    --r-sm: 3px; --r-md: 5px; --r-lg: 6px; --r-xl: 8px; --r-2xl: 10px; --r-full: 9999px;
   }
 
   /* === Base === */
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+  html { scroll-padding-top: 96px; scroll-behavior: smooth; }
   html, body { margin: 0; padding: 0; }
   body {
     font-family: "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
-    line-height: 1.55;
+    line-height: 1.5;
     color: var(--ink);
-    background: #FFFFFF;
+    background: var(--page);
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
-  h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.3; }
-  p { margin: 0; }
-  ul, ol { margin: 0; padding: 0; list-style: none; }
+  h1, h2, h3, h4 { margin: 0; font-weight: 600; line-height: 1.25; }
+  p { margin: 0 0 var(--s200); }
+  p:last-child { margin-bottom: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
   b { font-weight: 600; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  ::selection { background: var(--accent-soft); color: var(--accent-ink); }
-  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-variant-numeric: tabular-nums; }
-  .ico { width: 15px; height: 15px; flex: none; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r-sm); }
+  .ico { width: 16px; height: 16px; flex: none; vertical-align: -2px; }
   .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  [hidden] { display: none !important; }
-  .skip { position: absolute; left: var(--s4); top: -100px; z-index: 60; padding: var(--s2) var(--s3);
-    background: #FFF; border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
-  .skip:focus { top: var(--s4); }
+  .skip { position: absolute; left: var(--s200); top: -100px; z-index: 60; padding: var(--s75) var(--s100);
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg);
+    font-size: 14px; font-weight: 600; transition: transform 500ms var(--ease); }
+  .skip:focus { top: var(--s200); }
 
-  /* === 顶栏：通高发丝线，像报头，不像浮动胶囊 === */
-  .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; background: #FFFFFF;
+  /* === 顶栏：通高发丝线，像报头而不是浮动胶囊 === */
+  .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0;
+    display: flex; align-items: center; gap: var(--s25);
+    padding: 0 max(var(--s300), calc((100vw - 1120px) / 2));
+    overflow-x: auto; scrollbar-width: none;
+    background: rgba(255, 255, 255, 0.96);
     border-bottom: 1px solid var(--line); }
-  .nav-inner { display: flex; align-items: center; gap: 2px;
-    padding: 0 max(var(--s6), calc((100vw - 1120px) / 2));
-    overflow-x: auto; scrollbar-width: none; }
-  .nav-inner::-webkit-scrollbar { display: none; }
-  /* 窄屏放不下，右缘一道渐隐提示还能横滑 */
-  .nav::after { content: ""; position: absolute; top: 0; right: 0; bottom: 1px; width: 32px;
-    pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.97)); }
-  @media (min-width: 641px) { .nav::after { display: none; } }
-  .nav a { padding: 14px var(--s3) 12px; border-bottom: 2px solid transparent; margin-bottom: -1px;
-    font-size: 13px; font-weight: 600; color: var(--ink-3); white-space: nowrap;
-    transition: color 180ms var(--ease), border-color 180ms var(--ease); }
-  .nav a:hover { color: var(--ink); border-bottom-color: var(--line); text-decoration: none; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { padding: 15px var(--s100) 13px; border-radius: 0;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    font-size: 14px; font-weight: 600; color: var(--ink-2); white-space: nowrap; text-decoration: none;
+    transition: color 200ms var(--ease), border-color 200ms var(--ease); }
+  .nav a:hover { color: var(--ink); border-bottom-color: var(--ink-3); }
   .nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--accent); }
 
   /* === 版心 === */
-  .page { width: 100%; max-width: 1120px; margin: 0 auto; padding: 76px var(--s6) 56px; }
-  @media (max-width: 640px) { .page { padding: 64px 20px 40px; } }
+  .page { width: 100%; max-width: 1120px; margin: 0 auto; padding: 88px var(--s300) var(--s700); }
+  @media (max-width: 640px) { .page { padding: 76px var(--s200) var(--s600); } }
 
-  /* === 报头 === */
-  .mast { padding-top: 4px; }
-  .mast-top { display: flex; align-items: center; gap: var(--s4); }
-  .mast-logo { width: 32px; height: 32px; object-fit: contain; flex: none; }
-  .mast-id { min-width: 0; }
-  .mast-title { font-size: 21px; line-height: 30px; letter-spacing: -0.01em; }
-  .mast-issuer { margin-top: 1px; font-size: 12px; line-height: 18px; color: var(--ink-3); }
-  .mast-ver { margin-left: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px; line-height: 18px; color: var(--ink-3); letter-spacing: 0.06em; text-transform: uppercase; }
-  /* 报头双线：上面 2px 实线，下面由 .mast-facts 的下边框收成一条发丝线 */
-  .mast-rule { height: 2px; background: var(--ink); margin-top: var(--s4);
-    transform-origin: left center; animation: rule-draw 620ms var(--ease) both; }
-  @keyframes rule-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  .mast-facts { display: flex; flex-wrap: wrap; align-items: baseline;
-    padding: 9px 0 11px; border-bottom: 1px solid var(--line); }
-  .mast-facts > div { display: flex; align-items: baseline; gap: 6px;
-    padding: 0 14px; border-left: 1px solid var(--line); }
-  .mast-facts > div:first-child { padding-left: 0; border-left: 0; }
-  .mast-facts dt { font-size: 12px; line-height: 18px; color: var(--ink-3); }
-  .mast-facts dd { margin: 0; font-size: 13px; line-height: 18px; font-weight: 600;
-    font-variant-numeric: tabular-nums; }
-  .mast-facts .fact-note { margin-left: auto; padding-right: 0; padding-left: 14px; }
-  .mast-facts .fact-note dd { font-weight: 400; color: var(--ink-3); }
+  /* === Hero：左文右图，图是这台设备的真实渲染 === */
+  .hero { padding: var(--s300) 0 var(--s400); }
+  .hero-brand { display: flex; align-items: center; gap: var(--s150) 14px; }
+  .hero-logo { height: 48px; width: 48px; border-radius: var(--r-full); background: var(--surface);
+    box-shadow: 0 0 0 1px var(--line); flex: none; }
+  .hero-id { display: flex; flex-direction: column; min-width: 0; }
+  .hero-site { font-size: 15px; line-height: 22px; font-weight: 600; color: var(--ink); }
+  .hero-sub { margin: 0; font-size: 13px; line-height: 20px; color: var(--ink-3); }
+  .hero-title { margin: var(--s400) 0 0; font-size: 40px; line-height: 52px; letter-spacing: -0.018em;
+    font-weight: 600; color: var(--ink); max-width: 15em; text-wrap: balance; }
+  .hero-lede { margin: var(--s250) 0 0; font-size: 17px; line-height: 28px; color: var(--ink-2);
+    max-width: 32em; text-wrap: pretty; }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s100); margin-top: var(--s400); }
 
-  /* === 头版：大标题 + 这张设备的真实渲染 === */
-  .front { display: grid; grid-template-columns: minmax(0, 1.36fr) minmax(0, 0.64fr);
-    gap: var(--s6); align-items: center; padding: 20px 0 var(--s6); }
-  .headline { font-size: 34px; line-height: 1.34; letter-spacing: -0.02em; text-wrap: balance; }
-  .lede { margin-top: 14px; font-size: 16px; line-height: 1.75; color: var(--ink-2);
-    max-width: 33em; text-wrap: pretty; }
-  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s5); }
-
-  .plate { margin: 0; }
-  .plate-link { display: block; border: 1px solid var(--line); background: #0B1226;
-    transition: border-color 200ms var(--ease); }
-  .plate-link:hover { border-color: var(--ink-3); text-decoration: none; }
-  .plate img { display: block; width: 100%; height: auto; }
-  .plate-cap { display: block; padding: 7px var(--s3); background: #FFF;
-    border-top: 1px solid var(--line-2);
-    font-size: 12px; line-height: 18px; color: var(--ink-3); }
-  .plate-link:hover .plate-cap { color: var(--ink-2); }
-
-  @keyframes settle { from { transform: translateY(10px); } to { transform: none; } }
-  .front { animation: settle 560ms var(--ease) both; }
-
-  @media (max-width: 960px) {
-    .front { grid-template-columns: minmax(0, 1fr); gap: var(--s5); padding-bottom: var(--s6); }
-    .headline { font-size: 30px; }
-    .plate { order: 2; max-width: 480px; }
-  }
-  @media (max-width: 640px) {
-    .mast-title { font-size: 18px; line-height: 26px; }
-    .mast-issuer { font-size: 11px; line-height: 17px; }
-    /* 手机上四项事实排成 2×2：竖线做分隔在换行时会落在行首，看着像误笔 */
-    .mast-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 14px; }
-    .mast-facts > div { padding: 0; border-left: 0; }
-    .mast-facts .fact-note { display: none; }
-    .headline { font-size: 24px; line-height: 1.42; }
-    .lede { font-size: 15px; line-height: 1.7; }
-    .kc-en { display: block; margin-left: 0; margin-top: 2px; }
-    .plate { order: 0; }
-  }
-
-  .btn { display: inline-flex; align-items: center; gap: var(--s2); padding: 9px var(--s4);
-    border: 1px solid transparent; border-radius: 2px;
-    font-size: 15px; font-weight: 600; line-height: 22px;
-    transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease); }
-  .btn:active { transform: translateY(1px); }
+  .btn { display: inline-flex; align-items: center; gap: var(--s75);
+    padding: var(--s75) var(--s100); border-radius: var(--r-md); border: 1px solid transparent;
+    font-size: 16px; font-weight: 600; line-height: 24px; text-decoration: none;
+    transition: background-color 200ms var(--ease), border-color 200ms var(--ease), transform 200ms var(--ease); }
+  .btn:active { transform: scale(0.98); }
   .btn-primary { background: var(--accent); color: #FFFFFF; }
   .btn-primary:hover { background: var(--accent-ink); text-decoration: none; }
-  .btn-quiet { background: #FFF; border-color: var(--line); color: var(--ink); }
+  .btn-quiet { background: var(--surface); border-color: var(--line); color: var(--ink); }
   .btn-quiet:hover { border-color: var(--ink-3); text-decoration: none; }
 
-  /* === 栏目：只有发丝线分栏，没有卡片盒子 === */
-  .sec { padding: var(--s6) 0; border-top: 1px solid var(--line); }
-  .sec:first-child { border-top: 0; padding-top: 0; }
-  .sec-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s3); margin-bottom: var(--s4); }
-  .sec-title { font-size: 21px; line-height: 30px; letter-spacing: -0.012em; font-variant-numeric: tabular-nums; }
-  .sec-flag, .sec-meta { margin-left: auto; font-size: 12px; line-height: 18px; color: var(--ink-3);
-    letter-spacing: 0.02em; font-variant-numeric: tabular-nums; }
-  .sec-note { margin: 0 0 var(--s4); max-width: 78ch; font-size: 14px; line-height: 23px; color: var(--ink-2); text-wrap: pretty; }
-  .sec-sub { display: flex; align-items: center; gap: 6px; margin: var(--s5) 0 var(--s2);
-    font-size: 12px; line-height: 18px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; }
-  .sec-sub .ico { color: var(--ink-3); }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s200) var(--s300);
+    margin: var(--s400) 0 0; padding-top: var(--s300); border-top: 1px solid var(--line); }
+  .stat-k { margin: 0; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--ink-3); }
+  .stat-v { margin: var(--s25) 0 0; font-size: 24px; line-height: 32px; font-weight: 600; color: var(--ink); }
 
-  /* 数据滞后提醒：只在真的滞后时出现，一条细带，不是警报块 */
-  .stale { margin: 0 0 var(--s4); padding: 8px 0 8px 14px; background: none; position: relative; border-top: 1px solid var(--warn-line); border-bottom: 1px solid var(--warn-line);
-    font-size: 13px; line-height: 21px; color: var(--warn-ink); }
-  .stale::before { content: ""; position: absolute; left: 0; top: 13px; width: 5px; height: 5px; background: var(--warn-ink); }
+  @media (max-width: 960px) {
+    .hero { gap: var(--s400); }
+  }
+  @media (max-width: 640px) {
+    .hero { padding: var(--s400) 0 var(--s300); }
+    .hero-title { font-size: 30px; line-height: 38px; }
+    .hero-lede { font-size: 16px; line-height: 26px; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
 
-  /* === 台账行 === */
-  .lg-row { display: grid; grid-template-columns: 62px minmax(0, 1fr); gap: 3px var(--s4);
-    padding: var(--s4) 0; border-top: 1px solid var(--line-2); }
-  .lg-row:first-child { border-top: 0; padding-top: var(--s2); }
-  .lg-main { min-width: 0; }
-  .lg-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; line-height: 24px; font-weight: 600; color: var(--accent-ink); letter-spacing: 0.02em; }
-  .lg-title { font-size: 17px; line-height: 26px; font-weight: 600; text-wrap: pretty; }
-  .lg-meta { display: flex; flex-wrap: wrap; gap: 3px var(--s4); margin-top: 5px;
-    font-size: 13px; line-height: 21px; color: var(--ink-3); }
-  .lg-meta b { font-weight: 600; color: var(--ink-2); }
-  .lg-foot { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s3); margin-top: 7px;
-    font-size: 13px; line-height: 21px; }
-  .lg-note { display: flex; gap: var(--s2); margin-top: 8px; font-size: 13px; line-height: 22px; color: var(--ink-2); text-wrap: pretty; }
-  .lg-note .ico { margin-top: 4px; color: var(--ink-3); }
-  .lg-empty { display: flex; align-items: center; gap: var(--s2); padding: var(--s3) 0 2px;
-    font-size: 15px; line-height: 24px; color: var(--ink-3); }
-  .lg-empty .ico { color: var(--ink-3); }
-  .link { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 1px 0;
-    font-size: 13px; font-weight: 600; }
-  .faint { color: var(--ink-3); font-size: 13px; }
+  /* === 卡片 === */
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl);
+    padding: var(--s300); margin-bottom: var(--s300); }
+  @media (max-width: 640px) {
+    .card { padding: var(--s200); }
+    .table-wrap { margin: 0 calc(-1 * var(--s200)) calc(-1 * var(--s200)); padding: 0 var(--s200) var(--s200); }
+  }
+  .section-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s100);
+    margin-bottom: var(--s200); }
+  .section-tag { display: inline-flex; align-items: center; gap: var(--s50);
+    padding: var(--s25) var(--s75); border-radius: var(--r-sm);
+    background: var(--accent-tint); color: var(--accent-ink);
+    font-size: 12px; line-height: 16px; font-weight: 600; }
+  .section-tag.is-card { background: var(--accent-tint); color: var(--accent-ink); }
+  .section-tag.is-week { background: #F2F4F7; color: var(--ink-2); }
+  .section-tag.is-archive { background: var(--none-bg); color: var(--none-ink); }
+  .section-title { font-size: 24px; line-height: 32px; }
+  .section-meta { margin-left: auto; font-size: 14px; line-height: 20px; color: var(--ink-3); }
+  .section-note { margin: 0 0 var(--s200); font-size: 14px; line-height: 20px; color: var(--ink-2); text-wrap: pretty; }
+  .sub-head { display: flex; align-items: center; gap: var(--s75); margin: var(--s300) 0 var(--s100);
+    font-size: 18px; line-height: 28px; font-weight: 600; }
+  .sub-head .ico { color: var(--ink-2); }
+
+  /* === 条目：四周描边、无极左条 === */
+  .item { background: var(--tint); border: 1px solid var(--line); border-radius: 0;
+    padding: var(--s200); margin: 0 0 var(--s100); }
+  .item:last-child { margin-bottom: 0; }
+  .item.is-empty { background: var(--surface); }
+  .item-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s75); }
+  .item-id { padding: var(--s25) var(--s75); border-radius: var(--r-sm); background: var(--accent); color: #FFFFFF;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 16px; font-weight: 600; }
+  .item-title { flex: 1; min-width: 240px; font-size: 18px; line-height: 28px; font-weight: 600; text-wrap: pretty; }
+  .item-meta { display: flex; flex-wrap: wrap; gap: var(--s50) var(--s200); margin-top: var(--s75);
+    font-size: 14px; line-height: 20px; color: var(--ink-2); }
+  .item-meta b { color: var(--ink); }
+  .item-foot { margin-top: var(--s100); font-size: 14px; line-height: 20px; }
+  .item-note { display: flex; gap: var(--s75); margin: var(--s100) 0 0;
+    font-size: 14px; line-height: 20px; color: var(--ink-2); text-wrap: pretty; }
+  .item-note .ico { margin-top: var(--s25); color: var(--ink-3); }
+  .link { display: inline-flex; align-items: center; gap: var(--s50); font-size: 14px; font-weight: 600; }
+  .faint { color: var(--ink-3); font-size: 14px; }
 
   /* === 徽标 === */
-  .badge { display: inline-block; padding: 0 5px; border-radius: 2px;
-    font-size: 11px; line-height: 17px; font-weight: 600; letter-spacing: 0.02em; }
-  .badge-new { background: var(--accent-soft); color: var(--accent-ink); }
+  .badge { display: inline-block; padding: var(--s25) var(--s75); border-radius: var(--r-sm);
+    font-size: 12px; line-height: 16px; font-weight: 600; }
+  .badge-new { background: var(--new-bg); color: var(--new-ink); }
   .badge-none { background: var(--none-bg); color: var(--none-ink); }
   .badge-back { background: var(--back-bg); color: var(--back-ink); }
 
   /* === 时间节点 === */
-  .tl li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 2px var(--s4);
-    padding: var(--s3) 0; border-top: 1px solid var(--line-2); }
-  .tl li:first-child { border-top: 0; padding-top: var(--s2); }
-  .tl-date { display: flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 13px; line-height: 22px;
-    font-weight: 600; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
-  .tl-event { font-size: 15px; line-height: 22px; font-weight: 600; }
-  .tl-detail { grid-column: 2; font-size: 13px; line-height: 21px; color: var(--ink-3); text-wrap: pretty; }
-  .empty-line { font-size: 14px; line-height: 22px; color: var(--ink-3); }
+  .timeline { margin: 0; }
+  .timeline li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s50) var(--s100);
+    padding: var(--s100) 0; border-bottom: 1px solid var(--line-2); }
+  .timeline li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .up-date { display: inline-flex; align-items: center; gap: var(--s50); min-width: 148px;
+    font-size: 14px; line-height: 20px; font-weight: 600; color: var(--accent-ink);
+    font-variant-numeric: tabular-nums; }
+  .up-event { font-size: 16px; line-height: 24px; font-weight: 600; }
+  .up-detail { width: 100%; padding-left: 160px; font-size: 14px; line-height: 20px; color: var(--ink-2); text-wrap: pretty; }
   @media (max-width: 640px) {
-    .tl li { grid-template-columns: minmax(0, 1fr); }
-    .tl-detail { grid-column: 1; }
+    .up-date { min-width: 0; }
+    .up-detail { padding-left: 0; }
   }
 
-  /* === 最近 7 天 === */
-  .wk { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
-    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-2); }
-  .wk-cell { padding: var(--s3) var(--s3) 14px; border-left: 1px solid var(--line-2); }
-  .wk-cell:first-child { border-left: 0; padding-left: 0; }
-  .wk-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 11px; line-height: 16px; color: var(--ink-3); letter-spacing: 0.02em; }
-  .wk-day { font-size: 12px; line-height: 18px; color: var(--ink-3); }
-  .wk-num { margin-top: var(--s2); font-size: 15px; line-height: 22px; font-weight: 400; color: var(--ink-3); }
-  .wk-cell.is-new .wk-num { font-weight: 600; color: var(--ink); }
-  .wk-sub { font-size: 12px; line-height: 18px; color: var(--ink-3); }
-  @media (max-width: 720px) {
-    .wk { grid-template-columns: minmax(0, 1fr); border-top: 0; }
-    .wk-cell { display: grid; grid-template-columns: 74px 1fr auto; align-items: baseline;
-      gap: var(--s3); padding: 9px 0; border-left: 0; border-top: 1px solid var(--line-2); }
-    .wk-cell:first-child { border-top: 0; }
-    .wk-num { margin-top: 0; }
-  }
+  /* === 本周汇总 === */
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: var(--s100); }
+  .week { background: var(--tint); border: 1px solid var(--line); border-radius: 0; padding: var(--s100);
+    transition: transform 500ms var(--ease), border-color 300ms var(--ease); }
+  .week:hover { transform: translateY(-2px); border-color: var(--ink-3); }
+  .week-date { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 16px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+  .week-day { margin-top: var(--s25); font-size: 20px; line-height: 28px; font-weight: 600; }
+  .week-status { margin-top: var(--s75); }
+  .empty-line { margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-2); }
+
+  /* 数据滞后提醒（只在真的滞后时显示） */
+  .stale-note { margin: var(--s75) 0 0; padding: var(--s75) var(--s100); border-radius: var(--r-sm);
+    background: #FEF3C7; border: 1px solid #FDE68A; color: #92400E;
+    font-size: 13px; line-height: 18px; }
+  .stale-note[hidden] { display: none; }
 
   /* === 每日知识卡 === */
-  .kc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
-  .kc-cat { padding: 0 5px; border-radius: 2px; background: var(--accent-soft); color: var(--accent-ink);
-    font-size: 11px; line-height: 17px; font-weight: 600; }
-  .kc-no { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; line-height: 17px; color: var(--ink-3); }
-  .kc-title { margin: var(--s3) 0 var(--s2); font-size: 24px; line-height: 34px; letter-spacing: -0.012em; text-wrap: balance; }
-  .kc-en { margin-left: var(--s2); font-size: 13px; line-height: 20px; font-weight: 400; color: var(--ink-3); }
-  .kc-oneliner { font-size: 17px; line-height: 28px; font-weight: 600; color: var(--accent-ink); max-width: 38em; text-wrap: pretty; }
-  .kc-detail { margin-top: var(--s3); font-size: 15px; line-height: 27px; color: var(--ink-2); max-width: 40em; text-wrap: pretty; }
-  .kc-note { margin-top: var(--s5); padding: var(--s4) 18px; background: #F6F8FB;
-    font-size: 14px; line-height: 24px; color: var(--ink-2); }
-  .kc-note-title { display: flex; align-items: center; gap: 5px; margin: 0 0 6px;
-    font-size: 13px; line-height: 20px; font-weight: 600; color: var(--accent-ink); }
-  .kc-note p, .kc-note > span { font-size: 14px; line-height: 24px; color: var(--ink-2); }
-  .kc-foot { max-width: 76ch; margin-top: var(--s4); font-size: 11px; line-height: 18px; color: var(--ink-3); }
+  .kc-meta { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s75); }
+  .kc-cat { padding: var(--s25) var(--s75); border-radius: var(--r-sm);
+    background: var(--kc-bg); border: 1px solid var(--kc-line); color: var(--kc-ink);
+    font-size: 12px; line-height: 16px; font-weight: 600; }
+  .kc-no { font-size: 12px; line-height: 16px; color: var(--ink-3); }
+  .kc-title { margin: var(--s200) 0 var(--s75); font-size: 24px; line-height: 32px; }
+  .kc-title .kc-en { margin-left: var(--s75); font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink-3); }
+  .kc-oneliner { margin: 0 0 var(--s100); font-size: 18px; line-height: 28px; font-weight: 600;
+    color: var(--accent-ink); text-wrap: pretty; }
+  .kc-detail { margin: 0; color: var(--ink-2); text-wrap: pretty; }
+  .kc-watch { margin: var(--s200) 0 0; padding: var(--s200); border: 1px solid var(--kc-line);
+    border-radius: 0; background: var(--kc-bg); color: #134E4A; font-size: 14px; line-height: 20px; text-wrap: pretty; }
+  .kc-foot { margin: var(--s200) 0 0; font-size: 12px; line-height: 16px; color: var(--ink-3); }
 
   /* === 往期回顾 === */
-  .kc-review { margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid var(--line-2); }
-  .kc-review-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s4); }
-  .kc-review-title { font-size: 13px; line-height: 20px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.04em; }
-  .kc-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: auto; }
-  .kc-nav-btn { padding: 3px 10px; border: 1px solid var(--line); border-radius: 2px;
-    background: #FFF; color: var(--ink-2); font: inherit; font-size: 12px; line-height: 20px; cursor: pointer;
-    transition: border-color 180ms var(--ease), color 180ms var(--ease); }
+  .kc-review { margin: var(--s300) 0 0; padding-top: var(--s200); border-top: 1px solid var(--line-2); }
+  .kc-review-head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s75) var(--s200); }
+  .kc-review-title { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; color: var(--ink); }
+  .kc-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s75); margin-left: auto; }
+  .kc-nav-btn { padding: var(--s25) var(--s100); border: 1px solid var(--line);
+    border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2);
+    font: inherit; font-size: 13px; line-height: 20px; cursor: pointer;
+    transition: border-color 200ms var(--ease), color 200ms var(--ease); }
   .kc-nav-btn:hover:not(:disabled) { border-color: var(--ink-3); color: var(--ink); }
   .kc-nav-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-  .kc-nav-btn.is-strong { color: var(--accent-ink); border-color: #CFDCE9; background: var(--accent-soft); font-weight: 600; }
+  .kc-nav-btn.is-strong { color: var(--kc-ink); border-color: var(--kc-line); background: var(--kc-bg); font-weight: 600; }
   .kc-pick { display: inline-flex; align-items: center; }
-  .kc-pick input { padding: 2px 6px; border: 1px solid var(--line); border-radius: 2px;
-    background: #FFF; color: var(--ink-2); font: inherit; font-size: 12px; line-height: 20px; }
-  .kc-hist { display: grid; gap: 1px; margin-top: var(--s3); }
-  .kc-hist.is-collapsed li:nth-child(n + 7) { display: none; }
-  .kc-hist li.is-on button { background: var(--accent-soft); color: var(--accent-ink); font-weight: 600; }
-  .kc-hist button { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s3);
-    width: 100%; padding: 7px var(--s3); border: 0; border-radius: 2px; background: none;
-    color: var(--ink-2); text-align: left; font: inherit; font-size: 13px; line-height: 21px; cursor: pointer;
-    transition: background-color 160ms var(--ease); }
-  .kc-hist button:hover { background: #F7F8FA; }
-  .kc-hist .kc-hd { min-width: 92px; color: var(--ink-3);
+  .kc-pick input { padding: var(--s25) var(--s75); border: 1px solid var(--line);
+    border-radius: var(--r-sm); background: var(--surface); color: var(--ink-2);
+    font: inherit; font-size: 13px; line-height: 20px; }
+  .kc-hist { margin: var(--s200) 0 0; padding: 0; list-style: none;
+    display: grid; gap: var(--s25); max-height: 320px; overflow-y: auto; }
+  .kc-hist li { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s75); }
+  .kc-hist button { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s75);
+    width: 100%; padding: var(--s50) var(--s75); border: 1px solid transparent;
+    border-radius: var(--r-sm); background: none; color: var(--ink-2); text-align: left;
+    font: inherit; font-size: 14px; line-height: 20px; cursor: pointer;
+    transition: background-color 200ms var(--ease), border-color 200ms var(--ease); }
+  .kc-hist button:hover { background: var(--tint); border-color: var(--line-2); }
+  .kc-hist .kc-hd { min-width: 96px; color: var(--ink-3);
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
-  .kc-hist .kc-hcat { padding: 0 5px; border-radius: 2px; background: var(--accent-soft);
-    color: var(--accent-ink); font-size: 11px; line-height: 18px; }
-  .kc-hist .kc-hnow { margin-left: auto; color: var(--ink-3); font-size: 11px; }
-  .kc-more { margin-top: var(--s2); padding: 4px 10px; border: 1px solid var(--line); border-radius: 2px;
-    background: #FFF; color: var(--ink-2); font: inherit; font-size: 12px; line-height: 20px; cursor: pointer; }
-  .kc-more:hover { border-color: var(--ink-3); color: var(--ink); }
-  /* 手机上把状态标记收起来，否则每行都会被撑成两行 */
-  @media (max-width: 640px) { .kc-hist .kc-hnow { display: none; } }
+  .kc-hist .kc-hcat { padding: 0 var(--s50); border-radius: var(--r-sm);
+    background: var(--kc-bg); color: var(--kc-ink); font-size: 12px; line-height: 18px; }
+  .kc-hist li.is-on button { background: var(--kc-bg); border-color: var(--kc-line); color: var(--kc-ink); font-weight: 600; }
+  .kc-hist .kc-hnow { color: var(--ink-3); font-size: 12px; }
 
   /* === 历史归档 === */
-  .month { display: flex; align-items: baseline; gap: var(--s2); margin: var(--s5) 0 2px;
-    padding-bottom: 5px; border-bottom: 1px solid var(--line);
-    font-size: 12px; line-height: 18px; font-weight: 600; color: var(--ink-2); letter-spacing: 0.06em; }
-  .month:first-child { margin-top: var(--s2); }
-  .entry { border-bottom: 1px solid var(--line-2); background: none;
-    /* 归档二十多条：离屏的直接跳过布局与绘制；46px 是收起状态实测高度 */
-    content-visibility: auto; contain-intrinsic-size: auto 46px; }
-  .entry > summary { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3);
-    padding: 11px 0; cursor: pointer; font-size: 15px; line-height: 22px; font-weight: 600; list-style: none;
-    transition: background-color 160ms var(--ease); }
-  .entry > summary:hover { background: #FAFBFC; }
+  .month { display: flex; align-items: center; gap: var(--s75); margin: var(--s300) 0 var(--s100);
+    font-size: 18px; line-height: 28px; font-weight: 600; color: var(--accent-ink); }
+  .month::before { content: ""; width: 3px; height: 16px; background: var(--accent); border-radius: var(--r-sm); }
+  .month:first-child { margin-top: 0; }
+  .entry { border: 1px solid var(--line); border-radius: 0; margin-bottom: var(--s75); background: var(--surface);
+    transition: border-color 300ms var(--ease);
+    /* 归档里二十多条：离屏的直接跳过布局与绘制，滚到附近才渲染。
+       60px 是收起状态（只有 summary）的实测高度，浏览器首次渲染后会记住真实值。 */
+    content-visibility: auto; contain-intrinsic-size: auto 60px; }
+  .entry:hover { border-color: var(--ink-3); }
+  .entry > summary { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s75);
+    padding: var(--s100) var(--s200); cursor: pointer; font-size: 16px; line-height: 24px; font-weight: 600;
+    list-style: none; }
   .entry > summary::-webkit-details-marker { display: none; }
-  .entry > summary::after { content: ""; width: 6px; height: 6px; margin-left: auto;
-    border-right: 1.5px solid var(--ink-3); border-bottom: 1.5px solid var(--ink-3);
-    transform: rotate(45deg) translateY(-1px); transition: transform 300ms var(--ease); }
-  .entry[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
-  .entry-date { display: inline-flex; align-items: baseline; gap: 6px; min-width: 186px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
-  .entry-brief { flex: 1; min-width: 0; font-size: 12px; line-height: 20px; font-weight: 400; color: var(--ink-3); }
-  .entry-body { padding: 2px 0 var(--s5); }
-  .entry-body h4 { margin: var(--s3) 0 var(--s2); font-size: 11px; line-height: 18px;
-    font-weight: 600; color: var(--ink-3); letter-spacing: 0.06em; }
-  .entry-limit { display: flex; gap: 6px; margin-top: var(--s3); font-size: 12px; line-height: 21px; color: var(--ink-3); }
-  .entry-limit .ico { margin-top: 4px; }
-  @media (max-width: 640px) { .entry-date { min-width: 0; } }
+  .entry > summary::after { content: ""; width: 8px; height: 8px; margin-left: auto;
+    border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+    transform: rotate(45deg); transition: transform 500ms var(--ease); }
+  .entry[open] > summary::after { transform: rotate(-135deg); }
+  .entry-date { display: inline-flex; align-items: center; gap: var(--s50);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+  .entry-brief { flex: 1; min-width: 200px; font-size: 14px; line-height: 20px; font-weight: 400; color: var(--ink-3); }
+  .entry-body { padding: 0 var(--s200) var(--s200); }
+  .entry-body h4 { margin: var(--s200) 0 var(--s75); font-size: 14px; line-height: 20px; color: var(--ink-2); }
+  .entry-body > p { font-size: 16px; line-height: 24px; text-wrap: pretty; }
+  .entry-limit { margin: var(--s200) 0 0; font-size: 14px; line-height: 20px; color: var(--ink-2); }
 
   /* === 跟踪表 === */
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { overflow-x: auto; margin: 0 calc(-1 * var(--s300)) calc(-1 * var(--s300)); padding: 0 var(--s300) var(--s300); }
   .tracked-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 22px; table-layout: fixed; }
-  .tracked-table th { padding: 7px var(--s3) 7px 0; border-bottom: 1px solid var(--line);
-    text-align: left; font-size: 11px; line-height: 18px; font-weight: 600; color: var(--ink-3);
-    letter-spacing: 0.06em; white-space: nowrap; }
-  .tracked-table td { padding: var(--s3) var(--s3) var(--s3) 0; border-bottom: 1px solid var(--line-2); vertical-align: top; }
-  .tracked-table tbody tr { transition: background-color 160ms var(--ease); }
-  .tracked-table tbody tr:hover { background: #FAFBFC; }
-  .tracked-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; line-height: 22px; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+  .tracked-table th, .tracked-table td { text-align: left; padding: var(--s100) var(--s100) var(--s100) 0; vertical-align: top;
+    border-bottom: 1px solid var(--line-2); vertical-align: top; }
+  .tracked-table th { background: var(--tint); font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .tracked-table tbody tr { transition: background-color 300ms var(--ease); }
+  .tracked-table tbody tr:hover { background: var(--tint); }
+  .tracked-id { font-weight: 600; color: var(--accent-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: nowrap; }
 
-  /* 手机上五列表格没法读：每行摊成一块，用标签代替表头 */
-  @media (max-width: 760px) {
-    .table-wrap { overflow: visible; }
-    .tracked-table { display: block; font-size: 14px; }
-    .tracked-table thead { display: none; }
-    .tracked-table tbody { display: block; }
-    .tracked-table tr { display: grid; grid-template-columns: 40px minmax(0, 1fr);
-      gap: 3px 10px; padding: var(--s3) 0; border-bottom: 1px solid var(--line-2); }
-    .tracked-table td { display: block; padding: 0; border: 0; }
-    .tracked-table td:nth-child(1), .tracked-table td:nth-child(2) { grid-row: 1; font-weight: 600; }
-    .tracked-table td:nth-child(3), .tracked-table td:nth-child(4), .tracked-table td:nth-child(5) {
-      grid-column: 2; font-size: 12px; line-height: 20px; color: var(--ink-3); }
-    .tracked-table td:nth-child(3)::before { content: "采购人 · "; }
-    .tracked-table td:nth-child(4)::before { content: "金额 · "; }
-    .tracked-table td:nth-child(5)::before { content: "节点 · "; }
-  }
-
-  /* === 关于 === */
-  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s7); }
-  .faq h3 { font-size: 15px; line-height: 23px; }
-  .faq p { margin-top: 5px; font-size: 14px; line-height: 24px; color: var(--ink-2); text-wrap: pretty; }
-  @media (max-width: 760px) { .faq { grid-template-columns: minmax(0, 1fr); gap: var(--s4); } }
+  /* === 关于 / FAQ === */
+  .faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s300) var(--s400); }
+  @media (max-width: 760px) { .faq { grid-template-columns: minmax(0, 1fr); } }
+  .faq h3 { font-size: 17px; line-height: 26px; font-weight: 600; }
+  .faq p { margin: var(--s75) 0 0; color: var(--ink-2); text-wrap: pretty; }
 
   /* === 加载骨架：形状与真实版式一致 === */
-  .skeleton { display: grid; gap: var(--s3); padding: var(--s2) 0;
-    animation: pulse 1500ms var(--ease) infinite alternate; }
-  .skel { height: 15px; background: var(--line-2); }
-  .skel.wide { height: 52px; }
-  @keyframes pulse { from { opacity: 0.55; } to { opacity: 1; } }
-
-  /* === 检索受限说明 === */
-  .sec-limits { padding-top: var(--s5); }
-  .limits-title { display: flex; align-items: baseline; gap: 6px; cursor: pointer; list-style: none;
-    font-size: 12px; line-height: 18px; font-weight: 600; color: var(--ink-3); letter-spacing: 0.04em; }
-  .limits-title::-webkit-details-marker { display: none; }
-  .limits-title::after { content: "展开"; font-weight: 400; }
-  .limits-box[open] .limits-title::after { content: "收起"; }
-  .limits-title:hover { color: var(--ink-2); }
-  .limits-box p { margin-top: var(--s2); max-width: 74ch; font-size: 13px; line-height: 22px; color: var(--ink-3); text-wrap: pretty; }
+  .skeleton { display: grid; gap: var(--s100); animation: pulse 1600ms var(--ease) infinite alternate; }
+  .skel { height: 16px; background: var(--line-2); border-radius: var(--r-sm); }
+  .skel.wide { height: 56px; }
+  @keyframes pulse { from { opacity: 0.6; } to { opacity: 1; } }
 
   /* === 页脚 === */
-  .site-footer { margin-top: var(--s6); padding-top: var(--s4); border-top: 1px solid var(--line);
-    font-size: 12px; line-height: 20px; color: var(--ink-3); }
-  .site-footer p + p { margin-top: 3px; }
-  .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-top: var(--s3); }
+  .site-footer { padding: var(--s400) 0 0; border-top: 1px solid var(--line);
+    font-size: 14px; line-height: 20px; color: var(--ink-3); }
+  .site-footer p { margin: 0 0 var(--s75); }
+  .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s75); margin-top: var(--s200); }
   .footer-links a { color: var(--ink-2); font-weight: 600; }
-  .footer-links span { color: var(--line); }
 
-  .error-inline { color: var(--new-ink); font-size: 14px; line-height: 21px; }
+  /* === 检索受限说明：页脚之前的一条窄注记，不占正文视觉重量 === */
+  .limits { margin-top: var(--s500); padding-top: var(--s250); border-top: 1px solid var(--line-2); }
+  .limits-title { margin: 0 0 var(--s50); font-size: 13px; line-height: 18px; font-weight: 600;
+    color: var(--ink-3); letter-spacing: 0.01em; }
+  .limits p { margin: 0; font-size: 13px; line-height: 21px; color: var(--ink-3); max-width: 88ch;
+    text-wrap: pretty; }
+
+  /* === 滚动进入：轻量淡入，一屏以上的长区块只淡化不位移 === */
+  .reveal { opacity: 0; transform: translateY(var(--s300));
+    transition: opacity 520ms var(--ease), transform 520ms var(--ease); }
+  .reveal.is-in { opacity: 1; transform: none; }
+  /* 历史归档、跟踪项目这类超过一屏的区块：整层平移会让浏览器重绘上千像素，只做淡入 */
+  .reveal.is-tall { transform: none; transition: none; }
+  /* 首屏预点亮的区块直接就位，不播动画（放在最后，优先级高于上面两条） */
+  .reveal.no-anim, .reveal.no-anim.is-tall { transition: none; }
 
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .mast-rule, .front { animation: none; }
-    .btn:active { transform: none; }
+    .reveal, .reveal.is-in { opacity: 1; transform: none; transition: none; }
+    .tagline-text .w { color: var(--ink); transition: none; }
+    .week, .week:hover, .btn:active, .nav a:active { transform: none; }
     .skeleton { animation: none; }
   }
+
+  /* === 内联错误态（不弹窗、写清原因与下一步） === */
+  .error-inline { color: var(--new-ink); font-size: 14px; line-height: 20px; }
+  .kc-watch-title { display: flex; align-items: center; gap: var(--s50);
+    margin: 0 0 var(--s75); font-size: 14px; line-height: 20px; font-weight: 600; color: var(--kc-ink); }
 </style>
 <script type="application/ld+json">
 {
@@ -413,7 +366,7 @@
           "name": "这份日报多久更新一次？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐。"
+            "text": "每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐，补更覆盖的日期范围写在当日条目开头。"
           }
         },
         {
@@ -450,77 +403,63 @@
 <a class="skip" href="#main">跳到主要内容</a>
 
 <nav class="nav" aria-label="页面导航">
-  <div class="nav-inner">
   <a href="#today" id="navToday">最新一期</a>
   <a href="#card">每日知识卡</a>
-  <a href="#week">最近 7 天</a>
+  <a href="#week">本周汇总</a>
   <a href="#archive">历史归档</a>
   <a href="#tracked">跟踪项目</a>
   <a href="#about">关于</a>
-  <a href="./hall-thruster.html?v=22">3D 拆解</a>
-  </div>
+  <a href="./hall-thruster.html?v=23">3D 拆解</a>
 </nav>
 
 <div class="page">
+<main id="main">
 
-  <header class="mast">
-    <div class="mast-top">
-      <img class="mast-logo" src="./assets/logo.png" width="32" height="32" alt="">
-      <div class="mast-id">
-        <p class="mast-title" id="siteTitle">国内霍尔电推进招标采购日报</p>
-        <p class="mast-issuer" id="siteIssuer">中科院微小卫星创新研究院 · 商业航天电推进产业链</p>
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="hero-brand">
+        <img class="hero-logo" src="data:image/png;base64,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" alt="SUNMOON-A 日报标识">
+        <div class="hero-id">
+          <span class="hero-site" id="siteTitle">国内霍尔电推进招标采购日报</span>
+          <span class="hero-sub" id="siteSubtitle">每日 08:00 自动更新</span>
+        </div>
       </div>
-      <span class="mast-ver" id="siteVer">v1.3</span>
-    </div>
-    <div class="mast-rule" aria-hidden="true"></div>
-    <dl class="mast-facts">
-      <div><dt>最新一期</dt><dd id="todayDate">—</dd></div>
-      <div><dt>在跟</dt><dd><span id="trackedCount">—</span> 个项目</dd></div>
-      <div><dt>已记录</dt><dd><span id="reportCount">—</span> 期</dd></div>
-      <div><dt>知识卡</dt><dd id="cardIssue">—</dd></div>
-      <div class="fact-note"><dt class="sr-only">更新</dt><dd id="siteSubtitle">每日 08:00 自动更新</dd></div>
-    </dl>
-  </header>
-
-  <div class="front">
-    <div class="front-copy">
-      <h1 class="headline">把散在十几个平台的公告，<br>收进一页每天自动更新的台账。</h1>
-      <p class="lede">只记录能从公开渠道核到的条目：招标、采购、中标、成交，以及每个项目下一个关键节点。每天 08:00 更新，漏跑会在下一次运行补齐。</p>
-      <div class="actions">
+      <h1 class="hero-title">把散在十几个平台的公告，<br>收进一页每天自动更新的台账。</h1>
+      <p class="hero-lede">只记录能从公开渠道核到的条目：招标、采购、中标、成交，以及每个项目下一个关键节点。每天 08:00 更新一版，漏跑会在下一条里写明补更范围。</p>
+      <div class="hero-actions">
         <a class="btn btn-primary" href="#today" id="heroTodayBtn">查看最新一期<svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a class="btn btn-quiet" href="#archive">浏览历史归档</a>
       </div>
     </div>
-    <figure class="plate">
-      <a class="plate-link" href="./hall-thruster.html?v=22" aria-label="霍尔电推进系统 3D 拆解">
-        <img src="./assets/hall-thruster.jpg" width="720" height="700" loading="eager" decoding="async" fetchpriority="high"
-          alt="霍尔电推进系统结构渲染：放电室、磁路、储供单元与推力器本体">
-        <span class="plate-cap">霍尔电推进系统 · 3D 拆解 ↗</span>
-      </a>
-    </figure>
-  </div>
+  </header>
 
-<main id="main">
+  <dl class="stats">
+    <div><dt class="stat-k">数据截至</dt><dd class="stat-v mono" id="todayDate">—</dd></div>
+    <div><dt class="stat-k">在跟项目</dt><dd class="stat-v"><span id="trackedCount">—</span></dd></div>
+    <div><dt class="stat-k">已记录期数</dt><dd class="stat-v"><span id="reportCount">—</span></dd></div>
+    <div><dt class="stat-k">知识卡</dt><dd class="stat-v" id="cardIssue">—</dd></div>
+  </dl>
+
 
   <!-- 今日详情 -->
-  <section class="sec" id="today" aria-busy="true">
-    <div class="sec-head">
-      <h2 class="sec-title" id="todayDateLong">正在载入</h2>
-      <span class="sec-flag" id="todayTagText">最新一期</span>
+  <section class="card" id="today" aria-busy="true">
+    <div class="section-head">
+      <span class="section-tag" id="todayTag"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.5v7M6.5 10h7"/></svg><span id="todayTagText">最新一期</span></span>
+      <h2 class="section-title" id="todayDateLong">正在载入</h2>
     </div>
-    <p id="todaySummary" hidden>正在读取今天的记录。</p>
-    <p class="stale" id="staleNote" hidden></p>
-    <h3 class="sec-sub"><span id="todayNewHead">本期新增</span></h3>
+    <p class="stale-note" id="staleNote" hidden></p>
+    <p id="todaySummary">正在读取今天的记录。</p>
+    <h3 class="sub-head"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6.5v7M6.5 10h7"/></svg><span id="todayNewHead">本期新增</span></h3>
     <div id="todayNew"><div class="skeleton"><div class="skel wide"></div><div class="skel"></div><div class="skel"></div></div></div>
-    <h3 class="sec-sub">近期值得关注的时间节点</h3>
-    <ul class="tl" id="todayUpcoming"><li class="empty-line">正在载入时间节点。</li></ul>
+    <h3 class="sub-head"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2"/><path d="M3.5 8.5h13M7 3v3M13 3v3"/></svg>近期值得关注的时间节点</h3>
+    <ul class="timeline" id="todayUpcoming"><li class="empty-line">正在载入时间节点。</li></ul>
   </section>
 
   <!-- 每日知识卡（按日期自动轮换，云端每天 08:00 记录一次） -->
-  <section class="sec" id="card" hidden>
-    <div class="sec-head">
-      <h2 class="sec-title">每日知识卡</h2>
-      <span class="sec-flag" id="cardDateLong">—</span>
+  <section class="card" id="card" hidden>
+    <div class="section-head">
+      <span class="section-tag is-card"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h5a2 2 0 0 1 2 2v9a2 2 0 0 0-2-1.5H4V5Z"/><path d="M16 5h-3a2 2 0 0 0-2 2v9a2 2 0 0 1 2-1.5h3V5Z"/></svg>每日知识卡</span>
+      <h2 class="section-title" id="cardDateLong">—</h2>
     </div>
     <div class="kc-meta">
       <span class="kc-cat" id="kcCat">—</span>
@@ -529,9 +468,9 @@
     <h3 class="kc-title"><span id="kcTitle">—</span><span class="kc-en" id="kcEn"></span></h3>
     <p class="kc-oneliner" id="kcOneLiner"></p>
     <p class="kc-detail" id="kcDetail"></p>
-    <div class="kc-note" id="kcWatch"></div>
+    <div class="kc-watch" id="kcWatch"></div>
 
-    <!-- 往期回顾：轮换只依赖「日期 + 词库」，任何一天的历史卡片都能离线算出来 -->
+    <!-- 往期回顾：轮换只依赖「日期 + 词库」，所以任何一天的历史卡片都能离线算出来 -->
     <div class="kc-review">
       <div class="kc-review-head">
         <h4 class="kc-review-title">往期回顾</h4>
@@ -546,46 +485,47 @@
         </div>
       </div>
       <ol class="kc-hist" id="kcHist"></ol>
-      <button class="kc-more" id="kcMore" type="button" hidden>展开全部</button>
     </div>
 
     <p class="kc-foot" id="kcFoot"></p>
   </section>
 
-  <!-- 最近 7 天 -->
-  <section class="sec" id="week">
-    <div class="sec-head">
-      <h2 class="sec-title">最近 7 天</h2>
-      <span class="sec-meta">按北京时间自然日</span>
+  <!-- 本周汇总 -->
+  <section class="card" id="week">
+    <div class="section-head">
+      <span class="section-tag is-week"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1"/><rect x="11" y="3.5" width="5.5" height="5.5" rx="1"/><rect x="3.5" y="11" width="5.5" height="5.5" rx="1"/><rect x="11" y="11" width="5.5" height="5.5" rx="1"/></svg>本周汇总</span>
+      <h2 class="section-title">最近 7 天动态</h2>
+      <span class="section-meta">按北京时间自然日</span>
     </div>
-    <div class="wk" id="weekGrid"><div class="skeleton"><div class="skel wide"></div></div></div>
+    <div class="week-grid" id="weekGrid"><div class="skeleton"><div class="skel wide"></div></div></div>
   </section>
 
   <!-- 历史归档 -->
-  <section class="sec" id="archive">
-    <div class="sec-head">
-      <h2 class="sec-title">历史归档</h2>
-      <span class="sec-meta">按日期倒序 · 逐条可展开</span>
+  <section class="card" id="archive">
+    <div class="section-head">
+      <span class="section-tag is-archive"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="3.5" rx="1"/><path d="M4.5 8v7.5h11V8M8 11h4"/></svg>历史归档</span>
+      <h2 class="section-title">按日期倒序的完整记录</h2>
     </div>
-    <p class="sec-note">2026 年 10 月起为每日跟踪记录；2025 年 6 月至 2026 年 9 月为事件式回填（依据《霍尔电推进招标采购与标书技术指标汇编》），标注「回填」的条目不是逐日覆盖。</p>
+    <p class="section-note">2026 年 10 月起为每日跟踪记录；2025 年 6 月至 2026 年 9 月为事件式回填（依据《霍尔电推进招标采购与标书技术指标汇编》），标注「回填」的条目不是逐日覆盖。</p>
     <div id="historyList"><div class="skeleton"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
   </section>
 
   <!-- 跟踪项目全表 -->
-  <section class="sec" id="tracked">
-    <div class="sec-head">
-      <h2 class="sec-title" id="trackedTitle">跟踪项目全表</h2>
-      <span class="sec-meta">含每个项目的下一关键节点</span>
+  <section class="card" id="tracked">
+    <div class="section-head">
+      <span class="section-tag"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="13" height="12" rx="1.5"/><path d="M3.5 8h13M3.5 12h13M8 8v8"/></svg>跟踪项目</span>
+      <h2 class="section-title" id="trackedTitle">跟踪项目全表</h2>
+      <span class="section-meta">含每个项目的下一关键节点</span>
     </div>
     <div class="table-wrap">
       <table class="tracked-table" id="trackedTable">
         <caption class="sr-only" id="trackedCaption">跟踪项目表：编号、项目名称、采购人、金额、下一关键节点</caption>
-        <colgroup>
-          <col style="width: 6%"><col style="width: 31%"><col style="width: 17%">
-          <col style="width: 13%"><col style="width: 33%">
-        </colgroup>
         <thead>
-          <tr><th scope="col">编号</th><th scope="col">项目名称</th><th scope="col">采购人</th><th scope="col">金额</th><th scope="col">下一关键节点</th></tr>
+          <colgroup>
+              <col style="width: 6%"><col style="width: 31%"><col style="width: 17%">
+              <col style="width: 13%"><col style="width: 33%">
+            </colgroup>
+            <tr><th scope="col">编号</th><th scope="col">项目名称</th><th scope="col">采购人</th><th scope="col">金额</th><th scope="col">下一关键节点</th></tr>
         </thead>
         <tbody></tbody>
       </table>
@@ -593,14 +533,15 @@
   </section>
 
   <!-- 关于 / 常见问题 -->
-  <section class="sec" id="about">
-    <div class="sec-head">
-      <h2 class="sec-title">这份日报怎么读</h2>
+  <section class="card" id="about">
+    <div class="section-head">
+      <span class="section-tag"><svg class="ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 9v4M10 6.8v.1"/></svg>关于</span>
+      <h2 class="section-title">这份日报怎么读</h2>
     </div>
     <div class="faq">
       <div>
         <h3>多久更新一次？</h3>
-        <p>每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐，不假装那天有更新。</p>
+        <p>每天 08:00（北京时间）由云端任务抓取公开公告并与台账比对。任务漏跑时，下一次运行会把缺口一次补齐，补更覆盖的日期范围写在当日条目开头，不假装那天有更新。</p>
       </div>
       <div>
         <h3>数据从哪里来？</h3>
@@ -617,12 +558,10 @@
     </div>
   </section>
 
-  <!-- 检索受限说明：只在这期确实有覆盖不到的平台时才显示 -->
-  <section class="sec sec-limits" id="limits">
-    <details class="limits-box">
-      <summary class="limits-title">检索受限说明</summary>
-      <p id="todayConstraints">—</p>
-    </details>
+  <!-- 检索受限说明：放在页面最末，只在这期确实有覆盖不到的平台时才显示 -->
+  <section class="limits" id="limits">
+    <h2 class="limits-title">检索受限说明</h2>
+    <p id="todayConstraints">—</p>
   </section>
 
 </main>
@@ -632,14 +571,14 @@
   <p>本日报为公开信息整理，仅供参考；正式投标请以招标文件与官方公告为准。</p>
   <p class="footer-links">
     <a href="#about">关于这份日报</a><span aria-hidden="true">·</span>
-    <a href="./hall-thruster.html?v=22">霍尔电推进系统 3D 拆解</a><span aria-hidden="true">·</span>
+    <a href="./hall-thruster.html?v=23">霍尔电推进系统 3D 拆解</a><span aria-hidden="true">·</span>
     <a href="https://github.com/Noble-Li/SUNMOON-A">仓库与更新日志</a><span aria-hidden="true">·</span>
     <a href="#top">返回顶部</a>
   </p>
 </footer>
 
 </div>
-<noscript><div class="page"><p class="sec-note">本页的日报内容需要 JavaScript 渲染。如果脚本被拦截，可以打开仓库里的「霍尔电推进日报_离线单文件版.html」，数据已内联，双击即可查看。</p></div></noscript>
+<noscript><div class="page"><div class="card"><p>本页的日报内容需要 JavaScript 渲染。如果脚本被拦截，可以打开仓库里的「霍尔电推进日报_离线单文件版.html」，数据已内联，双击即可查看。</p></div></div></noscript>
 <script>
 /* === 数据加载 ===
    在线：fetch data/*.json；离线单文件版：读页面内联的 script[type=application/json]。
@@ -648,13 +587,11 @@ var siteData = null;
 var cardLib = null;
 var cardLog = null;
 var kcSelected = "";
-var kcExpanded = false;
 
 function loadJson(path, inlineId) {
   var inline = document.getElementById(inlineId);
   if (inline) return Promise.resolve(JSON.parse(inline.textContent));
-  // no-cache 走条件请求：数据没变时服务端回 304，省掉整包重复下载；数据每天更新，仍能及时拿到新版
-  return fetch(path, { cache: "no-cache" }).then(function (res) {
+  return fetch(path + "?v=" + Date.now()).then(function (res) {
     if (!res.ok) throw new Error("加载失败：" + path);
     return res.json();
   });
@@ -665,19 +602,19 @@ function loadData() {
     siteData = d;
     render();
   }).catch(function (err) {
-    var sumEl = document.getElementById("todaySummary");
-    sumEl.hidden = false;
-    sumEl.innerHTML =
+    document.getElementById("todaySummary").innerHTML =
       '<span class="error-inline">数据加载失败：' + escapeHtml(err.message) + '，请稍后刷新页面。</span>';
     document.getElementById("today").setAttribute("aria-busy", "false");
   });
-  // 知识卡单独加载：它挂了不影响日报；两份 JSON 并发取，省掉一个串行往返
-  Promise.all([
-    loadJson("./data/knowledge_cards.json", "offline-cards"),
-    loadJson("./data/daily_cards.json", "offline-cardlog").catch(function () { return null; })
-  ]).then(function (res) {
-    cardLib = res[0];
-    cardLog = res[1];
+  // 知识卡单独加载：它挂了不影响日报
+  loadJson("./data/knowledge_cards.json", "offline-cards").then(function (lib) {
+    cardLib = lib;
+    return loadJson("./data/daily_cards.json", "offline-cardlog").then(function (log) {
+      cardLog = log;
+    }).catch(function () {
+      cardLog = null;
+    });
+  }).then(function () {
     setupCardReview();
     renderDailyCard();
   }).catch(function () {
@@ -691,8 +628,7 @@ var ICON_PATHS = {
   bulb: '<path d="M10 3.5a4 4 0 0 1 2.4 7.2c-.5.4-.7.9-.7 1.5v.3H8.3v-.3c0-.6-.2-1.1-.7-1.5A4 4 0 0 1 10 3.5Z"/><path d="M8.5 15h3"/>',
   cal: '<rect x="3.5" y="4.5" width="13" height="12" rx="2"/><path d="M3.5 8.5h13M7 3v3M13 3v3"/>',
   alert: '<path d="M10 3.5 2.8 16h14.4L10 3.5Z"/><path d="M10 8v3.5M10 13.7v.1"/>',
-  pin: '<path d="M10 16s5-4.2 5-8a5 5 0 1 0-10 0c0 3.8 5 8 5 8Z"/><circle cx="10" cy="8" r="1.8"/>',
-  check: '<circle cx="10" cy="10" r="7"/><path d="M6.8 10.2l2.2 2.2 4.2-4.6"/>'
+  pin: '<path d="M10 16s5-4.2 5-8a5 5 0 1 0-10 0c0 3.8 5 8 5 8Z"/><circle cx="10" cy="8" r="1.8"/>'
 };
 
 function icon(name) {
@@ -710,14 +646,12 @@ function escapeHtml(s) {
 }
 
 /* === 条目 / 时间节点 / 周卡片 === */
-/* 一条公告 = 台账里的一行：编号在左栏，标题占主栏，其余信息排成一行 */
 function itemHtml(it, showDate) {
   var p = [];
-  p.push('<div class="lg-row">');
-  p.push('<div class="lg-id">' + escapeHtml(it.id) + '</div>');
-  p.push('<div class="lg-main">');
-  p.push('<div class="lg-title">' + escapeHtml(it.title) + '</div>');
-  p.push('<div class="lg-meta">');
+  p.push('<div class="item">');
+  p.push('<div class="item-head"><span class="item-id">' + escapeHtml(it.id) + '</span>');
+  p.push('<span class="item-title">' + escapeHtml(it.title) + '</span></div>');
+  p.push('<div class="item-meta">');
   p.push('<span>采购人 <b>' + escapeHtml(it.buyer) + '</b></span>');
   if (it.winner) p.push('<span>中标人 <b>' + escapeHtml(it.winner) + '</b></span>');
   p.push('<span>金额 <b>' + escapeHtml(it.amount) + '</b></span>');
@@ -725,59 +659,51 @@ function itemHtml(it, showDate) {
     p.push('<span>日期 <b>' + escapeHtml(it.publish_date || "—") + '</b></span>');
   }
   p.push('</div>');
-  if (it.note) p.push('<p class="lg-note">' + icon("bulb") + '<span>' + escapeHtml(it.note) + '</span></p>');
-  p.push('<div class="lg-foot">');
+  p.push('<div class="item-foot">');
   if (it.url) {
-    p.push('<a class="link" href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener" aria-label="打开原文：' + escapeHtml(it.id) + '">' + icon("link") + '原文链接</a>');
+    p.push('<a class="link" href="' + escapeHtml(it.url) + '" target="_blank" rel="noopener">' + icon("link") + '原文链接</a>');
   } else {
     p.push('<span class="faint">无公开原文链接</span>');
   }
   p.push('</div>');
-  p.push('</div></div>');
+  if (it.note) p.push('<p class="item-note">' + icon("bulb") + '<span>' + escapeHtml(it.note) + '</span></p>');
+  p.push('</div>');
   return p.join("");
 }
 
 function itemsHtml(items, showDate) {
-  if (!items || !items.length) return '<p class="lg-empty">' + icon("check") + '<span>无新增条目。</span></p>';
+  if (!items || !items.length) return '<div class="item is-empty"><p class="empty-line">无新增。</p></div>';
   return items.map(function (it) { return itemHtml(it, showDate); }).join("");
 }
 
 function upcomingHtml(u) {
-  return '<li><span class="tl-date">' + icon("cal") + escapeHtml(u.date) + '</span>' +
-    '<span class="tl-event">' + escapeHtml(u.event) + '</span>' +
-    (u.detail ? '<span class="tl-detail">' + escapeHtml(u.detail) + '</span>' : '') + '</li>';
+  return '<li><span class="up-date">' + icon("cal") + escapeHtml(u.date) + '</span>' +
+    '<span class="up-event">' + escapeHtml(u.event) + '</span>' +
+    '<span class="up-detail">' + escapeHtml(u.detail || "") + '</span></li>';
 }
 
-/* 一格一天：数字比徽标更能说明那天发生了什么 */
 function weekHtml(r) {
   var d = new Date(r.date + "T00:00:00");
   var day = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.getDay()];
-  var nNew = (r.new_items && typeof r.new_items === "object") ? r.new_items.length : (r.new_items ? 1 : 0);
-  var nUp = (r.upcoming || []).length;
-  return '<div class="wk-cell' + (nNew ? ' is-new' : '') + '">' +
-    '<div class="wk-date">' + r.date.slice(5) + '</div>' +
-    '<div class="wk-day">' + day + '</div>' +
-    '<div class="wk-num">' + (nNew ? nNew + ' 条' : '无新增') + '</div>' +
-    '<div class="wk-sub">' + (nUp ? nUp + ' 个节点' : '无节点') + '</div>' +
-    '</div>';
+  return '<div class="week"><div class="week-date">' + r.date + '</div>' +
+    '<div class="week-day">' + day + '</div>' +
+    '<div class="week-status">' +
+    (r.has_new ? '<span class="badge badge-new">有新内容</span>' : '<span class="badge badge-none">无新增</span>') +
+    '</div></div>';
 }
 
 function entryHtml(r) {
-  // 折叠行只放事实：几条新增、几个节点；日报 summary 里的流水账不再上页面
-  var nNew = (r.new_items && typeof r.new_items === "object") ? r.new_items.length : (r.new_items ? 1 : 0);
-  var nUp = (r.upcoming || []).length;
-  var brief = [];
-  brief.push(nNew ? nNew + " 条新增" : "无新增");
-  if (nUp) brief.push(nUp + " 个节点");
+  var brief = r.summary.length > 60 ? r.summary.slice(0, 60) + "…" : r.summary;
   var p = [];
   p.push('<details class="entry">');
   p.push('<summary>');
-  p.push('<span class="entry-date">' + escapeHtml(r.date) + ' ' + escapeHtml(r.weekday) + '</span>');
-  p.push('<span class="entry-brief">' + escapeHtml(brief.join(" · ")) + '</span>');
-  if (r.has_new) p.push('<span class="badge badge-new">有新</span>');
+  p.push('<span class="entry-date">' + icon("cal") + r.date + ' ' + escapeHtml(r.weekday) + '</span>');
+  p.push(r.has_new ? '<span class="badge badge-new">有新</span>' : '<span class="badge badge-none">无新增</span>');
   if (r.backfill) p.push('<span class="badge badge-back">回填</span>');
+  p.push('<span class="entry-brief">' + escapeHtml(brief) + '</span>');
   p.push('</summary>');
   p.push('<div class="entry-body">');
+  p.push('<p>' + escapeHtml(r.summary) + '</p>');
   p.push('<h4>新增</h4>');
   p.push(itemsHtml(r.new_items, false));
   var ups = (r.upcoming || []).map(upcomingHtml).join("");
@@ -815,11 +741,6 @@ function render() {
   var s = siteData.site;
   document.getElementById("siteTitle").textContent = s.title;
   document.getElementById("siteSubtitle").textContent = s.subtitle;
-  // 报头副题用数据里已有的机构署名，版本号也照发
-  var issuerEl = document.getElementById("siteIssuer");
-  if (issuerEl && s.issuer) issuerEl.textContent = s.issuer;
-  var verEl = document.getElementById("siteVer");
-  if (verEl && s.version) verEl.textContent = s.version;
 
   var reports = (siteData.reports || []).slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
   var today = reports[0];
@@ -839,9 +760,7 @@ function render() {
   document.getElementById("reportCount").textContent = reports.length;
   document.getElementById("todayDateLong").textContent = today.date + " " + today.weekday;
 
-  // 日报的 summary 字段是流水账（补更说明、巡检轮次），读者不需要，只在加载/出错时用这一行
-  var sumEl = document.getElementById("todaySummary");
-  if (sumEl) sumEl.hidden = true;
+  document.getElementById("todaySummary").textContent = today.summary;
   document.getElementById("todayNew").innerHTML = itemsHtml(today.new_items, true);
 
   var ups = (today.upcoming || []).map(upcomingHtml).join("");
@@ -915,6 +834,9 @@ function render() {
       '<td>' + escapeHtml(p.amount) + '</td>' +
       '<td>' + escapeHtml(p.next_milestone) + '</td></tr>';
   }).join("");
+
+  // 全部区块填完后再按真实高度重判一次「长区块」
+  if (window.__revealMarkTall) window.__revealMarkTall();
 }
 
 /* === 每日知识卡 ===
@@ -1023,7 +945,7 @@ function renderDailyCard(dateStr) {
   document.getElementById("kcOneLiner").textContent = c.one_liner || "";
   document.getElementById("kcDetail").textContent = c.detail || "";
   document.getElementById("kcWatch").innerHTML =
-    '<p class="kc-note-title">' + icon("pin") + '对采购与投标的意义</p>' + escapeHtml(c.watch || "");
+    '<p class="kc-watch-title">' + icon("pin") + '对采购与投标的意义</p>' + escapeHtml(c.watch || "");
 
   renderKcHistory(today, want);
 
@@ -1043,6 +965,7 @@ function renderDailyCard(dateStr) {
     " · " + hit.total + " 天一轮回 · " + (cardLib.note || "");
 
   document.getElementById("card").hidden = false;
+  if (window.__revealWatch) window.__revealWatch(document.getElementById("card"));
 }
 
 function renderKcHistory(today, want) {
@@ -1068,17 +991,6 @@ function renderKcHistory(today, want) {
   }
   var box = document.getElementById("kcHist");
   box.innerHTML = rows.join("");
-  // 只有 6 行可见，其余折起：避免在页面里再套一个滚动区（手机上尤其难用）
-  var more = document.getElementById("kcMore");
-  if (more) {
-    var KC_VISIBLE = 6;
-    more.hidden = rows.length <= KC_VISIBLE;
-    if (!more.hidden) {
-      more.textContent = kcExpanded ? "收起" : "展开全部 " + rows.length + " 天";
-      more.onclick = function () { kcExpanded = !kcExpanded; renderKcHistory(today, want); };
-    }
-    box.classList.toggle("is-collapsed", !kcExpanded && rows.length > KC_VISIBLE);
-  }
   Array.prototype.forEach.call(box.querySelectorAll("button[data-kc-date]"), function (b) {
     b.addEventListener("click", function () {
       renderDailyCard(b.getAttribute("data-kc-date"));
@@ -1111,7 +1023,116 @@ function setupCardReview() {
   });
 }
 
+/* === 标语区：逐字从淡色过渡到正文色 === */
+function setupTagline() {
+  var el = document.getElementById("taglineText");
+  if (!el) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var chars = [];
+  Array.prototype.forEach.call(el.querySelectorAll(".tl-line"), function (line) {
+    var text = line.textContent;
+    line.textContent = "";
+    Array.prototype.forEach.call(text, function (ch) {
+      var s = document.createElement("span");
+      s.className = "w";
+      s.textContent = ch;
+      line.appendChild(s);
+      chars.push(s);
+    });
+  });
+  if (reduce) {
+    chars.forEach(function (s) { s.classList.add("on"); });
+    return;
+  }
+  // 单一滚动监听 + requestAnimationFrame 节流：逐字越过触发线时依次点亮，
+  // 不逐帧计算，也不依赖 IntersectionObserver 的过带瞬间（快滚时容易漏掉）。
+  var pending = chars.slice();
+  var queue = 0;
+  var ticking = false;
+  var firstPaint = true;
+  function paint() {
+    ticking = false;
+    // 首帧用更宽的下沿：标语本来就在首屏，不该顶着灰色等用户滚一下才亮
+    var line = window.innerHeight * (firstPaint ? 1.0 : 0.62);
+    if (firstPaint) firstPaint = false;
+    for (var i = pending.length - 1; i >= 0; i--) {
+      if (pending[i].getBoundingClientRect().top < line) {
+        var el = pending.splice(i, 1)[0];
+        var delay = Math.min(queue * 40, 400);
+        queue += 1;
+        window.setTimeout(function (node) {
+          return function () { node.classList.add("on"); };
+        }(el), delay);
+      }
+    }
+    if (!pending.length) {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    }
+  }
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(paint);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
+  paint();
+}
 
+/* === 滚动进入：淡入，只播一次 ===
+   两条规则避免「首屏留白」和「整屏平移」：
+   1) 首屏及紧邻下方的区块在加载时直接点亮，不等滚动 —— 否则首屏下方就是一大片空白；
+   2) 高度超过大半个视口的区块（历史归档、跟踪项目）只淡化不位移 ——
+      整层 translateY 会让浏览器每帧重绘数千像素，长区块滚过去就是明显的卡顿。 */
+function setupReveal() {
+  var els = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if (!("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("is-in"); });
+    return;
+  }
+  var vh = window.innerHeight;
+
+  // 高度只有等数据渲染完才准（初始是骨架屏），所以在真正点亮前一刻再判断
+  function markTall(el) {
+    if (el.offsetHeight > vh * 0.7) el.classList.add("is-tall");
+  }
+
+  // 首屏预点亮：top 落在视口内或视口下方 200px 以内的，直接就位，不参与动画
+  var rest = [];
+  els.forEach(function (el) {
+    if (el.hidden) { rest.push(el); return; }
+    var top = el.getBoundingClientRect().top;
+    if (top < vh + 200) { markTall(el); el.classList.add("is-in", "no-anim"); }
+    else rest.push(el);
+  });
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      markTall(e.target);
+      e.target.classList.add("is-in");
+      io.unobserve(e.target);
+    });
+  }, { rootMargin: "0px 0px 18% 0px", threshold: 0 });
+  rest.forEach(function (el) { io.observe(el); });
+
+  // 隐藏区块（知识卡）在 render 里解除 hidden 之后才参与观察
+  window.addEventListener("resize", function () {
+    vh = window.innerHeight;
+    els.forEach(function (el) { if (!el.hidden) markTall(el); });
+  }, { passive: true });
+
+  // 数据渲染完高度会变（骨架屏 -> 真实内容），渲染后要重判一次
+  window.__revealMarkTall = function () {
+    els.forEach(function (el) { if (!el.hidden) markTall(el); });
+  };
+  window.__revealWatch = function (el) {
+    if (!el || el.classList.contains("is-in")) return;
+    markTall(el);
+    io.observe(el);
+  };
+}
 
 /* === 站内跳转：近距离用平滑，远距离直接到位 ===
    原生 scroll-behavior:smooth 在一万像素的跳跃上会达到每帧四五百像素的位移，
@@ -1162,6 +1183,8 @@ function setupScrollSpy() {
 }
 
 window.addEventListener("DOMContentLoaded", function () {
+  setupReveal();
+  setupTagline();
   setupAnchorScroll();
   setupScrollSpy();
   loadData();
