@@ -413,7 +413,18 @@ try {
     '当前浏览器或设备未启用 WebGL，无法渲染三维视图。请更换支持 WebGL 2 的浏览器，或在设置里打开硬件加速。</div>');
   throw err;
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+/* 渲染分辨率：先按至少 2K 宽度超采样，再降采样到 CSS 尺寸，边缘才够锐；
+   DPR_SCALE 只在连续掉帧时才会被调低（见主循环末尾） */
+var DPR_SCALE = 1;
+function pickPixelRatio(w, h) {
+  var dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
+  var need2k = 2048 / Math.max(w, 1);
+  var r = Math.min(Math.max(dpr, need2k), 2.25);
+  var budget = 9.0e6 / Math.max(w * h, 1);
+  r = Math.min(r, Math.max(1, Math.sqrt(budget)));
+  return Math.max(1, r * DPR_SCALE);
+}
+renderer.setPixelRatio(pickPixelRatio(canvas.clientWidth || 1280, canvas.clientHeight || 800));
 renderer.setClearColor(0x05070C, 1);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.42;
@@ -2128,6 +2139,7 @@ PARTS.forEach(function (p) {
   var sphere = p.box.getBoundingSphere(new THREE.Sphere());
   p.center = sphere.center.clone();
   p.radius = sphere.radius;
+  p.half = p.box.getSize(new THREE.Vector3()).multiplyScalar(0.5).toArray();
 });
 
 /* 光晕 Sprite 加在部件自身分组里：它的位置是世界坐标，必须换算回该分组的局部坐标 */
@@ -2166,7 +2178,8 @@ var HOME = { target: new THREE.Vector3(0, -0.5, -2.0), dist: 13.4, size: new THR
   }
 })();
 
-/* === 拆解方向：一律由装配体中心指向部件自身，保证全部朝外散开 === */
+/* === 拆解方向：组间从装配体中心推开，组内按部件尺寸从本组质心散开，
+   最后再跑一轮松弛，把仍会互相插入的部件推开 === */
 (function computeExplode() {
   var c = HOME.target.clone();
   var THRSET = { thrShell: 1, thrChannel: 1, thrAnode: 1, thrOuterPole: 1, thrInnerPole: 1,
@@ -2174,31 +2187,49 @@ var HOME = { target: new THREE.Vector3(0, -0.5, -2.0), dist: 13.4, size: new THR
                  cathodeMount: 1 };
   var PPUSET = { ppuLid: 1, ppuBody: 1, ppuBase: 1, ppuConn: 1, ppuModules: 1 };
   var SUPSET = { supPlate: 1, supTank: 1, supRegulator: 1, supFlow: 1 };
-  var gc = {
-    thr: THR_OFFSET.clone(),
-    ppu: PPU.pos.clone().add(new THREE.Vector3(0, PPU.H / 2, 0)),
-    sup: SUP.pos.clone().add(new THREE.Vector3(0, 0, -0.40))
-  };
   function groupOf(id) {
     if (THRSET[id]) return 'thr';
     if (PPUSET[id]) return 'ppu';
     if (SUPSET[id]) return 'sup';
     return 'misc';
   }
+  /* 组质心取本组部件的实测中心（按尺寸加权）。原来用安装基座的位置顶替，
+     疏散方向会歪到组外 —— 压力调节模块就是这么被推进贮供底板里的 */
+  var gc = {}, gw = {};
+  PARTS.forEach(function (p) {
+    var g = groupOf(p.id);
+    if (g === 'misc' || p.id === 'sysRack' || !p.center) return;
+    var w = Math.max(0.25, Math.min(p.radius || 1, 3));
+    if (!gc[g]) { gc[g] = new THREE.Vector3(); gw[g] = 0; }
+    gc[g].addScaledVector(p.center, w); gw[g] += w;
+  });
+  Object.keys(gc).forEach(function (g) { gc[g].divideScalar(gw[g]); });
+
   var idx = {}, grp = new THREE.Vector3(), rad = new THREE.Vector3();
+  /* 贮供单元只有四件、而且一块 6.3×5.3 的平板托着 5 单位长的气瓶，
+     通用算法对它总是挤在板边 —— 这里直接给布点：底板下沉，模块升起来沿行向散开 */
+  var SUPVEC = {
+    supPlate:     [0.10, -0.72, 0.05],
+    supTank:      [0.30, 1.55, -0.55],
+    supRegulator: [-0.20, 1.70, -1.05],
+    supFlow:      [1.60, 1.45, -0.85]
+  };
   PARTS.forEach(function (p) {
     if (!p.center) return;
     /* 安装底板只做小幅下沉：场景地面在 y=-2.7，底板底面 y=-1.60，
        下沉 0.70 后到 -2.30，既不穿地板又足够与上方组件拉开 */
     if (p.id === 'sysRack') { p.vec = [0, -0.70, 0]; return; }
+    if (SUPVEC[p.id]) { p.vec = SUPVEC[p.id].slice(); return; }
     var name = groupOf(p.id);
     var center = (name === 'misc') ? c : gc[name];
     var k = (idx[name] = (idx[name] || 0) + 1) - 1;
     /* 组间：从装配体中心把这一组整体推开 */
     grp.subVectors(center, c);
-    if (grp.length() < 0.25) grp.set(0, 0.5, 0);
-    grp.normalize().multiplyScalar(name === 'misc' ? 2.15 : 1.90);
-    /* 组内：从本组中心朝部件自身散开，并加一点扇形错位 */
+    if (name === 'ppu') grp.y += 0.55;
+    if (name === 'thr') grp.y += 0.30;
+    if (grp.length() < 0.60) grp.set(0, 1, 0);
+    grp.normalize();
+    /* 组内：从本组质心朝部件自身散开，并加一点扇形错位 */
     rad.subVectors(p.center, center);
     var ang = k * 2.399963;
     if (rad.length() < 0.30) rad.set(Math.cos(ang), 0.45, Math.sin(ang));
@@ -2206,8 +2237,94 @@ var HOME = { target: new THREE.Vector3(0, -0.5, -2.0), dist: 13.4, size: new THR
     rad.x += Math.cos(ang) * 0.60;
     rad.z += Math.sin(ang) * 0.60;
     rad.y += 0.30;
+    rad.normalize();
+    /* 组内方向与组间方向混合：贴在组边缘的部件不会往装配体里飞 */
+    var mix = (name === 'misc') ? 0 : 0.85;
+    rad.x = rad.x * 0.55 + grp.x * mix;
+    rad.y = rad.y * 0.55 + grp.y * mix;
+    rad.z = rad.z * 0.55 + grp.z * mix;
     rad.normalize().multiplyScalar(1.42 + Math.min(p.radius || 1, 1.4) * 0.74 + (k % 3) * 0.44);
-    p.vec = [grp.x + rad.x, grp.y + rad.y, grp.z + rad.z];
+    var gp = (name === 'misc') ? 2.15 : 1.90;
+    p.vec = [grp.x * gp + rad.x, grp.y * gp + rad.y, grp.z * gp + rad.z];
+  });
+
+  /* 松弛去重叠：按包围盒在分离方向上的支撑长度判定，扁件长件不会被当成球。
+     位置一律用部件的实测中心 p.center —— 同组部件共用同一个 group 原点，
+     拿 group 原点算距离等于拿"偏移量之差"算，永远对不上真实几何 */
+  var SKIP = { sysRack: 1, plume: 1 };
+  var pos = {};
+  PARTS.forEach(function (p) {
+    if (p.center) {
+      pos[p.id] = p.center.clone().add(new THREE.Vector3(p.vec[0], p.vec[1], p.vec[2]));
+    }
+  });
+  var movable = PARTS.filter(function (p) { return p.center && !SKIP[p.id] && p.half; });
+  var sep = new THREE.Vector3();
+  function support(p, d) {
+    return Math.abs(d.x) * p.half[0] + Math.abs(d.y) * p.half[1] + Math.abs(d.z) * p.half[2];
+  }
+  function relaxAll(rounds, factor) {
+    for (var it = 0; it < rounds; it++) {
+      var worst = 0;
+      for (var i = 0; i < movable.length; i++) {
+        for (var j = i + 1; j < movable.length; j++) {
+          var a = movable[i], b = movable[j];
+          sep.subVectors(pos[a.id], pos[b.id]);
+          var d = sep.length();
+          if (d < 1e-3) { sep.set(0.3, 0.7, 0.2); d = 0.79; }
+          sep.divideScalar(d);
+          var lim = (support(a, sep) + support(b, sep)) * factor;
+          if (d >= lim) continue;
+          var st = Math.min((lim - d) * 0.55, 0.26);
+          if (st > worst) worst = st;
+          pos[a.id].addScaledVector(sep, st);
+          pos[b.id].addScaledVector(sep, -st);
+        }
+      }
+      if (worst < 0.02) break;
+    }
+  }
+  relaxAll(60, 0.62);
+
+  /* 单击单个部件时其余部件是回到原位的：所以每个部件还必须在"别人都在原位"的
+     场景里也不与谁相交 —— 沿它自己的拆解方向（略偏上，免得贴着底板/机架往外蹭）
+     把自己推到原位装配体之外，最多再走 2.4 个单位。两块底板是往下沉的，不参与 */
+  var FIXED = { sysRack: 1, supPlate: 1 };
+  var homeCenter = {};
+  movable.forEach(function (p) { homeCenter[p.id] = p.center.clone(); });
+  var dirv = new THREE.Vector3();
+  movable.forEach(function (p) {
+    if (FIXED[p.id]) return;
+    var cur = pos[p.id].clone();
+    dirv.copy(cur).sub(p.center);
+    if (dirv.length() < 0.10) dirv.set(0, 1, 0);
+    dirv.normalize();
+    dirv.y += 1.15;
+    dirv.normalize();
+    for (var step = 0; step < 12; step++) {
+      var clash = false;
+      for (var i = 0; i < movable.length && !clash; i++) {
+        var q = movable[i];
+        if (q === p) continue;
+        sep.subVectors(cur, homeCenter[q.id]);
+        var d = sep.length();
+        if (d < 1e-3) { sep.set(0, 1, 0); d = 1; }
+        sep.divideScalar(d);
+        var lim = (support(p, sep) + support(q, sep)) * 0.55;
+        if (d < lim) clash = true;
+      }
+      if (!clash) break;
+      cur.addScaledVector(dirv, 0.20);
+    }
+    pos[p.id].copy(cur);
+  });
+
+  /* 外推可能又撞上别人在拆解态的位置，最后再松弛一遍 */
+  relaxAll(60, 0.60);
+  PARTS.forEach(function (p) {
+    if (!pos[p.id]) return;
+    var v = pos[p.id].clone().sub(p.center);
+    p.vec = [v.x, v.y, v.z];
   });
 })();
 
@@ -2755,6 +2872,7 @@ function resize() {
   var w = stage.clientWidth;
   var h = stage.clientHeight;
   if (!w || !h) return;
+  renderer.setPixelRatio(pickPixelRatio(w, h));
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
@@ -2861,10 +2979,11 @@ function frame() {
   updateLabels();
   renderer.render(scene, camera);
 
-  if (dt > 0.028) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
-  if (!loweredDpr && slowFrames > 90) {
+  if (dt > 0.040) slowFrames++; else slowFrames = Math.max(0, slowFrames - 1);
+  if (!loweredDpr && slowFrames > 140) {
+    /* 只在确实持续掉帧时降一档；即使降档也保留下采样，不一次性砍回 1:1 */
     loweredDpr = true;
-    renderer.setPixelRatio(1);
+    DPR_SCALE = 0.68;
     resize();
   }
 
