@@ -969,16 +969,16 @@ var PARTS = [
   },
   {
     id: 'hollowCathode', name: '空心阴极', en: 'Hollow cathode',
-    role: '电子源 / 中和', labelSpec: 'Ø48 / 92.4 mm',
-    specs: [['发射体工作温度', '1500～1700 ℃'], ['放电电流范围', '0.5～20 A'], ['典型放电电压', '20～35 V'], ['工作气体', 'Xe、Kr 等'], ['额定流量', '2～20 SCCM'], ['启动时间', '5～10 min'], ['触持极加热功率', '≤100 W'], ['触持极电压', '通常数十伏'], ['启动方式', '加热器加热启动 / 无加热器启动'], ['设计寿命', '≥28000 小时'], ['外形尺寸', '法兰 Ø48 mm、本体 Ø20 mm、总长 92.4 mm（图纸）'], ['质量', '0.01 kg（图纸）']],
-    desc: '给放电通道注入原初电子，同时向羽流提供等量电子实现中和，否则航天器会持续带负电。选型册给出设计寿命 ≥28000 小时与 Ø48 / 92.4 mm 的外形。本页按工程示意把它外张约 33° 装在推力器出口侧的安装支架上，筒口朝下游，便于原初电子直接进入羽流。',
+    role: '电子源 / 中和', labelSpec: 'Ø48 / 136.8 mm',
+    specs: [['发射体工作温度', '1500～1700 ℃'], ['放电电流范围', '0.5～20 A'], ['典型放电电压', '20～35 V'], ['工作气体', 'Xe、Kr 等'], ['额定流量', '2～20 SCCM'], ['启动时间', '5～10 min'], ['触持极加热功率', '≤100 W'], ['触持极电压', '通常数十伏'], ['启动方式', '加热器加热启动 / 无加热器启动'], ['设计寿命', '≥28000 小时'], ['外形尺寸', '法兰 Ø48 mm、本体 Ø20 mm、总长 136.8 mm（装配9.stp 实测）'], ['质量', '0.01 kg（图纸）']],
+    desc: '给放电通道注入原初电子，同时向羽流提供等量电子实现中和，否则航天器会持续带负电。选型册给出设计寿命 ≥28000 小时与 Ø48 的外形；本页按 装配9.stp 实测位姿装到推力器前端面的零件233 支架上：轴线与推力器轴线成 55° 斜置，筒口朝斜下方正对羽流，尾部朝后上方。',
     vec: [0.8, -1.2, 0.9]
   },
   {
-    id: 'cathodeMount', name: '空心阴极安装支架与供气管', en: 'Cathode bracket and feed line',
-    role: '安装 / 供气', labelSpec: '工程示意',
-    specs: [['材料', '铝合金钣金 + 不锈钢管件（工程估算）'], ['与推力器连接', '底板抱机架侧壁，4 颗沉头螺钉'], ['法兰座', 'Ø48 螺栓圆托座，与阴极法兰 6 颗螺钉对位'], ['阴极安装角', '相对推力器轴线外张约 33°'], ['供气管', 'Ø3 mm 不锈钢管，随阴极 2 SCCM'], ['电缆', '加热器 / 触持极 2 芯，沿侧壁引至后端板'], ['说明', '选型册未提供阴极安装结构，按装配示意补齐']],
-    desc: '把空心阴极托到推力器出口侧：侧壁底板用 4 颗螺钉抱在机架 +X 面，前伸托臂托住与阴极六瓣法兰同轴的 Ø48 法兰座，法兰与座面螺栓圆对位后由 6 颗螺钉紧固；供气管和加热 / 触持极电缆沿侧壁外侧下行，从推力器后端板穿入。整件是装配示意，不是选型册图纸件。',
+    id: 'cathodeMount', name: '空心阴极安装支架', en: 'Cathode bracket (part 233)',
+    role: '安装 / 压紧', labelSpec: '零件233 钣金件',
+    specs: [['零件号', '零件233（装配9.stp）'], ['材料', '不锈钢 304 钣金折弯件'], ['与阴极连接', '前立板 Ø25 过孔 + 3×M3 紧固组（平头螺钉 + 氧化铝绝缘套 + 垫圈 + 螺母）'], ['与整机连接', '板体向后折，落到推力器后端的机架上'], ['阴极安装角', '与推力器轴线成 55.06°'], ['几何来源', 'STEP 三角面片直接导出（1500 面片，0.1 mm 量化）']],
+    desc: '零件233 是空心阴极的承力件：前立板带 Ø25 过孔，坐在 304 安装法兰背面，用 3 个 M3 平头螺钉穿过氧化铝绝缘套把阴极压紧（绝缘套同时承担阴极与推力器之间的电位隔离）；板体折成方包把阴极尾段兜住，向后落到推力器后端的机架上。这里的形状来自装配9.stp 的实测三角面片，不是示意图。',
     vec: [0, 0, 0]
   },
   {
@@ -1395,126 +1395,162 @@ addPart('plume', (function () {
   return g;
 })()).labelOffset.set(0, 1.15, 2.20);
 
-/* 11 空心阴极（图纸：六瓣法兰 Ø48、本体 Ø20、总长 92.4、下端 Ø6.35、质量 0.01 kg）
-   装配姿态由 CATH_C（法兰面中心）与 CATH_D（轴线）给出，与 12 号支架共用：
-   轴线相对推力器 +Z 外张约 33°、微微上翘，筒口（+Y 端）朝下游，进气管朝机架侧。 */
-var CATH_C = new THREE.Vector3(1.50, 0.10, 0.62);
-var CATH_D = new THREE.Vector3(0.545, 0.030, 0.838).normalize();
+/* 11 空心阴极（实测：装配9.stp；1 场景单位 = 50 mm）
+   沿阴极轴线的实测轴向剖面（a = 0 取 304 安装法兰中面，+a 朝筒口，单位 mm）：
+     零件24 尾部接头 Ø60                     a -86.1 … -79.7
+     零件52 细管 Ø1.8 / Ø3.6                 a -82.9 … -61.2
+     零件64 阶梯套管 Ø20                     a -68.3 … -30.2
+     钽管（本体中心管）Ø4 / Ø9                a -36.3 …  47.8
+     304 不锈钢安装法兰 Ø48 × 4.1             a  -1.9 …   2.2
+     陶瓷法兰绝缘垫 Ø17 / Ø48                 a   0.6 …   7.2
+     Ø48 触持极法兰段（r ≤ 24）               a   5.6 …  11.0
+     不锈钢触持极管 Ø17.8 / Ø20              a  11.0 …  50.0
+     铼钨丝加热螺旋 Ø10.4（引线段从法兰侧绕到线圈）  a   3.9 …  48.2
+     下固定环：氧化铝 Ø14                     a  30.7 …  32.8
+     氮化铝内套管 Ø9 / 氧化铝外套管 Ø12.2 / 钽片隔热屏 Ø12.6   a 31.7 … 45.8
+     LaB6 发射体 Ø5.8                        a  36.2 …  46.3
+     石墨套管 Ø6.6 + 上下石墨固定环           a  35.2 …  47.3
+     上固定环：氧化铝 Ø14                     a  44.7 …  46.8
+     钨顶 Ø7.2                               a  47.2 …  48.8
+     钼触持极顶（孔板）Ø20.4、出流孔 Ø2        a  49.1 …  50.7
+   全长 136.8 mm；轴线与 +Z 夹角 55.06°（侧视里向 +Z 前倾、向 -Y 下俯），
+   筒口朝斜下方正对推力器羽流，尾部朝后上方；法兰端由零件233 支架 + 3×M3 紧固组抱紧。 */
+function tubePath(pts, r, mat, seg) {
+  var curve = new THREE.CatmullRomCurve3(pts.map(function (p) {
+    return new THREE.Vector3(p[0], p[1], p[2]);
+  }));
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, seg || 96, r, 10, false), mat);
+}
+/* 实测位姿（装配9.stp）：CATH_C = 304 安装法兰中面中心，CATH_D = 法兰 → 筒口方向。
+   推力器局部坐标，1 单位 = 50 mm；整组另外整体加 THR_OFFSET。 */
+var CATH_C = new THREE.Vector3(-0.00104, 1.75233, 0.40097);
+var CATH_D = new THREE.Vector3(0.002649, -0.819779, 0.572674).normalize();
 var CATH_UP = new THREE.Vector3(0, 1, 0);
 addPart('hollowCathode', (function () {
   var g = new THREE.Group();
-  /* 参考视频里阴极本体是一段橘铜色的加热器组件（带两道箍/缠绕段），
-     根部是深色法兰与绿色接线块，端部伸出细长的中性粒 / 供气管。 */
-  var copper = metal(0xC9762A, 0.42, 0.85);
-  var copperD = metal(0x9E5518, 0.48, 0.80);
-  var flangeM = metal(0xB9BFC6, 0.4, 0.7);
-  var bolt = metal(0xA8B2BF, 0.3, 0.95);
-  var cap = metal(0x2A2E33, 0.55, 0.45);
-  var green = metal(0x3F7F5A, 0.45, 0.5);
-  /* 六瓣法兰：Ø48 = 0.96，瓣中心半径 0.33 */
-  g.add(cylAt(0.28, 0.12, flangeM, 0, 0.06, 0, 'y'));
-  for (var i = 0; i < 6; i++) {
-    var a = i * Math.PI / 3 + Math.PI / 6;
-    var x = Math.cos(a) * 0.33, z = Math.sin(a) * 0.33;
-    g.add(cylAt(0.15, 0.12, flangeM, x, 0.06, z, 'y'));
-    g.add(cylAt(0.052, 0.08, bolt, x, 0.145, z, 'y'));
+  /* 截面全部按装配9.stp 实测：1 单位 = 50 mm，局部 y = 实测轴向坐标 a / 50。
+     法兰面 a = 0，+y 朝下游筒口（钼孔板），−y 朝上游尾管（供气 / 引线）。 */
+  var SS = metal(0xB2BAC2, 0.40, 0.78);    /* 304 不锈钢法兰与触持极管 */
+  var SSd = metal(0x8B949D, 0.46, 0.72);
+  var CER = metal(0xE7E1D3, 0.74, 0.06);   /* 氧化铝陶瓷 */
+  var ALN = metal(0xD8D3C7, 0.70, 0.10);   /* 氮化铝陶瓷 */
+  var TA = metal(0x98A1AB, 0.34, 0.88);    /* 钽（中心管 / 隔热屏） */
+  var LAB = metal(0x4B3F62, 0.55, 0.35);   /* 六硼化镧发射体 */
+  var GRA = metal(0x33373B, 0.62, 0.30);   /* 石墨套管与固定环 */
+  var MO = metal(0xC4CAD0, 0.30, 0.95);    /* 钼触持极顶（孔板） */
+  var WU = metal(0xBEC5CC, 0.32, 0.92);    /* 钨顶 */
+  var RW = metal(0xC7A468, 0.42, 0.80);    /* 铼钨丝加热器 */
+  var CU = metal(0xC08A4E, 0.45, 0.85);    /* 铜引线 */
+  function collar(rIn, rOut, y, h, mat, seg) {
+    var m = annulus(rIn, rOut, h, mat, seg);
+    m.position.y = y;
+    return m;
   }
-  /* 法兰下台阶 + 绿色接线块（加热器 / 触持极引出） */
-  g.add(cylAt(0.24, 0.10, flangeM, 0, -0.05, 0, 'y'));
-  g.add(boxAt(0.30, 0.16, 0.16, green, 0, -0.13, 0.14));
-  /* 进气管：Ø6.35 = 0.127，从法兰底 y=-0.10 往下 0.36 */
-  g.add(cylAt(0.064, 0.36, metal(0x9FB6C6, 0.4, 0.6), 0, -0.28, 0, 'y'));
-  /* 本体：Ø20 = 0.40，y 0.12 → 1.24，分三段做出视频里的"竹节"感 */
-  g.add(cylAt(0.20, 1.12, copper, 0, 0.68, 0, 'y'));
-  [0.30, 0.52, 0.74, 0.96].forEach(function (yy) {
-    g.add(cylAt(0.214, 0.045, copperD, 0, yy, 0, 'y'));
-  });
-  /* 侧壁轴向导线槽（三道，深色） */
-  for (var k = 0; k < 3; k++) {
-    var aa = k * Math.PI * 2 / 3;
-    g.add(boxAt(0.055, 0.62, 0.03, copperD, Math.cos(aa) * 0.195, 0.60, Math.sin(aa) * 0.195).rotateY(-aa));
+  function torusY(rr, tube, y, mat) {
+    var m = new THREE.Mesh(new THREE.TorusGeometry(rr, tube, 8, 36), mat);
+    m.rotation.x = Math.PI / 2;
+    m.position.y = y;
+    return m;
   }
-  /* 顶部深色端盖 + 中性粒 / 喷嘴细管（总长收在 92.4 mm = 1.848，视频里管端再伸出一截） */
-  g.add(cylAt(0.20, 0.148, cap, 0, 1.314, 0, 'y'));
-  g.add(cylAt(0.038, 0.30, cap, 0, 1.46, 0, 'y'));
-  g.add(cylAt(0.062, 0.05, copper, 0, 1.35, 0, 'y'));
-  /* 原来"法兰下悬挂螺杆"已去掉：改由 12 号支架的法兰座承托 */
+
+  /* ① 304 安装法兰 Ø48 × 4.1                                   a −1.9 …  2.2 */
+  g.add(cylAt(0.480, 0.082, SS, 0, 0.003, 0, 'y'));
+  /* ② 陶瓷法兰绝缘垫 Ø17 / Ø48                                    a  0.6 …  7.2 */
+  g.add(collar(0.170, 0.480, 0.078, 0.132, CER));
+  /* ③ 触持极 Ø48 法兰段                                          a  5.6 … 11.0 */
+  g.add(cylAt(0.480, 0.108, SS, 0, 0.083, 0, 'y'));
+  /* ④ 触持极管 Ø17.8 / Ø20 薄壁筒                                  a 11.0 … 50.0 */
+  g.add(collar(0.178, 0.200, 0.610, 0.780, SS));
+  g.add(collar(0.178, 0.220, 0.240, 0.056, SS));    /* 筒根加厚环 */
+  /* ⑤ 钽中心管 Ø4 / Ø9（穿过整个阴极，尾端露出）                    a −36.3 … 47.8 */
+  g.add(collar(0.040, 0.090, 0.115, 1.682, TA));
+  /* ⑥ 铼钨丝加热螺旋 Ø10.4：线圈绕在发射体段，两根引线沿管壁回到法兰侧   a  3.9 … 48.2 */
+  for (var i = 0; i < 13; i++) g.add(torusY(0.104, 0.011, 0.600 + i * 0.0290, RW));
+  g.add(tubePath([[0.050, 0.070, 0.020], [0.052, 0.300, 0.048], [0.050, 0.560, 0.052]], 0.010, RW, 40));
+  g.add(tubePath([[-0.050, 0.070, -0.020], [-0.052, 0.300, -0.048], [-0.050, 0.560, -0.052]], 0.010, RW, 40));
+  /* ⑦ 下固定环：氧化铝 Ø14                                        a 30.7 … 32.8 */
+  g.add(collar(0.090, 0.140, 0.635, 0.042, CER));
+  /* ⑧ 钽片外套隔热屏 Ø12.6 / 氧化铝外套管 Ø12.2 / 氮化铝内套管 Ø9.2  a 31.7 … 45.8 */
+  g.add(collar(0.122, 0.126, 0.775, 0.282, TA));
+  g.add(collar(0.061, 0.122, 0.775, 0.282, CER));
+  g.add(collar(0.046, 0.092, 0.775, 0.282, ALN));
+  /* ⑨ 六硼化镧发射体 Ø5.8 + 石墨套管 Ø6.6                          a 36.2 … 46.3 */
+  g.add(cylAt(0.058, 0.202, LAB, 0, 0.825, 0, 'y'));
+  g.add(collar(0.058, 0.066, 0.825, 0.242, GRA));
+  /* ⑩ 石墨上 / 下固定环                                          a 35.2 / 46.2 */
+  g.add(collar(0.030, 0.070, 0.715, 0.022, GRA));
+  g.add(collar(0.030, 0.070, 0.935, 0.022, GRA));
+  /* ⑪ 氧化铝上固定环 Ø14                                          a 44.7 … 46.8 */
+  g.add(collar(0.070, 0.140, 0.915, 0.042, CER));
+  /* ⑫ 钨顶 Ø7.2                                                   a 47.2 … 48.8 */
+  g.add(cylAt(0.072, 0.032, WU, 0, 0.960, 0, 'y'));
+  /* ⑬ 钼触持极顶 Ø20.4 中心出流孔 Ø2（真孔，能看见钨顶）            a 49.1 … 50.7 */
+  g.add(collar(0.020, 0.204, 0.998, 0.032, MO));
+  /* 法兰端 3 × M3 紧固组（Ø38 螺栓圆，方位 (+16.5,+9.5)(−16.5,+9.5)(0,−19) mm）：
+     平头螺钉 M3×25 的头部压在陶瓷法兰绝缘垫正面（a ≈ +8.9），螺杆穿过后面的
+     304 法兰、零件233 前立板与氧化铝绝缘套，在上游端用平垫 + 弹垫 + 螺母锁紧 */
+  for (var b = 0; b < 3; b++) {
+    var ang = Math.PI / 3 + b * Math.PI * 2 / 3;
+    var bx = Math.sin(ang) * 0.380, bz = Math.cos(ang) * 0.380;
+    g.add(cylAt(0.030, 0.504, SSd, bx, -0.075, bz, 'y'));   /* M3×25 螺杆 a −16.3 … 8.9 */
+    g.add(cylAt(0.060, 0.014, SSd, bx, 0.172, bz, 'y'));    /* 平头 Ø6 头部 */
+    var ins = annulus(0.030, 0.066, 0.242, CER, 24);        /* 氧化铝绝缘套 a −7.5 … 4.6 */
+    ins.position.set(bx, -0.029, bz);
+    g.add(ins);
+    g.add(cylAt(0.058, 0.014, SSd, bx, -0.240, bz, 'y'));   /* 平垫 */
+    g.add(cylAt(0.062, 0.016, SSd, bx, -0.256, bz, 'y'));   /* 弹垫 */
+    g.add(hexAt(0.095, 0.048, SSd, bx, -0.284, bz));        /* 螺母 */
+  }
+  /* ⑭ 尾管阶梯套管（零件64）                                      a −42 … −30 */
+  g.add(collar(0.090, 0.200, -0.720, 0.240, SSd));
+  g.add(collar(0.030, 0.090, -1.100, 0.520, SSd));         /* a −68 … −42 */
+  g.add(collar(0.014, 0.036, -1.440, 0.434, TA));          /* 零件52 细管 a −83 … −61 */
+  g.add(collar(0.100, 0.300, -1.658, 0.128, SS));          /* 零件24 尾部接头 */
+  for (var t = 0; t < 4; t++) {
+    var ta2 = Math.PI / 4 + t * Math.PI / 2;
+    g.add(cylAt(0.020, 0.030, SSd, Math.sin(ta2) * 0.230, -1.712, Math.cos(ta2) * 0.230, 'y'));
+  }
+  /* ⑮ 两根铜引线：从尾管侧面引出，向外侧弯走（加热器 / 触持极） */
+  g.add(tubePath([[0.06, -1.45, 0.05], [0.20, -1.60, 0.16], [0.30, -1.86, 0.30]], 0.014, CU, 40));
+  g.add(tubePath([[-0.06, -1.45, -0.05], [-0.19, -1.62, -0.14], [-0.28, -1.88, -0.26]], 0.014, CU, 40));
+  /* ⑯ 法兰侧面陶瓷接线座（加热器 / 触持极馈入） */
+  g.add(boxAt(0.10, 0.16, 0.13, CER, 0.50, -0.06, 0.16));
+  g.add(cylAt(0.020, 0.10, CU, 0.50, 0.06, 0.16, 'y'));
   g.position.copy(CATH_C).add(THR_OFFSET);
   g.quaternion.setFromUnitVectors(CATH_UP, CATH_D);
   return g;
 })()).labelOffset.set(0.30, 0.05, 0.72);
 
-/* 12 空心阴极安装支架与供气管（工程示意）
-   选型册没有给阴极安装结构，这里按"侧壁钣金底板 + 前伸托臂 + Ø48 螺栓圆法兰座"补齐：
-   底板抱在机架 +X 侧壁（4 颗沉头螺钉），托臂前伸到推力器出口侧，法兰座与阴极六瓣法兰
-   同轴对位并有三块压板把法兰压住；供气管与加热/触持极电缆沿侧壁外侧下行，从后端板穿入。
-   全部使用推力器局部坐标（1 单位 = 50 mm），随推力器整体偏移。 */
+/* 12 空心阴极安装支架（零件233，按 装配9.stp 三角面片实测导出）
+   实物不是"侧壁底板 + 前伸托臂 + 法兰座"，而是一件钣金折弯件：
+   前立板带 Ø25 过孔，坐在 304 安装法兰背面，用 3×M3 紧固组（平头螺钉 + 氧化铝绝缘套 +
+   平垫 / 弹垫 / 螺母）压紧；板体折成方包，把阴极尾段兜住，下端落到推力器前端面上。
+   下面直接用 STEP 导出的三角面片（0.1 mm 量化、非索引、按面算法线，钣金面保持平整），
+   坐标就是推力器局部坐标，整组另外加 THR_OFFSET。 */
+var M233 = { n: 0, v: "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Bf+KA0H/5/7TBBcB5/6KA0H/Bf+KA0H/Bf/TBBcB5/7TBBcB+QDQBD0B+QDLBEEBFwHLBEEB+QDQBD0BFwHLBEEBFwHQBD0B+QDUBDcBFwHQBD0BFwHUBDcB+QDUBDcB+QDQBD0BFwHQBD0B+QDXBDEBFwHUBDcBFwHXBDEB+QDXBDEB+QDUBDcBFwHUBDcB+QDYBCoBFwHXBDEBFwHYBCoB+QDYBCoB+QDXBDEBFwHXBDEB+QDYBCQBFwHYBCoBFwHYBCQB+QDYBCQB+QDYBCoBFwHYBCoB+QDWBB0BFwHYBCQBFwHWBB0B+QDWBB0B+QDYBCQBFwHYBCQB+QDTBBcBFwHWBB0BFwHTBBcB+QDTBBcB+QDWBB0BFwHWBB0BFwGKA0H/FwHTBBcB+QDTBBcBFwGKA0H/+QDTBBcB+QCKA0H/Bf/AArP/Bf+QAm3/5/6QAm3/Mv81A1kAOv8vA1IABf/AArP/RP8sA0wABf/AArP/Ov8vA1IALP87A2IAMv81A1kABf/AArP/T/8pA0gABf/AArP/RP8sA0wAKf9BA2sALP87A2IABf/AArP/W/8oA0cABf/AArP/T/8pA0gAKf9IA3UAKf9BA2sABf/AArP/Kf9IA3UABf/AArP/5/6QAm3/Z/8pA0gABf/AArP/W/8oA0cA8f8JAxoABf/AArP/Z/8pA0gA8f8JAxoA9P8HAxgABf/AArP/9/8GAxYABf/AArP/9P8HAxgA7/8LAx0AZ/8pA0gAcv8sA0wA7/8LAx0A8f8JAxoAZ/8pA0gA7v8NAyEAcv8sA0wAfP8vA1IA7v8NAyEA7/8LAx0Acv8sA0wA7v8QAyQA7v8NAyEAfP8vA1IArf9GA3EAjf9BA2sAjf9IA3UArf9GA3EAiv87A2IAjf9BA2sAmf9TA4QAiv9PA38AhP9VA4cAmf9TA4QAjf9IA3UAiv9PA38Amf9TA4QArf9GA3EAjf9IA3UAxf88A2MAhP81A1kAiv87A2IAxf88A2MAfP8vA1IAhP81A1kAxf88A2MA7v8QAyQAfP8vA1IAxf88A2MA7/8SAycA7v8QAyQAxf88A2MAiv87A2IArf9GA3EAi/9iA5oAfP9aA48Acv9eA5QAi/9iA5oAhP9VA4cAfP9aA48Ai/9iA5oAmf9TA4QAhP9VA4cA4v82A1sA8f8UAysA7/8SAycA4v82A1sA9P8WAy0A8f8UAysA4v82A1sA9/8XAy8A9P8WAy0A4v82A1sA7/8SAycAxf88A2MAg/9zA7IAZ/9hA5gAW/9iA5kAg/9zA7IAcv9eA5QAZ/9hA5gAg/9zA7IAi/9iA5oAcv9eA5QA//80A1gABAAYAzAA//8YAzEA//80A1gACAAXAy8ABAAYAzAA//80A1gA9/8XAy8A4v82A1sA//80A1gA+/8YAzAA9/8XAy8A//80A1gA//8YAzEA+/8YAzAAg/+EA8oAW/9iA5kAT/9hA5gAg/+EA8oAg/9zA7IAW/9iA5kAT/+qAwEBRP9eA5QAOv9aA48ATf+sAwQBT/+qAwEBOv9aA48AU/+pA/8ARP9eA5QAT/+qAwEBU/+pA/8AT/9hA5gARP9eA5QAS/+uAwcBTf+sAwQBOv9aA48AS/+uAwcBOv9aA48AMv9VA4cAHQA2A1sACwAWAy0ACAAXAy8AHQA2A1sADgAUAysACwAWAy0AHQA2A1sAEAASAycADgAUAysAHQA2A1sACAAXAy8A//80A1gAV/+oA/4Ag/+EA8oAT/9hA5gAV/+oA/4AT/9hA5gAU/+pA/8ASv+xAwoBS/+uAwcBMv9VA4cASv+xAwoBMv9VA4cALP9PA38AW/+oA/0Ag/+EA8oAV/+oA/4AX/+oA/4Ag/+EA8oAW/+oA/0A+QDAArP/FwGQAm3/+QCQAm3/+QDAArP/CwAHAxgADgAJAxoA+QDAArP/CAAGAxYACwAHAxgAi/+VA+IAg/+EA8oAX/+oA/4Ai/+VA+IAX/+oA/4AY/+pA/8AZ/+qAwEBi/+VA+IAY/+pA/8Aaf+sAwQBi/+VA+IAZ/+qAwEBOgA8A2MAEAASAycAHQA2A1sAOgA8A2MAEQAQAyQAEAASAycAmf+kA/gAi/+VA+IAaf+sAwQBmf+kA/gAbP+xAwoBbP+zAw4Bmf+kA/gAa/+uAwcBbP+xAwoBmf+kA/gAaf+sAwQBa/+uAwcB5/4WBJsBKf9IA3UA5/6QAm3/5/4WBJsBSv+xAwoBLP9PA38A5/4WBJsBLP9PA38AKf9IA3UA5/4WBJsBSv+zAw4BSv+xAwoB5/4WBJsBS/+1AxEBSv+zAw4B5/4WBJsBTf+4AxQBS/+1AxEB5/4WBJsBT/+5AxcBTf+4AxQB5/4WBJsBU/+7AxkBT/+5AxcB5/4WBJsBV/+8AxoBU/+7AxkB5/4WBJsBW/+8AxoBV/+8AxoBgwAvA1IAEQANAyEAEQAQAyQAgwAvA1IAEQAQAyQAOgA8A2MAewA1A1kAgwAvA1IAOgA8A2MAjQAsA0wAEAALAx0AEQANAyEAjQAsA0wAEQANAyEAgwAvA1IAdQA7A2IAOgA8A2MAUgBGA3EAdQA7A2IAewA1A1kAOgA8A2MAmAApA0gADgAJAxoAEAALAx0AmAApA0gA+QDAArP/DgAJAxoAmAApA0gAEAALAx0AjQAsA0wArf+xAwsBmf+kA/gAbP+zAw4Brf+xAwsBaf+4AxQBZ/+5AxcBrf+xAwsBa/+1AxEBaf+4AxQBrf+xAwsBbP+zAw4Ba/+1AxEBcgBBA2sAdQA7A2IAUgBGA3EApAAoA0cA+QDAArP/mAApA0gAcgBIA3UAcgBBA2sAUgBGA3EAZgBTA4QAcgBIA3UAUgBGA3EAsAApA0gA+QDAArP/pAAoA0cAdQBPA38AcgBIA3UAZgBTA4QAuwAsA0wA+QDAArP/sAApA0gAewBVA4cAdQBPA38AZgBTA4QAxQAvA1IA+QDAArP/uwAsA0wAdABiA5oAewBVA4cAZgBTA4QAgwBaA48AewBVA4cAdABiA5oAzQA1A1kA+QDAArP/xQAvA1IAjQBeA5QAgwBaA48AdABiA5oA0wA7A2IA+QDAArP/zQA1A1kAfABzA7IAmABhA5gAjQBeA5QAfABzA7IAjQBeA5QAdABiA5oA1gBBA2sA+QDAArP/0wA7A2IA3v/TAzsB4v/BAyEBxf+7AxkBpABiA5kAmABhA5gAfABzA7IA1v/YA0IB3v/TAzsBxf+7AxkB6P/PAzUB4v/BAyEB3v/TAzsB0f/eA0sB1v/YA0IBxf+7AxkB0f/eA0sBrf+xAwsBZ/+5AxcB0f/eA0sBxf+7AxkBrf+xAwsB9P/NAzIB///DAyQB4v/BAyEB9P/NAzIB4v/BAyEB6P/PAzUBzv/lA1UBY/+7AxkBX/+8AxoBzv/lA1UBZ/+5AxcBY/+7AxkBzv/lA1UB0f/eA0sBZ/+5AxcBfACEA8oApABiA5kAfABzA7IAfACEA8oAsABhA5gApABiA5kA///MAzEB///DAyQB9P/NAzIBzv/sA18BX/+8AxoBW/+8AxoBzv/sA18Bzv/lA1UBX/+8AxoBCwDNAzIB///DAyQB///MAzEBCwDNAzIBHQDBAyEB///DAyQB0f/zA2gBzv/sA18BW/+8AxoB0f/zA2gBW/+8AxoB5/4WBJsBFwDPAzUBHQDBAyEBCwDNAzIB1v/5A3EB0f/zA2gB5/4WBJsBIQDTAzsBOgC7AxkBHQDBAyEBIQDTAzsBHQDBAyEBFwDPAzUB3v/+A3gB1v/5A3EB5/4WBJsBKQDYA0IBOgC7AxkBIQDTAzsB6P8CBH4B3v/+A3gB5/4WBJsBLgDeA0sBUgCxAwsBOgC7AxkBLgDeA0sBOgC7AxkBKQDYA0IB9P8EBIEB6P8CBH4B5/4WBJsBlgCsAwQBmACqAwEBdACVA+IAlgCsAwQBdACVA+IAZgCkA/gAnACpA/8AdACVA+IAmACqAwEBlACuAwcBlgCsAwQBZgCkA/gAoACoA/4AfACEA8oAdACVA+IAoACoA/4AdACVA+IAnACpA/8A//8FBIMB9P8EBIEB5/4WBJsBkwCxAwoBlACuAwcBZgCkA/gApACoA/0AfACEA8oAoACoA/4AkwCzAw4BkwCxAwoBZgCkA/gAkwCzAw4BZgCkA/gAUgCxAwsBqACoA/4AfACEA8oApACoA/0AqACoA/4AsABhA5gAfACEA8oAlAC1AxEBkwCzAw4BUgCxAwsBrACpA/8AsABhA5gAqACoA/4ArACpA/8AuwBeA5QAsABhA5gAlgC4AxQBlAC1AxEBUgCxAwsBsACqAwEBuwBeA5QArACpA/8AsACqAwEBxQBaA48AuwBeA5QAmAC5AxcBlgC4AxQBUgCxAwsBmAC5AxcBLgDeA0sBMQDlA1UBmAC5AxcBUgCxAwsBLgDeA0sBsgCsAwQBxQBaA48AsACqAwEBnAC7AxkBmAC5AxcBMQDlA1UBtACuAwcBxQBaA48AsgCsAwQBtACuAwcBzQBVA4cAxQBaA48AoAC8AxoBMQDlA1UBMQDsA18BoAC8AxoBnAC7AxkBMQDlA1UBtQCxAwoBzQBVA4cAtACuAwcBtQCxAwoB0wBPA38AzQBVA4cApAC8AxoBMQDsA18BLgDzA2gBpAC8AxoBoAC8AxoBMQDsA18BFwEWBJsBqAC8AxoBpAC8AxoBFwEWBJsBrAC7AxkBqAC8AxoBFwEWBJsBsAC5AxcBrAC7AxkBFwEWBJsBsgC4AxQBsAC5AxcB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FwEmBKcBFwE0BKgBFwE6BKYBFwEmBKcBFwEtBKgBFwE0BKgBFwEbBKABFwEgBKQBFwEmBKcBFwEbBKABFwEmBKcBFwE6BKYBFwEWBJsBFwE6BKYBFwFABKMBFwEWBJsBFwFABKMBFwHLBEEBFwEWBJsBFwHLBEEBFwHTBBcBFwEWBJsBFwEbBKABFwE6BKYBFwGKA0H/FwEWBJsBFwHTBBcBFwGQAm3/FwGAAy//FwF5Axz/FwGQAm3/FwGKA0H/FwGAAy//FwGQAm3/FwEWBJsBFwGKA0H/FwF/Akj/FwGGAlv/FwGQAm3/FwF9AjT/FwF5Axz/FwF3Awj/FwF9AjT/FwGQAm3/FwF5Axz/FwF9AjT/FwF/Akj/FwGQAm3/FwF9Aqf+FwF3Awj/FwF3A6f+FwF9Aqf+FwF9AjT/FwF3Awj/+QB9Aon++QB3Awj/+QB3A4n++QDYBCQB+QDWBB0B+QDTBBcB+QDXBDEB+QDYBCoB+QDYBCQB+QDQBD0B+QDUBDcB+QDXBDEB+QDLBEEB+QDXBDEB+QDYBCQB+QDLBEEB+QDYBCQB+QDTBBcB+QDLBEEB+QDQBD0B+QDXBDEB+QB9AjT/+QB5Axz/+QB3Awj/+QB9AjT/+QB3Awj/+QB9Aon++QDlArP/+QDTBBcB+QCKA0H/+QDlArP/+QCAAy//+QB5Axz/+QDlArP/+QCKA0H/+QCAAy//+QCQAm3/+QB9AjT/+QB/Akj/+QCQAm3/+QB/Akj/+QCGAlv/+QCQAm3/+QB5Axz/+QB9AjT/+QCQAm3/+QDlArP/+QB5Axz/+QDAArP/+QDlArP/+QCQAm3/+QBABKMB+QDLBEEB+QDTBBcB+QBABKMB+QDTBBcB+QDlArP/Bf/AArP/Bf/lArP/+QDlArP/Bf/AArP/+QDlArP/+QDAArP/Bf+GAlv/Bf9/Akj/Bf99AjT/Bf+QAm3/Bf+GAlv/Bf99AjT/Bf93Awj/Bf99AjT/Bf99Aon+Bf93Awj/Bf99Aon+Bf93A4n+Bf95Axz/Bf+QAm3/Bf99AjT/Bf95Axz/Bf99AjT/Bf93Awj/Bf/lArP/Bf/AArP/Bf+QAm3/Bf/lArP/Bf+QAm3/Bf95Axz/Bf+AAy//Bf/lArP/Bf95Axz/Bf+KA0H/Bf/lArP/Bf+AAy//Bf/TBBcBBf9ABKMBBf/lArP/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jf9gA2MAjP9ZA1kArf9eA2AAmf9rA3MAjf9gA2MArf9eA2AATP9CAzgABf/lArP/WP9BAzYAiv9nA20Ajf9gA2MAmf9rA3MA+QBABKMB0gBpA28A1QBiA2YA+QBABKMB1QBiA2YA+QDlArP/+QBABKMBtQDMA/wAtQDJA/kA+QBABKMBtADOAwABtQDMA/wA+QBABKMBsgDQAwMBtADOAwAB+QBABKMBsADSAwUBsgDQAwMB+QBABKMBrADTAwcBsADSAwUB+QBABKMBqADUAwkBrADTAwcB+QBABKMBpADUAwkBqADUAwkB+QBABKMBtQDJA/kA0gBpA28AQf9FAzwABf/lArP/TP9CAzgAhf9tA3YAiv9nA20Amf9rA3MAN/9KA0IABf/lArP/Qf9FAzwAi/97A4gAhf9tA3YAmf9rA3MAff9zA30Ahf9tA3YAi/97A4gAMP9PA0sABf/lArP/N/9KA0IAc/93A4MAff9zA30Ai/97A4gAK/9VA1MABf/lArP/MP9PA0sAg/+LA6AAc/93A4MAi/97A4gAg/+LA6AAZ/95A4cAc/93A4MAKf9cA10ABf/lArP/K/9VA1MAIQDrAyoBHQDaAxABOgDTAwcBW/96A4gAZ/95A4cAg/+LA6AAKQDxAzEBIQDrAyoBOgDTAwcBFwDoAyQBHQDaAxABIQDrAyoBLgD3AzoBKQDxAzEBOgDTAwcBLgD3AzoBUgDKA/kAmADSAwUBLgD3AzoBOgDTAwcBUgDKA/kACwDlAyEBHQDaAxABFwDoAyQBCwDlAyEB///cAxMBHQDaAxABMQD9A0QBLgD3AzoBmADSAwUBMQD9A0QBnADTAwcBoADUAwkBMQD9A0QBmADSAwUBnADTAwcBg/+dA7kAT/95A4cAW/96A4gAg/+dA7kAW/96A4gAg/+LA6AA///kAx8B///cAxMBCwDlAyEBMQAEBE0BMQD9A0QBoADUAwkBMQAEBE0BoADUAwkBpADUAwkBMQAEBE0BpADUAwkB+QBABKMB9P/lAyEB///cAxMB///kAx8B9P/lAyEB4v/aAxAB///cAxMBLgALBFcBMQAEBE0B+QBABKMB6P/oAyQB4v/aAxAB9P/lAyEBKQARBGABLgALBFcB+QBABKMB3v/rAyoBxf/TAwcB4v/aAxAB3v/rAyoB4v/aAxAB6P/oAyQBIQAWBGcBKQARBGAB+QBABKMB1v/xAzEBxf/TAwcB3v/rAyoBFwAaBG0BIQAWBGcB+QBABKMB0f/3AzoBrf/KA/kAxf/TAwcB0f/3AzoBxf/TAwcB1v/xAzEBCwAdBHABFwAaBG0B+QBABKMBaf/FA/IAi/+tA9EAmf+9A+cAaf/FA/IAZ//DA/AAi/+tA9EAY//CA+4Ai/+tA9EAZ//DA/AAa//HA/YAaf/FA/IAmf+9A+cAX//BA+0Ag/+dA7kAi/+tA9EAX//BA+0Ai/+tA9EAY//CA+4A//8eBHEBCwAdBHAB+QBABKMBbP/JA/kAa//HA/YAmf+9A+cAW//AA+wAg/+dA7kAX//BA+0AbP/MA/wAmf+9A+cArf/KA/kAbP/MA/wAbP/JA/kAmf+9A+cAV//BA+0AT/95A4cAg/+dA7kAV//BA+0Ag/+dA7kAW//AA+wAa//OAwABbP/MA/wArf/KA/kAU//CA+4ARP93A4QAT/95A4cAU//CA+4AT/95A4cAV//BA+0Aaf/QAwMBa//OAwABrf/KA/kAT//DA/AARP93A4QAU//CA+4AT//DA/AAO/9zA34ARP93A4QAZ//SAwUBaf/QAwMBrf/KA/kAZ//SAwUB0f/3AzoBzv/9A0QBZ//SAwUBrf/KA/kA0f/3AzoBTf/FA/IAO/9zA34AT//DA/AAY//TAwcBZ//SAwUBzv/9A0QBS//HA/YAM/9vA3cAO/9zA34AS//HA/YAO/9zA34ATf/FA/IAX//UAwkBY//TAwcBzv/9A0QBX//UAwkBzv/9A0QBzv8EBE0BSv/JA/kAM/9vA3cAS//HA/YASv/JA/kALf9pA28AM/9vA3cAW//UAwkBX//UAwkBzv8EBE0BBf9ABKMB9P8dBHAB//8eBHEBBf9ABKMB6P8aBG0B9P8dBHABBf9ABKMB3v8WBGcB6P8aBG0BBf9ABKMB1v8RBGAB3v8WBGcBBf9ABKMBW//UAwkBzv8EBE0BBf9ABKMB0f8LBFcB1v8RBGABBf9ABKMBzv8EBE0B0f8LBFcBBf9ABKMBV//UAwkBW//UAwkBBf9ABKMBU//TAwcBV//UAwkBBf9ABKMBT//SAwUBU//TAwcBBf9ABKMBTf/QAwMBT//SAwUBBf9ABKMBS//OAwABTf/QAwMBBf9ABKMBSv/MA/wAS//OAwAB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SAHAAqf+TQHFAqf+SQHCAon+RAG6Aqf+SAHAAqf+RQG8Aon+RAG6Aqf+RQG8Aon+QwG2Aon+QgG0Aqf+RAG6Aqf+QwG2Aon+QgG0Aqf+QwG2Aon+QgGvAon+QgGtAqf+QgG0Aqf+QgGvAon+QgGtAqf+QgGvAon+QwGpAon+QwGmAqf+QgGtAqf+QwGpAon+QwGmAqf+QwGpAon+RQGjAon+RgGgAqf+QwGmAqf+RQGjAon+RgGgAqf+RQGjAon+SQGdAon+SwGbAqf+RgGgAqf+SQGdAon+SwGbAqf+SQGdAon+TgGZAon+UAGXAqf+SwGbAqf+TgGZAon+UAGXAqf+TgGZAon+VAGWAon+VwGVAqf+UAGXAqf+VAGWAon+VwGVAqf+VAGWAon+WgGUAon+XQGUAqf+VwGVAqf+WgGUAon+XQGUAqf+WgGUAon+YQGUAon+ZAGVAqf+YQGUAon+ZwGWAon+ZAGVAqf+XQGUAqf+YQGUAon+aQGXAqf+ZAGVAqf+ZwGWAon+aQGXAqf+ZwGWAon+bQGZAon+bwGaAqf+bQGZAon+cgGdAon+bwGaAqf+aQGXAqf+bQGZAon+cwGeAqf+cgGdAon+dgGjAon+cwGeAqf+bwGaAqf+cgGdAon+dgGjAqf+dgGjAon+eAGpAon+dgGjAqf+cwGeAqf+dgGjAon+eAGpAqf+eAGpAon+eQGvAon+eAGpAqf+dgGjAqf+eAGpAon+eQGvAqf+eAGpAqf+eQGvAon+eAFMA6f+eQFFA6f+eQFFA4n+eAFMA6f+eQFFA4n+eAFMA4n+dgFRA6f+eAFMA4n+dgFSA4n+dgFRA6f+eAFMA6f+eAFMA4n+cwFXA6f+dgFSA4n+cgFYA4n+cwFXA6f+dgFRA6f+dgFSA4n+bwFbA6f+cgFYA4n+bQFcA4n+bwFbA6f+cwFXA6f+cgFYA4n+aQFeA6f+bQFcA4n+ZwFfA4n+aQFeA6f+bwFbA6f+bQFcA4n+ZAFgA6f+ZwFfA4n+YQFhA4n+ZAFgA6f+aQFeA6f+ZwFfA4n+XQFhA6f+YQFhA4n+WgFhA4n+XQFhA6f+ZAFgA6f+YQFhA4n+VwFgA6f+WgFhA4n+VAFfA4n+VwFgA6f+XQFhA6f+WgFhA4n+UAFeA6f+VAFfA4n+TgFcA4n+UAFeA6f+VwFgA6f+VAFfA4n+SwFaA6f+TgFcA4n+SQFYA4n+SwFaA6f+UAFeA6f+TgFcA4n+RgFUA6f+SwFaA6f+SQFYA4n+RgFUA6f+SQFYA4n+RQFSA4n+QwFOA6f+RgFUA6f+RQFSA4n+QwFOA6f+RQFSA4n+QwFMA4n+QgFIA6f+QwFOA6f+QwFMA4n+QgFIA6f+QwFMA4n+QgFFA4n+QgFBA6f+QgFIA6f+QgFFA4n+QgFBA6f+QgFFA4n+QwE/A4n+RAE6A6f+QgFBA6f+QwE/A4n+RAE6A6f+QwE/A4n+RQE5A4n+SAE1A6f+RAE6A6f+RQE5A4n+SAE1A6f+RQE5A4n+SQEzA4n+TQEwA6f+SAE1A6f+SQEzA4n+TQEwA6f+SQEzA4n+TgEvA4n+UgEsA6f+TgEvA4n+VAEsA4n+UgEsA6f+TQEwA6f+TgEvA4n+WQEqA6f+VAEsA4n+WgEqA4n+WQEqA6f+UgEsA6f+VAEsA4n+YAEqA6f+WgEqA4n+YQEqA4n+YAEqA6f+WQEqA6f+WgEqA4n+ZgErA6f+YQEqA4n+ZwEsA4n+ZgErA6f+YAEqA6f+YQEqA4n+bQEuA6f+ZwEsA4n+bQEvA4n+bQEuA6f+ZgErA6f+ZwEsA4n+cgEzA6f+bQEvA4n+cgEzA4n+cgEzA6f+bQEuA6f+bQEvA4n+dgE4A6f+cgEzA4n+dgE5A4n+dgE4A6f+cgEzA6f+cgEzA4n+eAE/A6f+dgE5A4n+eAE/A4n+eAE/A6f+dgE4A6f+dgE5A4n+eQFFA6f+eAE/A6f+eAE/A4n+eQFFA6f+eAE/A4n+eQFFA4n+///cAxMB///DAyQBHQDBAyEBHQDaAxABHQDBAyEBOgC7AxkBHQDaAxAB///cAxMBHQDBAyEBOgDTAwcBOgC7AxkBUgCxAwsBOgDTAwcBHQDaAxABOgC7AxkBUgDKA/kAUgCxAwsBZgCkA/gAUgDKA/kAOgDTAwcBUgCxAwsBZgC9A+cAZgCkA/gAdACVA+IAZgC9A+cAUgDKA/kAZgCkA/gAdACtA9EAdACVA+IAfACEA8oAdACtA9EAZgC9A+cAdACVA+IAfACdA7kAfACEA8oAfABzA7IAfACdA7kAdACtA9EAfACEA8oAfACLA6AAfABzA7IAdABiA5oAfACLA6AAfACdA7kAfABzA7IAdAB7A4gAdABiA5oAZgBTA4QAdAB7A4gAfACLA6AAdABiA5oAZgBrA3MAZgBTA4QAUgBGA3EAZgBrA3MAdAB7A4gAZgBTA4QAUgBeA2AAUgBGA3EAOgA8A2MAUgBeA2AAZgBrA3MAUgBGA3EAOgBUA1IAUgBeA2AAOgA8A2MAOgBUA1IAOgA8A2MAHQA2A1sAHQBOA0kAOgBUA1IAHQA2A1sA//9MA0YAHQBOA0kAHQA2A1sA//9MA0YAHQA2A1sA//80A1gA//9MA0YA//80A1gA4v82A1sA4v9OA0kA//9MA0YA4v82A1sA4v9OA0kA4v82A1sAxf88A2MAxf9UA1IA4v9OA0kAxf88A2MArf9eA2AAxf9UA1IAxf88A2MArf9eA2AAxf88A2MArf9GA3EAmf9rA3MArf9eA2AArf9GA3EAmf9rA3MArf9GA3EAmf9TA4QAi/97A4gAmf9rA3MAmf9TA4QAi/97A4gAmf9TA4QAi/9iA5oAi/97A4gAi/9iA5oAg/9zA7IAg/+LA6AAi/97A4gAg/9zA7IAg/+LA6AAg/9zA7IAg/+EA8oAg/+dA7kAg/+LA6AAg/+EA8oAi/+tA9EAg/+dA7kAg/+EA8oAi/+tA9EAg/+EA8oAi/+VA+IAmf+9A+cAi/+tA9EAi/+VA+IAmf+9A+cAi/+VA+IAmf+kA/gAmf+9A+cAmf+kA/gArf+xAwsBrf/KA/kAmf+9A+cArf+xAwsBxf/TAwcBrf+xAwsBxf+7AxkBxf/TAwcBrf/KA/kArf+xAwsB4v/aAxABxf+7AxkB4v/BAyEB4v/aAxAB4v/BAyEB///DAyQB4v/aAxABxf/TAwcBxf+7AxkB///cAxMB4v/aAxAB///DAyQB//8eBHEB//8FBIMBCwAEBIEBCwAdBHABCwAEBIEBFwACBH4BCwAdBHAB//8eBHEBCwAEBIEBFwAaBG0BFwACBH4BIQD+A3gBFwAaBG0BCwAdBHABFwACBH4BIQAWBGcBIQD+A3gBKQD5A3EBIQAWBGcBFwAaBG0BIQD+A3gBKQARBGABKQD5A3EBLgDzA2gBKQARBGABIQAWBGcBKQD5A3EBLgALBFcBLgDzA2gBMQDsA18BLgALBFcBKQARBGABLgDzA2gBMQAEBE0BMQDsA18BMQDlA1UBMQAEBE0BLgALBFcBMQDsA18BMQD9A0QBMQDlA1UBLgDeA0sBMQD9A0QBMQAEBE0BMQDlA1UBLgD3AzoBLgDeA0sBKQDYA0IBLgD3AzoBMQD9A0QBLgDeA0sBKQDxAzEBKQDYA0IBIQDTAzsBKQDxAzEBLgD3AzoBKQDYA0IBIQDrAyoBKQDxAzEBIQDTAzsBFwDoAyQBIQDrAyoBIQDTAzsBFwDoAyQBIQDTAzsBFwDPAzUBFwDoAyQBFwDPAzUBCwDNAzIBCwDlAyEBFwDoAyQBCwDNAzIB///kAx8BCwDlAyEBCwDNAzIB///kAx8BCwDNAzIB///MAzEB///kAx8B///MAzEB9P/NAzIB9P/lAyEB///kAx8B9P/NAzIB6P/oAyQB9P/lAyEB9P/NAzIB6P/oAyQB9P/NAzIB6P/PAzUB6P/oAyQB6P/PAzUB3v/TAzsB3v/rAyoB6P/oAyQB3v/TAzsB1v/xAzEB3v/rAyoB3v/TAzsB1v/xAzEB3v/TAzsB1v/YA0IB1v/xAzEB1v/YA0IB0f/eA0sB0f/3AzoB1v/xAzEB0f/eA0sBzv/9A0QB0f/3AzoB0f/eA0sBzv/9A0QB0f/eA0sBzv/lA1UBzv8EBE0Bzv/9A0QBzv/lA1UBzv8EBE0Bzv/lA1UBzv/sA18Bzv8EBE0Bzv/sA18B0f/zA2gB0f8LBFcBzv8EBE0B0f/zA2gB1v8RBGAB0f8LBFcB0f/zA2gB1v8RBGAB0f/zA2gB1v/5A3EB3v8WBGcB1v8RBGAB1v/5A3EB3v8WBGcB1v/5A3EB3v/+A3gB6P8aBG0B3v/+A3gB6P8CBH4B6P8aBG0B3v8WBGcB3v/+A3gB9P8dBHAB6P8CBH4B9P8EBIEB9P8dBHAB6P8aBG0B6P8CBH4B//8eBHEB9P8dBHAB9P8EBIEB//8eBHEB9P8EBIEB//8FBIMBW/96A4gAW/9iA5kAZ/9hA5gAZ/95A4cAZ/9hA5gAcv9eA5QAZ/95A4cAW/96A4gAZ/9hA5gAc/93A4MAcv9eA5QAfP9aA48Ac/93A4MAZ/95A4cAcv9eA5QAff9zA30AfP9aA48AhP9VA4cAff9zA30Ac/93A4MAfP9aA48Ahf9tA3YAhP9VA4cAiv9PA38Ahf9tA3YAff9zA30AhP9VA4cAiv9nA20Aiv9PA38Ajf9IA3UAiv9nA20Ahf9tA3YAiv9PA38Ajf9gA2MAjf9IA3UAjf9BA2sAjf9gA2MAiv9nA20Ajf9IA3UAjP9ZA1kAjf9BA2sAiv87A2IAjP9ZA1kAjf9gA2MAjf9BA2sAif9SA08Aiv87A2IAhP81A1kAif9SA08AjP9ZA1kAiv87A2IAg/9MA0YAhP81A1kAfP8vA1IAg/9MA0YAif9SA08AhP81A1kAev9HAz8AfP8vA1IAcv8sA0wAev9HAz8Ag/9MA0YAfP8vA1IAcP9DAzoAev9HAz8Acv8sA0wAcP9DAzoAcv8sA0wAZ/8pA0gAZP9BAzcAcP9DAzoAZ/8pA0gAZP9BAzcAZ/8pA0gAW/8oA0cAWP9BAzYAZP9BAzcAW/8oA0cAWP9BAzYAW/8oA0cAT/8pA0gATP9CAzgAWP9BAzYAT/8pA0gATP9CAzgAT/8pA0gARP8sA0wAQf9FAzwATP9CAzgARP8sA0wAQf9FAzwARP8sA0wAOv8vA1IAN/9KA0IAQf9FAzwAOv8vA1IAN/9KA0IAOv8vA1IAMv81A1kAMP9PA0sAN/9KA0IAMv81A1kAMP9PA0sAMv81A1kALP87A2IAK/9VA1MAMP9PA0sALP87A2IAK/9VA1MALP87A2IAKf9BA2sAKf9cA10AK/9VA1MAKf9BA2sAKf9cA10AKf9BA2sAKf9IA3UAKv9iA2YAKf9cA10AKf9IA3UAKv9iA2YAKf9IA3UALP9PA38ALf9pA28ALP9PA38AMv9VA4cALf9pA28AKv9iA2YALP9PA38AM/9vA3cAMv9VA4cAOv9aA48AM/9vA3cALf9pA28AMv9VA4cAO/9zA34AOv9aA48ARP9eA5QAO/9zA34AM/9vA3cAOv9aA48ARP93A4QARP9eA5QAT/9hA5gARP93A4QAO/9zA34ARP9eA5QAT/95A4cAT/9hA5gAW/9iA5kAT/95A4cARP93A4QAT/9hA5gAW/96A4gAT/95A4cAW/9iA5kAsAB5A4cApAB6A4gApABiA5kAsAB5A4cApABiA5kAsABhA5gAugB3A4QAsABhA5gAuwBeA5QAugB3A4QAsAB5A4cAsABhA5gAxABzA34AuwBeA5QAxQBaA48AxABzA34AugB3A4QAuwBeA5QAzABvA3cAxQBaA48AzQBVA4cAzABvA3cAxABzA34AxQBaA48A0gBpA28AzQBVA4cA0wBPA38A0gBpA28AzABvA3cAzQBVA4cA1QBiA2YA0wBPA38A1gBIA3UA1QBiA2YA0gBpA28A0wBPA38A1gBcA10A1gBIA3UA1gBBA2sA1gBcA10A1QBiA2YA1gBIA3UA1ABVA1MA1gBBA2sA0wA7A2IA1ABVA1MA1gBcA10A1gBBA2sAzwBPA0sA0wA7A2IAzQA1A1kAzwBPA0sA1ABVA1MA0wA7A2IAyABKA0IAzQA1A1kAxQAvA1IAyABKA0IAzwBPA0sAzQA1A1kAvgBFAzwAyABKA0IAxQAvA1IAvgBFAzwAxQAvA1IAuwAsA0wAswBCAzgAvgBFAzwAuwAsA0wAswBCAzgAuwAsA0wAsAApA0gApwBBAzYAswBCAzgAsAApA0gApwBBAzYAsAApA0gApAAoA0cAmwBBAzcApwBBAzYApAAoA0cAmwBBAzcApAAoA0cAmAApA0gAjwBDAzoAmwBBAzcAmAApA0gAjwBDAzoAmAApA0gAjQAsA0wAhQBHAz8AjwBDAzoAjQAsA0wAhQBHAz8AjQAsA0wAgwAvA1IAfABMA0YAgwAvA1IAewA1A1kAfABMA0YAhQBHAz8AgwAvA1IAdgBSA08AfABMA0YAewA1A1kAdgBSA08AewA1A1kAdQA7A2IAcwBZA1kAdQA7A2IAcgBBA2sAcwBZA1kAdgBSA08AdQA7A2IAcgBgA2MAcgBBA2sAcgBIA3UAcgBgA2MAcwBZA1kAcgBBA2sAdQBnA20AcgBIA3UAdQBPA38AdQBnA20AcgBgA2MAcgBIA3UAegBtA3YAdQBPA38AewBVA4cAegBtA3YAdQBnA20AdQBPA38AggBzA30AewBVA4cAgwBaA48AggBzA30AegBtA3YAewBVA4cAjAB3A4MAgwBaA48AjQBeA5QAjAB3A4MAggBzA30AgwBaA48AmAB5A4cAjQBeA5QAmABhA5gAmAB5A4cAjAB3A4MAjQBeA5QApAB6A4gAmABhA5gApABiA5kApAB6A4gAmAB5A4cAmABhA5gAW//AA+wAW/+oA/0AV/+oA/4AV//BA+0AV/+oA/4AU/+pA/8AV//BA+0AW//AA+wAV/+oA/4AU//CA+4AU/+pA/8AT/+qAwEBU//CA+4AV//BA+0AU/+pA/8AT//DA/AAT/+qAwEBTf+sAwQBT//DA/AAU//CA+4AT/+qAwEBTf/FA/IATf+sAwQBS/+uAwcBTf/FA/IAT//DA/AATf+sAwQBS//HA/YAS/+uAwcBSv+xAwoBS//HA/YATf/FA/IAS/+uAwcBSv/JA/kASv+xAwoBSv+zAw4BSv/JA/kAS//HA/YASv+xAwoBSv/MA/wASv+zAw4BS/+1AxEBSv/MA/wASv/JA/kASv+zAw4BS//OAwABS/+1AxEBTf+4AxQBS//OAwABSv/MA/wAS/+1AxEBTf/QAwMBTf+4AxQBT/+5AxcBTf/QAwMBS//OAwABTf+4AxQBT//SAwUBTf/QAwMBT/+5AxcBU//TAwcBT//SAwUBT/+5AxcBU//TAwcBT/+5AxcBU/+7AxkBV//UAwkBU//TAwcBU/+7AxkBV//UAwkBU/+7AxkBV/+8AxoBV//UAwkBV/+8AxoBW/+8AxoBW//UAwkBV//UAwkBW/+8AxoBX//UAwkBW//UAwkBW/+8AxoBX//UAwkBW/+8AxoBX/+8AxoBY//TAwcBX//UAwkBX/+8AxoBY//TAwcBX/+8AxoBY/+7AxkBY//TAwcBY/+7AxkBZ/+5AxcBZ//SAwUBY//TAwcBZ/+5AxcBaf/QAwMBZ//SAwUBZ/+5AxcBaf/QAwMBZ/+5AxcBaf+4AxQBaf/QAwMBaf+4AxQBa/+1AxEBa//OAwABaf/QAwMBa/+1AxEBbP/MA/wAa//OAwABa/+1AxEBbP/MA/wAa/+1AxEBbP+zAw4BbP/JA/kAbP/MA/wAbP+zAw4BbP/JA/kAbP+zAw4BbP+xAwoBa//HA/YAbP/JA/kAbP+xAwoBa//HA/YAbP+xAwoBa/+uAwcBaf/FA/IAa//HA/YAa/+uAwcBaf/FA/IAa/+uAwcBaf+sAwQBaf/FA/IAaf+sAwQBZ/+qAwEBZ//DA/AAaf/FA/IAZ/+qAwEBY//CA+4AZ/+qAwEBY/+pA/8AY//CA+4AY/+pA/8AX/+oA/4AY//CA+4AZ//DA/AAZ/+qAwEBX//BA+0AY//CA+4AX/+oA/4AW//AA+wAX/+oA/4AW/+oA/0AW//AA+wAX//BA+0AX/+oA/4A//8xAx8A//8YAzEABAAYAzAABAAxAx8ABAAYAzAACAAXAy8ABAAxAx8A//8xAx8ABAAYAzAACAAwAx4ACAAXAy8ACwAWAy0ACAAwAx4ABAAxAx8ACAAXAy8ACwAuAxwACwAWAy0ADgAUAysACwAuAxwACAAwAx4ACwAWAy0ADgAtAxkADgAUAysAEAASAycADgAtAxkACwAuAxwADgAUAysAEAArAxYAEAASAycAEQAQAyQAEAArAxYADgAtAxkAEAASAycAEQAoAxMAEQAQAyQAEQANAyEAEQAoAxMAEAArAxYAEQAQAyQAEQAmAw8AEQANAyEAEAALAx0AEQAmAw8AEQAoAxMAEQANAyEAEAAjAwwAEAALAx0ADgAJAxoAEAAjAwwAEQAmAw8AEAALAx0ADgAhAwkADgAJAxoACwAHAxgADgAhAwkAEAAjAwwADgAJAxoACwAfAwYACwAHAxgACAAGAxYACwAfAwYADgAhAwkACwAHAxgACAAeAwQACwAfAwYACAAGAxYACAAeAwQACAAGAxYABAAFAxQABAAdAwMACAAeAwQABAAFAxQABAAdAwMABAAFAxQA//8EAxQA//8dAwMABAAdAwMA//8EAxQA//8dAwMA//8EAxQA+/8FAxQA+/8dAwMA//8dAwMA+/8FAxQA+/8dAwMA+/8FAxQA9/8GAxYA9/8eAwQA+/8dAwMA9/8GAxYA9/8eAwQA9/8GAxYA9P8HAxgA9P8fAwYA9/8eAwQA9P8HAxgA9P8fAwYA9P8HAxgA8f8JAxoA8f8hAwkA9P8fAwYA8f8JAxoA8f8hAwkA8f8JAxoA7/8LAx0A7/8jAwwA7/8LAx0A7v8NAyEA7/8jAwwA8f8hAwkA7/8LAx0A7v8mAw8A7/8jAwwA7v8NAyEA7v8oAxMA7v8NAyEA7v8QAyQA7v8oAxMA7v8mAw8A7v8NAyEA7/8rAxYA7v8QAyQA7/8SAycA7/8rAxYA7/8SAycA8f8UAysA7/8rAxYA7v8oAxMA7v8QAyQA8f8tAxkA7/8rAxYA8f8UAysA9P8uAxwA8f8UAysA9P8WAy0A9P8uAxwA9P8WAy0A9/8XAy8A9P8uAxwA8f8tAxkA8f8UAysA9/8wAx4A9P8uAxwA9/8XAy8A+/8xAx8A9/8XAy8A+/8YAzAA+/8xAx8A+/8YAzAA//8YAzEA+/8xAx8A9/8wAx4A9/8XAy8A//8xAx8A+/8xAx8A//8YAzEAqADUAwkBpADUAwkBpAC8AxoBqADUAwkBpAC8AxoBqAC8AxoBrADTAwcBqAC8AxoBrAC7AxkBrADTAwcBqADUAwkBqAC8AxoBsADSAwUBrAC7AxkBsAC5AxcBsADSAwUBrADTAwcBrAC7AxkBsgDQAwMBsAC5AxcBsgC4AxQBsgDQAwMBsADSAwUBsAC5AxcBtADOAwABsgC4AxQBtAC1AxEBtADOAwABsgDQAwMBsgC4AxQBtQDMA/wAtAC1AxEBtQCzAw4BtQDMA/wAtADOAwABtAC1AxEBtQDJA/kAtQCzAw4BtQCxAwoBtQDJA/kAtQDMA/wAtQCzAw4BtADHA/YAtQCxAwoBtACuAwcBtADHA/YAtQDJA/kAtQCxAwoBsgDFA/IAtACuAwcBsgCsAwQBsgDFA/IAtADHA/YAtACuAwcBsADDA/AAsgCsAwQBsACqAwEBsADDA/AAsgDFA/IAsgCsAwQBrADCA+4AsACqAwEBrACpA/8ArADCA+4AsADDA/AAsACqAwEBqADBA+0ArADCA+4ArACpA/8AqADBA+0ArACpA/8AqACoA/4ApADAA+wAqADBA+0AqACoA/4ApADAA+wAqACoA/4ApACoA/0AoADBA+0ApADAA+wApACoA/0AoADBA+0ApACoA/0AoACoA/4AnADCA+4AoADBA+0AoACoA/4AnADCA+4AoACoA/4AnACpA/8AmADDA/AAnADCA+4AnACpA/8AmADDA/AAnACpA/8AmACqAwEBlgDFA/IAmADDA/AAmACqAwEBlgDFA/IAmACqAwEBlgCsAwQBlADHA/YAlgCsAwQBlACuAwcBlADHA/YAlgDFA/IAlgCsAwQBkwDJA/kAlACuAwcBkwCxAwoBkwDJA/kAlADHA/YAlACuAwcBkwDMA/wAkwCxAwoBkwCzAw4BkwDMA/wAkwDJA/kAkwCxAwoBlADOAwABkwCzAw4BlAC1AxEBlADOAwABkwDMA/wAkwCzAw4BlgDQAwMBlAC1AxEBlgC4AxQBlgDQAwMBlADOAwABlAC1AxEBmADSAwUBlgC4AxQBmAC5AxcBmADSAwUBlgDQAwMBlgC4AxQBnADTAwcBmAC5AxcBnAC7AxkBnADTAwcBmADSAwUBmAC5AxcBoADUAwkBnAC7AxkBoAC8AxoBoADUAwkBoAC8AxoBpAC8AxoBoADUAwkBnADTAwcBnAC7AxkBpADUAwkBoADUAwkBpAC8AxoB5/59AjT/Bf99AjT/Bf9/Akj/5/5/Akj/Bf9/Akj/Bf+GAlv/5/5/Akj/5/59AjT/Bf9/Akj/5/6GAlv/5/5/Akj/Bf+GAlv/5/6QAm3/Bf+GAlv/Bf+QAm3/5/6QAm3/5/6GAlv/Bf+GAlv/5/7QBD0BBf/LBEEBBf/QBD0B5/7QBD0B5/7LBEEBBf/LBEEB5/7UBDcBBf/QBD0BBf/UBDcB5/7UBDcB5/7QBD0BBf/QBD0B5/7XBDEBBf/UBDcBBf/XBDEB5/7XBDEB5/7UBDcBBf/UBDcB5/7YBCoBBf/XBDEBBf/YBCoB5/7YBCoB5/7XBDEBBf/XBDEB5/7YBCQBBf/YBCoBBf/YBCQB5/7YBCQB5/7YBCoBBf/YBCoB5/7WBB0BBf/WBB0BBf/TBBcB5/7WBB0BBf/YBCQBBf/WBB0B5/7WBB0B5/7YBCQBBf/YBCQB5/7TBBcB5/7WBB0BBf/TBBcBb/59Aon+5/59Aqf+Bf99Aon+Bf99AjT/Bf99Aon+5/59Aqf+b/59Aqf+5/59Aqf+b/59Aon+5/59AjT/Bf99AjT/5/59Aqf+Uv5gA4n+Uf5ZA4n+Uf5ZA6f+Uv5gA4n+Uf5ZA6f+Uv5gA6f+VP5mA4n+Uv5gA6f+VP5mA6f+VP5mA4n+Uv5gA4n+Uv5gA6f+WP5sA4n+VP5mA6f+WP5sA6f+WP5sA4n+WP5sA6f+Xf5xA6f+WP5sA4n+VP5mA4n+VP5mA6f+Xf5xA4n+WP5sA4n+Xf5xA6f+Yv50A4n+Xf5xA6f+Yv50A6f+Yv50A4n+Yv50A6f+af53A6f+Yv50A4n+Xf5xA4n+Xf5xA6f+af53A4n+Yv50A4n+af53A6f+b/53A4n+af53A6f+b/53A6f+b/53A4n+af53A4n+af53A6f+Uv6VAqf+Uf6bAqf+Uf6bAon+Uv6VAqf+Uf6bAon+Uv6VAon+VP6OAqf+Uv6VAon+VP6OAon+VP6OAqf+Uv6VAqf+Uv6VAon+WP6JAqf+VP6OAon+WP6JAon+WP6JAqf+WP6JAon+Xf6EAon+WP6JAqf+VP6OAqf+VP6OAon+Xf6EAqf+WP6JAqf+Xf6EAon+Yv6AAqf+Xf6EAon+Yv6AAon+Yv6AAqf+Yv6AAon+af5+Aon+Yv6AAqf+Xf6EAqf+Xf6EAon+af5+Aqf+Yv6AAqf+af5+Aon+b/59Aqf+af5+Aon+b/59Aon+b/59Aqf+af5+Aqf+af5+Aon+" };
+
 addPart('cathodeMount', (function () {
   var g = new THREE.Group();
-  var plate = metal(0xAEB7C0, 0.42, 0.66);      /* 铝钣金支架 */
-  var seatM = metal(0x9FA9B4, 0.40, 0.72);      /* 法兰座 */
-  var dark = metal(0x606B76, 0.50, 0.50);       /* 衬套 / 管卡 / 接线座 */
-  var bolt = metal(0xC6CDD4, 0.28, 0.95);
-  var gasP = metal(0xA7B4C4, 0.30, 0.95);       /* 不锈钢供气管 */
-  var cable = metal(0x2A3441, 0.62, 0.35);      /* 加热 / 触持极电缆 */
-
-  /* 1) 侧壁底板 + 4 颗沉头螺钉（贴 +X 壁面 x = 1.35） */
-  g.add(boxAt(0.10, 0.74, 0.62, plate, 1.40, 0.10, -0.24));
-  [[0.34, -0.44], [0.34, -0.02], [-0.14, -0.44], [-0.14, -0.02]].forEach(function (c) {
-    g.add(cylAt(0.076, 0.02, dark, 1.452, c[0], c[1], 'x'));
-    g.add(cylAt(0.050, 0.05, bolt, 1.468, c[0], c[1], 'x'));
-  });
-  /* 2) 托臂：从底板前缘伸到法兰座背后 */
-  g.add(boxAt(0.24, 0.26, 0.68, plate, 1.47, 0.10, 0.30));
-  /* 3) 两道三角加强筋（rotation.y = -90° 使局部 X → 世界 +Z） */
-  [1.412, 1.508].forEach(function (rx) {
-    var rib = extrudeTri([[0, 0], [0.60, 0], [0, 0.54]], 0.050, plate);
-    rib.position.set(rx, 0.23, 0.00);
-    rib.rotation.y = -Math.PI / 2;
-    g.add(rib);
-  });
-  g.add(boxAt(0.150, 0.06, 0.20, plate, 1.460, 0.300, 0.10));
-
-  /* 4) 法兰座：Ø48 螺栓圆托座 + 背面加强环 + 4 个压耳，与阴极六瓣法兰同轴对位 */
-  var seat = cylAt(0.46, 0.11, seatM, 0, 0, 0, 'y');
-  seat.quaternion.setFromUnitVectors(CATH_UP, CATH_D);
-  seat.position.copy(CATH_C).addScaledVector(CATH_D, -0.055);
-  g.add(seat);
-  var hub = annulus(0.16, 0.40, 0.06, dark, 56);
-  hub.quaternion.setFromUnitVectors(CATH_UP, CATH_D);
-  hub.position.copy(CATH_C).addScaledVector(CATH_D, -0.135);
-  g.add(hub);
-  /* 阴极自带的 6 颗法兰螺钉即与座面螺栓圆对应，不另加压紧件 */
-
-
-  /* 5) 供气管：从阴极 Ø6.35 进气管端引出，沿侧壁外侧下行，穿入后端板 */
-  function pipe(pts, r, mat, seg) {
-    var curve = new THREE.CatmullRomCurve3(pts.map(function (p) {
-      return new THREE.Vector3(p[0], p[1], p[2]);
-    }));
-    return new THREE.Mesh(new THREE.TubeGeometry(curve, seg || 96, r, 10, false), mat);
+  var sheet = metal(0xA9B2BC, 0.44, 0.62);      /* 钣金支架（不锈钢 304 折弯件） */
+  var dark = metal(0x606B76, 0.50, 0.50);       /* 折边内侧的暗面衬 */
+  var n = M233.n;
+  var raw = atob(M233.v);
+  var pos = new Float32Array(n * 3);
+  var Q = 0.002;                                /* 量化步长 0.1 mm（1 场景单位 = 50 mm） */
+  for (var i = 0; i < n * 3; i++) {
+    var lo = raw.charCodeAt(i * 2), hi = raw.charCodeAt(i * 2 + 1);
+    var val = (hi << 8) | lo;
+    if (val >= 32768) val -= 65536;
+    pos[i] = val * Q;
   }
-  var inlet = CATH_C.clone().addScaledVector(CATH_D, -0.46);
-  g.add(pipe([
-    [inlet.x, inlet.y, inlet.z], [1.41, 0.03, 0.06], [1.47, -0.18, -0.14],
-    [1.50, -0.54, -0.44], [1.50, -0.88, -0.72], [1.42, -1.04, -0.84],
-    [1.18, -1.06, -0.88], [1.02, -1.00, -0.90]
-  ], 0.045, gasP));
-  /* 6) 接线座 + 加热/触持极电缆：走托臂外侧，汇到后端板同一处接头 */
-  g.add(boxAt(0.18, 0.16, 0.22, dark, 1.47, -0.06, 0.30));
-  g.add(pipe([
-    [1.47, -0.16, 0.34], [1.56, -0.16, 0.10], [1.60, -0.42, -0.32],
-    [1.58, -0.78, -0.64], [1.44, -1.02, -0.80], [1.16, -1.14, -0.84],
-    [1.00, -1.12, -0.88]
-  ], 0.055, cable));
-  /* 7) 管卡 ×2：把管 / 缆压在侧壁与托臂上 */
-  g.add(boxAt(0.20, 0.10, 0.09, dark, 1.50, -0.54, -0.44));
-  g.add(boxAt(0.20, 0.10, 0.09, dark, 1.52, -0.78, -0.64));
-  /* 8) 后端板入口衬套 ×2 */
-  g.add(hexAt(0.15, 0.07, dark, 1.02, -1.00, -0.885, 'z'));
-  g.add(hexAt(0.15, 0.07, dark, 1.00, -1.12, -0.885, 'z'));
+  var geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  var body = new THREE.Mesh(geo, sheet);
+  body.material.side = THREE.DoubleSide;
+  g.add(body);
   return g;
-})()).labelOffset.set(0.35, -0.55, -0.30);
+})()).labelOffset.set(-0.55, 1.95, -0.55);
 
 /* =====================================================================
    B 组：PPU 电源处理与控制单元（外形按选型册图纸）
