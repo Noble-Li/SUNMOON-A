@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 23:23:07",
+  "updated_at": "2026-12-16 04:05:45",
   "hits": [
     {
       "found_at": "2026-10-29",
@@ -381,11 +381,13 @@
     }
   ],
   "last_run": {
-    "date": "2026-12-14",
-    "sources": [],
+    "date": "2026-12-16",
+    "sources": [
+      "bing"
+    ],
     "ccgp_blocked": true,
-    "raw": 0,
+    "raw": 65,
     "added": 0,
-    "stale_days": 1
+    "stale_days": 2
   }
 }
