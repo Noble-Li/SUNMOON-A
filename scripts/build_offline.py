@@ -13,11 +13,14 @@
   3. 把三个 JSON 以 <script id="offline-..." type="application/json"> 注入到
      第一个代码脚本之前（内联脚本不再 defer，JSON 必须先于脚本出现在 DOM 里，
      这样 core.js 的 loadJson 才能读到内联数据而不是去 fetch）。
+  4. 把 index.html 里引用的 ./assets/* 图片（刊头标志、favicon）内联为 data URI，
+     双击打开（file://）时标志也能显示，转发单文件时不丢图。
 
 用法：python scripts/build_offline.py [--check]
   --check  只比较是否需要重建，不写文件（退出码 0=最新，1=已过期，2=出错）
 """
 import argparse
+import base64
 import json
 import os
 import re
@@ -46,6 +49,11 @@ SCRIPT_PAIR_RE = re.compile(r"<script\b([^>]*)>\s*</script>", re.I)
 ATTR_SRC_RE = re.compile(r"""\bsrc\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
 ATTR_REL_RE = re.compile(r"""\brel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
 ATTR_HREF_RE = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))""", re.I)
+# 模板里 src/href 指向仓库内单层 ./assets/ 图片的引用（标志、favicon）
+ASSET_REF_RE = re.compile(
+    r"""\b(src|href)(\s*=\s*)(["'])\./assets/([A-Za-z0-9._-]+\.(png|jpe?g|gif|svg|webp))\3""", re.I)
+IMAGE_MIME = {"png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg",
+              "gif": "image/gif", "svg": "image/svg+xml", "webp": "image/webp"}
 
 
 class BuildError(Exception):
@@ -123,6 +131,26 @@ def _inline_scripts(html):
     return out, count
 
 
+def _inline_assets(html):
+    """把 ./assets/ 图片引用替换为 data URI（同一文件只读一次）。"""
+    cache = {}
+    count = 0
+
+    def repl(m):
+        nonlocal count
+        attr, eq, quote, name, ext = m.groups()
+        if name not in cache:
+            path = os.path.join(ROOT, "assets", name)
+            if not os.path.isfile(path):
+                raise BuildError("缺少图片：assets/%s" % name)
+            data = base64.b64encode(open(path, "rb").read()).decode("ascii")
+            cache[name] = "data:%s;base64,%s" % (IMAGE_MIME[ext.lower()], data)
+        count += 1
+        return "%s%s%s%s%s" % (attr, eq, quote, cache[name], quote)
+
+    return ASSET_REF_RE.sub(repl, html), count
+
+
 def _json_blocks():
     blocks = []
     for dom_id, path in INLINE_TARGETS:
@@ -143,6 +171,10 @@ def build():
     if 'id="offline-data"' in html:
         raise BuildError("index.html 里已含内联数据（这是离线版本身，不是模板）")
 
+    # 先内联模板里的图片（只作用于 index.html 本身，不触碰随后内联的 CSS/JS 文本）
+    html, _img_count = _inline_assets(html)
+    if re.search(r"""\b(?:src|href)\s*=\s*["']?\./assets/""", html, re.I):
+        raise BuildError("内联后仍残留 ./assets/ 引用（只支持 png/jpg/gif/svg/webp）")
     html, css_count = _inline_links(html)
     html, js_count = _inline_scripts(html)
     if js_count == 0:
