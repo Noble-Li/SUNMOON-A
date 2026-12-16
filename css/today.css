@@ -16,17 +16,49 @@
 .lg-id { font-variant-numeric: tabular-nums; }
 .lg-type { color: var(--ink-2); font-weight: var(--fw-medium); }
 .lg-new { color: var(--accent); font-weight: var(--fw-semibold); }
+/* 公告标题即原文链接：强调色 + ↗，悬停显示下划线，键盘焦点环，按下有反馈 */
+.title-link {
+  color: var(--accent);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  border-radius: 2px;
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+.title-link:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-ink); }
+.title-link:focus-visible { box-shadow: var(--focus-ring); }
+.title-link:active { color: var(--accent-ink); }
+.ext-ico {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 0.8em;
+  line-height: 1;
+  color: currentColor;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.title-link:hover .ext-ico, .title-link:active .ext-ico { transform: translate(1px, -1px); }
+.is-plain { color: var(--ink); }
+
+/* 标题最多 3 行，长标题省略号收尾；链接地址本身不截断（新标签页打开） */
 .lg-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
   overflow-wrap: anywhere;
   font-size: var(--fs-17);
   line-height: var(--lh-body);
   font-weight: var(--fw-semibold);
 }
+.title-link,
+.is-plain .title-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.title-link .title-text { display: inline; }
+.lg-title.is-plain, .wk-item-title.is-plain, .entry-item-title.is-plain { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
 .lg-meta { display: grid; gap: var(--s1); grid-column: 1; font-size: var(--fs-13); color: var(--ink-3); overflow-wrap: anywhere; }
 .lg-meta b { color: var(--ink-2); font-weight: var(--fw-regular); }
 .lg-amount { grid-column: 2; grid-row: 2 / 4; text-align: right; font-size: var(--fs-15); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -39,20 +71,28 @@
   align-items: center;
   gap: var(--s1);
   min-height: calc(var(--s6) + var(--s3));
-  color: var(--ink-2);
+  color: var(--accent);
   font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--accent);
   text-underline-offset: var(--s1);
+  border-radius: 2px;
   transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.lg-source:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.lg-source:hover { color: var(--accent-ink); text-decoration-color: var(--accent-ink); }
 .lg-source:focus-visible { box-shadow: var(--focus-ring); }
 .lg-source:active { transform: translateY(calc(var(--s1) / 4)); }
 .lg-note { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--ink-3); overflow-wrap: anywhere; }
 #today .lg-note { display: none; }
 .lg-empty { padding: var(--s3) 0 var(--s4); font-size: var(--fs-15); color: var(--ink-2); }
+.lg-empty b { color: var(--ink); font-weight: var(--fw-semibold); }
 .lg-empty-detail { display: block; margin-top: var(--s1); font-size: var(--fs-13); color: var(--ink-3); }
+/* 零新增日：状态行下方的「最近公告」列表，首屏即可点进原文 */
+.today-recent { border-top: calc(var(--s1) / 4) solid var(--line); }
+.today-recent .sec-sub { margin-top: var(--s4); }
+.recent-meta { font-weight: var(--fw-regular); color: var(--ink-3); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.recent-list .lg-row:first-child { border-top: 0; padding-top: var(--s3); }
 .faint { color: var(--ink-3); font-size: var(--fs-13); }
 .badge { font-size: var(--fs-12); font-weight: var(--fw-medium); }
 .badge-new { color: var(--accent); }
@@ -84,7 +124,7 @@
   .tl-detail { font-size: var(--fs-12); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lg-source { transition: none; }
-  .lg-source:active { transform: none; }
+  .lg-source, .title-link, .ext-ico { transition: none; }
+  .lg-source:active, .title-link:hover .ext-ico, .title-link:active .ext-ico { transform: none; }
   .today-loading { animation: none; }
 }

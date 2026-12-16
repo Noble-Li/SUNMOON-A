@@ -232,17 +232,49 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 .lg-id { font-variant-numeric: tabular-nums; }
 .lg-type { color: var(--ink-2); font-weight: var(--fw-medium); }
 .lg-new { color: var(--accent); font-weight: var(--fw-semibold); }
+/* 公告标题即原文链接：强调色 + ↗，悬停显示下划线，键盘焦点环，按下有反馈 */
+.title-link {
+  color: var(--accent);
+  text-decoration: none;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  border-radius: 2px;
+  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+}
+.title-link:hover { color: var(--accent-ink); text-decoration: underline; text-decoration-color: var(--accent-ink); }
+.title-link:focus-visible { box-shadow: var(--focus-ring); }
+.title-link:active { color: var(--accent-ink); }
+.ext-ico {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 0.8em;
+  line-height: 1;
+  color: currentColor;
+  transition: transform var(--dur-fast) var(--ease);
+}
+.title-link:hover .ext-ico, .title-link:active .ext-ico { transform: translate(1px, -1px); }
+.is-plain { color: var(--ink); }
+
+/* 标题最多 3 行，长标题省略号收尾；链接地址本身不截断（新标签页打开） */
 .lg-title {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
   overflow-wrap: anywhere;
   font-size: var(--fs-17);
   line-height: var(--lh-body);
   font-weight: var(--fw-semibold);
 }
+.title-link,
+.is-plain .title-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.title-link .title-text { display: inline; }
+.lg-title.is-plain, .wk-item-title.is-plain, .entry-item-title.is-plain { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
 .lg-meta { display: grid; gap: var(--s1); grid-column: 1; font-size: var(--fs-13); color: var(--ink-3); overflow-wrap: anywhere; }
 .lg-meta b { color: var(--ink-2); font-weight: var(--fw-regular); }
 .lg-amount { grid-column: 2; grid-row: 2 / 4; text-align: right; font-size: var(--fs-15); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
@@ -255,20 +287,28 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   align-items: center;
   gap: var(--s1);
   min-height: calc(var(--s6) + var(--s3));
-  color: var(--ink-2);
+  color: var(--accent);
   font-size: var(--fs-13);
+  font-weight: var(--fw-medium);
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: var(--accent);
   text-underline-offset: var(--s1);
+  border-radius: 2px;
   transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.lg-source:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.lg-source:hover { color: var(--accent-ink); text-decoration-color: var(--accent-ink); }
 .lg-source:focus-visible { box-shadow: var(--focus-ring); }
 .lg-source:active { transform: translateY(calc(var(--s1) / 4)); }
 .lg-note { grid-column: 1 / -1; font-size: var(--fs-13); color: var(--ink-3); overflow-wrap: anywhere; }
 #today .lg-note { display: none; }
 .lg-empty { padding: var(--s3) 0 var(--s4); font-size: var(--fs-15); color: var(--ink-2); }
+.lg-empty b { color: var(--ink); font-weight: var(--fw-semibold); }
 .lg-empty-detail { display: block; margin-top: var(--s1); font-size: var(--fs-13); color: var(--ink-3); }
+/* 零新增日：状态行下方的「最近公告」列表，首屏即可点进原文 */
+.today-recent { border-top: calc(var(--s1) / 4) solid var(--line); }
+.today-recent .sec-sub { margin-top: var(--s4); }
+.recent-meta { font-weight: var(--fw-regular); color: var(--ink-3); letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.recent-list .lg-row:first-child { border-top: 0; padding-top: var(--s3); }
 .faint { color: var(--ink-3); font-size: var(--fs-13); }
 .badge { font-size: var(--fs-12); font-weight: var(--fw-medium); }
 .badge-new { color: var(--accent); }
@@ -300,8 +340,8 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   .tl-detail { font-size: var(--fs-12); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lg-source { transition: none; }
-  .lg-source:active { transform: none; }
+  .lg-source, .title-link, .ext-ico { transition: none; }
+  .lg-source:active, .title-link:hover .ext-ico, .title-link:active .ext-ico { transform: none; }
   .today-loading { animation: none; }
 }
 
@@ -601,7 +641,7 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 
 </style>
 <style data-inline="css/history.css">
-/* === 最近 7 天：7 行日期优先列表；新增条数是唯一强调指标；零新增更安静 === */
+/* === 最近 7 天：有新增的日子在日期行下方直接列出标题链接；零新增保持一行安静文字 === */
 .wk {
   display: grid;
   margin: 0;
@@ -610,19 +650,23 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   border-top: 1px solid var(--line);
 }
 .wk-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, .8fr) minmax(0, .8fr) auto;
-  align-items: baseline;
-  gap: var(--s1) var(--s4);
+  display: block;
   padding: var(--s3) 0;
   border-bottom: 1px solid var(--line-2);
   color: var(--ink-2);
   text-decoration: none;
-  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
-.wk-row:hover { background: var(--surface); color: var(--ink); text-decoration: none; }
-.wk-row:active { transform: translateY(1px); }
-.wk-row:focus-visible { box-shadow: var(--focus-ring); }
+.wk-row.is-quiet { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .8fr) minmax(0, .8fr) auto; align-items: baseline; gap: var(--s1) var(--s4); }
+.wk-row.is-quiet:hover { background: var(--surface); color: var(--ink); text-decoration: none; }
+.wk-row.is-quiet:active { transform: translateY(1px); }
+.wk-row.is-quiet:focus-visible { box-shadow: var(--focus-ring); }
+.wk-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .8fr) minmax(0, .8fr) auto;
+  align-items: baseline;
+  gap: var(--s1) var(--s4);
+}
 .wk-date {
   display: inline-flex;
   align-items: baseline;
@@ -640,21 +684,45 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 .wk-num b { font-weight: var(--fw-semibold); }
 .wk-row.is-new .wk-num { color: var(--accent); font-weight: var(--fw-semibold); }
 .wk-sub { font-size: var(--fs-13); line-height: 22px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
-.wk-go { justify-self: end; font-size: var(--fs-12); line-height: 22px; color: var(--ink-3); white-space: nowrap; transition: color var(--dur) var(--ease); }
-.wk-row:hover .wk-go { color: var(--ink-2); }
+.wk-go {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--s6);
+  font-size: var(--fs-12);
+  line-height: 22px;
+  color: var(--ink-3);
+  white-space: nowrap;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.wk-go:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.wk-go:focus-visible { box-shadow: var(--focus-ring); }
+.wk-go:active { transform: translateY(1px); }
+.wk-row.is-quiet:hover .wk-go { color: var(--ink-2); }
 .wk-row.is-quiet .wk-date { font-weight: var(--fw-regular); color: var(--ink-2); }
 .wk-row.is-quiet .wk-num, .wk-row.is-quiet .wk-day { color: var(--ink-3); }
+.wk-items { display: grid; gap: var(--s2); margin-top: var(--s2); padding-left: var(--s3); border-left: 2px solid var(--line); list-style: none; }
+.wk-item { min-width: 0; }
+.wk-item-title { margin: 0; font-size: var(--fs-15); line-height: var(--lh-body); font-weight: var(--fw-medium); color: var(--ink); overflow-wrap: anywhere; }
+.wk-item-title.is-plain { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s3); }
+.wk-item-nourl { font-size: var(--fs-12); font-weight: var(--fw-regular); color: var(--ink-3); }
+.wk-item-meta { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin-top: 2px; font-size: var(--fs-12); line-height: 20px; color: var(--ink-3); overflow-wrap: anywhere; }
+.wk-item-meta b { color: var(--ink-2); font-weight: var(--fw-regular); }
 .wk-empty { padding: var(--s3) 0; font-size: var(--fs-13); color: var(--ink-3); }
 
 @media (max-width: 640px) {
-  .wk-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); }
+  .wk-row.is-quiet, .wk-head { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); }
   .wk-date { grid-column: 1; }
   .wk-num { grid-column: 2; text-align: right; }
   .wk-sub { display: none; }
   .wk-go { display: none; }
+  .wk-items { padding-left: var(--s2); }
+  .wk-item-title { font-size: var(--fs-13); }
 }
 
-/* === 历史归档：按月的紧凑链接列表，月份可折叠，当前月默认展开 === */
+/* === 历史归档：月份标题分组；有新增的日子平铺展开（标题即原文链接），零新增日子一行收拢 === */
 .arc-tools {
   display: flex;
   align-items: center;
@@ -686,7 +754,7 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 .arc-tool-btn:focus-visible { box-shadow: var(--focus-ring); }
 
 .arc-months { border-top: 1px solid var(--line); }
-.month-group { border-bottom: 1px solid var(--line); interpolate-size: allow-keywords; }
+.month-group { border-bottom: 1px solid var(--line); }
 .month {
   display: flex;
   align-items: baseline;
@@ -720,18 +788,51 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 .month-meta { margin-left: auto; font-size: var(--fs-12); line-height: 20px; font-weight: var(--fw-regular); color: var(--ink-3); font-variant-numeric: tabular-nums; }
 .month-meta b { color: var(--ink-2); font-weight: var(--fw-semibold); }
 .month-body { padding-bottom: var(--s2); }
-.month-group::details-content {
-  block-size: 0;
-  overflow: hidden;
-  transition: block-size var(--dur) var(--ease), content-visibility var(--dur) allow-discrete;
-}
-.month-group[open]::details-content { block-size: auto; }
 .month-list { border-top: 1px solid var(--line-2); }
 
-/* 每一天：紧凑的链接行，点开看当日新增 / 节点 / 检索受限说明 */
+/* 有新增的一天：平铺展开，标题即原文链接 */
 .entry { border-bottom: 1px solid var(--line-2); background: none; }
 .entry:last-child { border-bottom: 0; }
-.entry > summary {
+.entry.is-open { padding: var(--s3) 0 var(--s4); }
+.entry-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  padding: var(--s3) 0 var(--s2);
+}
+.entry-body { max-width: 84ch; }
+.entry-body-inner { display: grid; gap: var(--s3); padding-left: var(--s3); border-left: 2px solid var(--line); }
+.entry-sec { min-width: 0; }
+.entry-h {
+  margin: 0 0 var(--s2);
+  font-size: var(--fs-12);
+  line-height: 18px;
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.entry-items { display: grid; gap: var(--s3); }
+.entry-item { min-width: 0; }
+.entry-item-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s1) var(--s2); font-size: var(--fs-12); line-height: 20px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.entry-item-id { font-weight: var(--fw-semibold); color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.entry-item-title { margin-top: 2px; font-size: var(--fs-15); line-height: var(--lh-body); font-weight: var(--fw-semibold); color: var(--ink); overflow-wrap: anywhere; }
+.entry-item-title.is-plain { font-weight: var(--fw-medium); }
+.entry-item-meta { display: flex; flex-wrap: wrap; gap: 0 var(--s4); margin-top: 2px; font-size: var(--fs-13); line-height: 21px; color: var(--ink-3); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.entry-item-meta b { color: var(--ink-2); font-weight: var(--fw-regular); }
+.entry-nourl { color: var(--ink-3); }
+.entry-item-note { margin-top: var(--s1); font-size: var(--fs-13); line-height: 22px; color: var(--ink-2); overflow-wrap: anywhere; text-wrap: pretty; }
+.entry-ups { display: grid; gap: var(--s1); }
+.entry-up-row { display: grid; grid-template-columns: minmax(0, 15ch) minmax(0, 1fr); gap: var(--s1) var(--s3); padding: var(--s1) 0; font-size: var(--fs-13); line-height: 21px; }
+.entry-up-date { color: var(--ink-2); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.entry-up-event { color: var(--ink-2); overflow-wrap: anywhere; }
+.entry-up-detail { grid-column: 2; font-size: var(--fs-12); color: var(--ink-3); overflow-wrap: anywhere; }
+.entry-limit { display: flex; gap: var(--s1); font-size: var(--fs-12); line-height: 21px; color: var(--ink-3); overflow-wrap: anywhere; }
+.entry-limit .ico { margin-top: 3px; color: var(--ink-3); }
+.entry-empty { font-size: var(--fs-13); color: var(--ink-3); }
+
+/* 零新增的一天：一行收拢，点开只看节点与限制说明 */
+details.entry.is-quiet > summary {
   display: flex;
   align-items: center;
   gap: var(--s2) var(--s3);
@@ -739,13 +840,12 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   padding: var(--s2) var(--s3) var(--s2) 0;
   cursor: pointer;
   list-style: none;
-  transition: background-color var(--dur) var(--ease), padding-color var(--dur) var(--ease);
+  transition: background-color var(--dur) var(--ease);
 }
-.entry > summary::-webkit-details-marker { display: none; }
-.entry > summary:hover { background: var(--surface); }
-.entry > summary:active { transform: translateY(1px); }
-.entry > summary:focus-visible { box-shadow: var(--focus-ring); }
-.entry > summary::after {
+details.entry.is-quiet > summary::-webkit-details-marker { display: none; }
+details.entry.is-quiet > summary:hover { background: var(--surface); }
+details.entry.is-quiet > summary:focus-visible { box-shadow: var(--focus-ring); }
+details.entry.is-quiet > summary::after {
   content: "";
   flex: none;
   align-self: center;
@@ -757,7 +857,8 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   transform: rotate(45deg) translateY(-1px);
   transition: transform var(--dur) var(--ease);
 }
-.entry[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+details.entry.is-quiet[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+details.entry.is-quiet > .entry-body { padding: var(--s1) 0 var(--s4) var(--s3); }
 .entry-date {
   flex: none;
   min-width: 16ch;
@@ -774,7 +875,7 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   display: inline-flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--s1) var(--s3);
+  gap: var(--s1) var(--s2);
   font-size: var(--fs-13);
   line-height: 22px;
   font-weight: var(--fw-regular);
@@ -784,8 +885,6 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
 .entry-num { color: var(--ink-2); }
 .entry-num.is-new { color: var(--accent); font-weight: var(--fw-semibold); }
 .entry-num.is-quiet, .entry-up.is-quiet { color: var(--ink-3); }
-.entry-brief { column-gap: var(--s2); }
-.entry-date { align-self: baseline; }
 .entry-up { color: var(--ink-3); }
 .entry-tag {
   flex: none;
@@ -795,73 +894,26 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   font-weight: var(--fw-medium);
 }
 .entry-tag + .entry-tag::before { content: "· "; color: var(--ink-3); font-weight: var(--fw-regular); }
-.entry.is-quiet > summary .entry-date { font-weight: var(--fw-regular); color: var(--ink-2); }
-
-.entry-body {
-  padding: var(--s1) 0 var(--s4) var(--s3);
-  max-width: 84ch;
-}
-.entry-body-inner { display: grid; gap: var(--s3); padding-left: var(--s3); border-left: 1px solid var(--line); }
-.entry-h {
-  margin: 0 0 var(--s1);
-  font-size: var(--fs-12);
-  line-height: 18px;
-  font-weight: var(--fw-semibold);
-  letter-spacing: 0.04em;
-  color: var(--ink-3);
-}
-.entry-items { display: grid; gap: var(--s3); }
-.entry-item { min-width: 0; }
-.entry-item-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s1) var(--s2); font-size: var(--fs-13); line-height: 21px; color: var(--ink-3); }
-.entry-item-id { font-weight: var(--fw-semibold); color: var(--ink-2); font-variant-numeric: tabular-nums; }
-.entry-item-title { margin-top: var(--s1); font-size: var(--fs-15); line-height: var(--lh-body); font-weight: var(--fw-medium); color: var(--ink); overflow-wrap: anywhere; }
-.entry-item-meta { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-top: var(--s1); font-size: var(--fs-13); line-height: 21px; color: var(--ink-3); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
-.entry-item-meta b { color: var(--ink-2); font-weight: var(--fw-regular); }
-.entry-item-note { margin-top: var(--s1); font-size: var(--fs-13); line-height: 22px; color: var(--ink-2); overflow-wrap: anywhere; text-wrap: pretty; }
-.entry-item-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s1);
-  min-height: var(--s5);
-  font-size: var(--fs-13);
-  font-weight: var(--fw-medium);
-  color: var(--ink-2);
-  text-decoration: underline;
-  text-decoration-color: var(--line);
-  text-underline-offset: 3px;
-  transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
-}
-.entry-item-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
-.entry-item-link:active { transform: translateY(1px); }
-.entry-item-link:focus-visible { box-shadow: var(--focus-ring); }
-.entry-more-note { font-size: var(--fs-12); color: var(--ink-3); }
-.entry-ups { display: grid; gap: var(--s1); }
-.entry-up-row { display: grid; grid-template-columns: minmax(0, 15ch) minmax(0, 1fr); gap: var(--s1) var(--s3); padding: var(--s1) 0; font-size: var(--fs-13); line-height: 21px; }
-.entry-up-date { color: var(--ink-2); font-weight: var(--fw-medium); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
-.entry-up-event { color: var(--ink-2); overflow-wrap: anywhere; }
-.entry-up-detail { grid-column: 2; font-size: var(--fs-12); color: var(--ink-3); overflow-wrap: anywhere; }
-.entry-limit { display: flex; gap: var(--s1); font-size: var(--fs-12); line-height: 21px; color: var(--ink-3); overflow-wrap: anywhere; }
-.entry-limit .ico { margin-top: 3px; color: var(--ink-3); }
-.entry-empty { font-size: var(--fs-13); color: var(--ink-3); }
+details.entry.is-quiet > summary .entry-date { font-weight: var(--fw-regular); color: var(--ink-2); }
 
 @media (max-width: 640px) {
-  .entry > summary { flex-wrap: wrap; padding-right: var(--s2); gap: var(--s1) var(--s2); }
+  details.entry.is-quiet > summary { position: relative; padding-right: var(--s5); gap: var(--s1) var(--s2); }
   .entry-date { min-width: 0; }
   .entry-wd { display: none; }
-  .entry-brief { flex-basis: 100%; order: 3; padding-left: 0; }
-  .entry > summary::after { order: 2; }
+  details.entry.is-quiet > summary .entry-brief { flex: 1 1 auto; flex-wrap: wrap; padding-left: 0; }
+  details.entry.is-quiet > summary::after { position: absolute; right: var(--s2); }
   .entry-body { padding-left: 0; }
   .entry-body-inner { padding-left: var(--s2); }
+  .entry-item-title { font-size: var(--fs-13); }
   .entry-up-row { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .entry-up-detail { grid-column: 1; }
   .month { gap: var(--s1) var(--s2); }
   .month-meta { font-size: var(--fs-12); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .wk-row, .wk-go { transition: none; }
-  .wk-row:active, .entry > summary:active, .arc-tool-btn:active, .entry-item-link:active { transform: none; }
-  .month-group::details-content { transition: none; }
-  .month::before, .entry > summary::after { transition: none; }
+  .wk-row, .wk-go, .wk-items, .arc-tool-btn, .month::before, .entry-tag { transition: none; }
+  .wk-row.is-quiet:active, .wk-go:active, .arc-tool-btn:active, details.entry.is-quiet > summary:active { transform: none; }
+  .month::before, details.entry.is-quiet > summary::after { transition: none; }
 }
 
 </style>
@@ -1200,7 +1252,7 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   <section class="sec" id="week">
     <div class="sec-head">
       <h2 class="sec-title">最近 7 天</h2>
-      <span class="sec-meta">最近 7 期 · 按北京时间自然日 · 点日期查看当日归档</span>
+      <span class="sec-meta">最近 7 期 · 按北京时间自然日 · 点击标题直达原文</span>
     </div>
     <div class="wk" id="weekGrid" role="list" aria-label="最近 7 天日报"><div class="skeleton"><div class="skel wide"></div></div></div>
   </section>
@@ -1209,7 +1261,7 @@ a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 
   <section class="sec" id="archive">
     <div class="sec-head">
       <h2 class="sec-title">历史归档</h2>
-      <span class="sec-meta">按日期倒序 · 按月折叠</span>
+      <span class="sec-meta">按日期倒序 · 按月分组 · 点击标题直达原文</span>
     </div>
     <p class="sec-note">2026 年 10 月起为每日跟踪记录；2025 年 6 月至 2026 年 9 月为事件式回填（依据《霍尔电推进招标采购与标书技术指标汇编》），标注「回填」的条目不是逐日覆盖。</p>
     <div id="historyList"><div class="skeleton"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div></div>
@@ -5474,7 +5526,7 @@ window.addEventListener("DOMContentLoaded", function () { setupAnchorScroll(); s
 
 </script>
 <script data-inline="js/today.js">
-/* Today rendering. Shared row helpers remain compatible with the archive. */
+/* Today rendering. Shared source-link helpers are also used by the week and archive. */
 function announcementType(it) {
   // The current feed has no type field. Prefer explicit future metadata, then
   // classify only evidence present in the title or source URL.
@@ -5500,20 +5552,36 @@ function sourceLink(url) {
   return /^https?:\/\//i.test(url || "") ? url : "";
 }
 
-function itemHtml(it, showDate, isNew) {
+/* External-link arrow shown after every announcement title that points at its source page. */
+function extIcon() {
+  return '<span class="ext-ico" aria-hidden="true">↗</span>';
+}
+
+/* Announcement title == the source link. Without a safe URL the title stays plain text. */
+function titleNode(it, cls, noUrlNote) {
+  var title = escapeHtml(it.title || "未命名公告");
+  var url = sourceLink(it.url);
+  if (!url) return '<p class="' + cls + ' is-plain"><span class="title-text">' + title + '</span>' + (noUrlNote || "") + '</p>';
+  return '<p class="' + cls + '"><a class="title-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看原文：' + title + '（在新标签页打开）"><span class="title-text">' + title + '</span>' + extIcon() + '</a></p>';
+}
+
+function itemHtml(it, showDate, isNew, dayDate) {
   var title = escapeHtml(it.title || "未命名公告");
   var url = sourceLink(it.url), date = escapeHtml(it.publish_date || "未注明");
   var p = ['<article class="lg-row"><div class="lg-main">'];
   p.push('<div class="lg-status"><span class="lg-type">' + escapeHtml(announcementType(it)) + '</span>');
   if (it.id) p.push('<span class="lg-id">' + escapeHtml(it.id) + '</span>');
   if (isNew) p.push('<span class="lg-new">本期新增</span>');
-  p.push('</div><p class="lg-title" title="' + title + '">' + title + '</p>');
+  p.push('</div>');
+  p.push(titleNode(it, "lg-title", url ? "" : '<span class="faint">暂无公开原文</span>'));
   p.push('<p class="lg-amount"><span>金额</span><b>' + escapeHtml(it.amount || "未公开") + '</b></p>');
   p.push('<div class="lg-meta"><span>采购人 <b>' + escapeHtml(it.buyer || "未公开") + '</b></span>');
   if (it.winner) p.push('<span>中标人 <b>' + escapeHtml(it.winner) + '</b></span>');
-  p.push('</div><div class="lg-foot"><span>发布日期 <time' + (/^\d{4}-\d{2}-\d{2}$/.test(it.publish_date || "") ? ' datetime="' + date + '"' : '') + '>' + date + '</time></span>');
+  p.push('</div><div class="lg-foot">');
+  if (dayDate) p.push('<span>收录于 <time datetime="' + escapeHtml(dayDate) + '">' + escapeHtml(dayDate) + '</time></span>');
+  p.push('<span>发布日期 <time' + (/^\d{4}-\d{2}-\d{2}$/.test(it.publish_date || "") ? ' datetime="' + date + '"' : '') + '>' + date + '</time></span>');
   if (url) {
-    p.push('<a class="lg-source" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看原文，' + title + '，在新标签页打开">查看原文 ' + icon("link") + '</a>');
+    p.push('<a class="lg-source" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看原文，' + title + '，在新标签页打开">查看原文 ' + extIcon() + '</a>');
   } else {
     p.push('<span class="faint">暂无公开原文</span>');
   }
@@ -5531,6 +5599,29 @@ function itemsHtml(items, showDate, isNew) {
   return items.map(function (it) { return itemHtml(it, showDate, isNew); }).join("");
 }
 
+/* Latest day(s) that actually carry new_items, newest first, until at least 5 items are listed. */
+function recentPicks(reports) {
+  var picks = [], days = 0;
+  for (var i = 0; i < reports.length && picks.length < 5; i++) {
+    var items = Array.isArray(reports[i].new_items) ? reports[i].new_items : [];
+    if (!items.length) continue;
+    days++;
+    for (var j = 0; j < items.length; j++) picks.push({ it: items[j], day: reports[i].date });
+  }
+  return { picks: picks, days: days };
+}
+
+function recentHtml(reports) {
+  var r = recentPicks(reports);
+  if (!r.picks.length) return "";
+  var h = ['<div class="today-recent" id="todayRecent">',
+    '<h3 class="sec-sub">最近公告 <span class="recent-meta">近 ' + r.days + ' 期 · ' + r.picks.length + ' 条 · 点击标题直达原文</span></h3>',
+    '<div class="recent-list">'];
+  r.picks.forEach(function (p) { h.push(itemHtml(p.it, true, false, p.day)); });
+  h.push('</div></div>');
+  return h.join("");
+}
+
 function upcomingHtml(u) {
   var match = /^(\d{4}-\d{2}-\d{2})(?:\s+(\d{2}:\d{2}))?$/.exec(u.date || "");
   var date = escapeHtml(match ? match[1] : u.date || "待定");
@@ -5545,7 +5636,8 @@ function renderToday(today, labels, behind) {
   dateEl.setAttribute("datetime", today.date);
   document.getElementById("todayDate").setAttribute("datetime", today.date);
   document.getElementById("todayHeading").textContent = behind > 0 ? "最新一期" : "今日公告";
-  document.getElementById("todayNewCount").textContent = (today.new_items || []).length;
+  var todayItems = Array.isArray(today.new_items) ? today.new_items : [];
+  document.getElementById("todayNewCount").textContent = todayItems.length;
   document.getElementById("todayNewHead").textContent = behind > 0 ? "本期新增" : "今日新增";
   var hero = document.getElementById("heroTodayBtn");
   if (hero && hero.firstChild) hero.firstChild.nodeValue = "查看今日公告";
@@ -5554,7 +5646,16 @@ function renderToday(today, labels, behind) {
   if (nav && behind <= 0) nav.textContent = "今日公告";
   var sumEl = document.getElementById("todaySummary");
   if (sumEl) sumEl.hidden = true;
-  document.getElementById("todayNew").innerHTML = itemsHtml(today.new_items, true, true);
+  var newEl = document.getElementById("todayNew");
+  if (todayItems.length) {
+    newEl.innerHTML = itemsHtml(todayItems, true, true);
+  } else {
+    // Zero-new day: keep the status line, then put the most recent source links on the first screen.
+    var reports = siteData && Array.isArray(siteData.reports) ? siteData.reports.slice() : [today];
+    reports.sort(function (a, b) { return b.date.localeCompare(a.date); });
+    var statusHead = behind > 0 ? "本期无新增" : "今日无新增";
+    newEl.innerHTML = '<p class="lg-empty"><b>' + statusHead + '</b><span class="lg-empty-detail">最新一期没有新增公告，以下为最近发布的公告，点击标题即可在新标签页打开原文。</span></p>' + recentHtml(reports);
+  }
   var upcoming = (today.upcoming || []).slice().sort(function (a, b) {
     var ad = /^\d{4}-\d{2}-\d{2}/.test(a.date || ""), bd = /^\d{4}-\d{2}-\d{2}/.test(b.date || "");
     return ad && bd ? a.date.localeCompare(b.date) : Number(bd) - Number(ad);
@@ -5890,7 +5991,7 @@ function setupCardReview() {
 
 </script>
 <script data-inline="js/history.js">
-/* Weekly digest and month-grouped, collapsible archive. */
+/* Weekly digest and month-grouped archive. Announcement titles are direct source links. */
 var ARC_WEEKDAYS = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
 
 function reportWeekday(r) {
@@ -5910,57 +6011,72 @@ function safeUrl(url) {
   return /^https?:\/\//i.test(url || "") ? url : "";
 }
 
-/* === 最近 7 天：每期一行，日期在前，新增条数是唯一强调指标 === */
+function reportItems(r) {
+  return Array.isArray(r.new_items) ? r.new_items : [];
+}
+
+/* === 最近 7 天：有新增的日子直接列出标题链接；零新增保持一行安静文字 === */
+function weekItemHtml(it) {
+  var meta = [];
+  meta.push('<span>' + escapeHtml(announcementType(it)) + '</span>');
+  if (it.buyer) meta.push('<span>采购人 <b>' + escapeHtml(it.buyer) + '</b></span>');
+  if (it.amount) meta.push('<span>金额 <b>' + escapeHtml(it.amount) + '</b></span>');
+  var url = safeUrl(it.url);
+  var head = url
+    ? '<p class="wk-item-title"><a class="title-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看原文：' + escapeHtml(it.title || "公告") + '（在新标签页打开）"><span class="title-text">' + escapeHtml(it.title || "未命名公告") + '</span>' + extIcon() + '</a></p>'
+    : '<p class="wk-item-title is-plain"><span class="title-text">' + escapeHtml(it.title || "未命名公告") + '</span><span class="wk-item-nourl">暂无公开原文</span></p>';
+  return '<li class="wk-item">' + head + '<p class="wk-item-meta">' + meta.join("") + '</p></li>';
+}
+
 function weekHtml(r, isLatest) {
   var c = reportCounts(r);
-  var cls = "wk-row" + (c.nNew ? " is-new" : " is-quiet");
-  // The newest issue is shown in #today; the archive holds past days, so that row points back up.
-  var attrs = isLatest
-    ? 'href="#today" aria-label="' + escapeHtml(r.date + " " + reportWeekday(r) + "，最新一期，" + (c.nNew ? "新增 " + c.nNew + " 条" : "无新增") + "，查看今日公告") + '"'
-    : 'href="#archive" data-arc-open="' + escapeHtml(r.date) + '" aria-label="' + escapeHtml(r.date + " " + reportWeekday(r) + "，" + (c.nNew ? "新增 " + c.nNew + " 条" : "无新增") + "，在历史归档中展开当日记录") + '"';
-  return '<a class="' + cls + '" role="listitem" ' + attrs + '>' +
-    '<span class="wk-date">' + escapeHtml(r.date) + '<span class="wk-day">' + escapeHtml(reportWeekday(r)) + '</span></span>' +
-    '<span class="wk-num">' + (c.nNew ? '新增 <b>' + c.nNew + '</b> 条' : '无新增') + '</span>' +
+  var items = reportItems(r);
+  var dateEl = '<span class="wk-date"><time datetime="' + escapeHtml(r.date) + '">' + escapeHtml(r.date) + '</time><span class="wk-day">' + escapeHtml(reportWeekday(r)) + '</span></span>';
+  var target = isLatest ? '#today' : '#archive';
+  var goLabel = isLatest ? '今日 →' : '归档 →';
+  if (!c.nNew) {
+    // Zero-new day: one quiet line pointing at its archive entry.
+    var attrs = isLatest
+      ? 'href="#today" aria-label="' + escapeHtml(r.date + " " + reportWeekday(r) + "，最新一期，无新增，查看今日公告") + '"'
+      : 'href="#archive" data-arc-open="' + escapeHtml(r.date) + '" aria-label="' + escapeHtml(r.date + " " + reportWeekday(r) + "，无新增，在历史归档中定位当日记录") + '"';
+    return '<a class="wk-row is-quiet" role="listitem" ' + attrs + '>' + dateEl +
+      '<span class="wk-num">无新增</span>' +
+      '<span class="wk-sub">' + (c.nUp ? c.nUp + ' 个节点' : '无节点') + '</span>' +
+      '<span class="wk-go" aria-hidden="true">' + goLabel + '</span>' +
+      '</a>';
+  }
+  var goAttrs = isLatest
+    ? 'href="#today" aria-label="' + escapeHtml(r.date + "，最新一期，查看今日公告") + '"'
+    : 'href="#archive" data-arc-open="' + escapeHtml(r.date) + '" aria-label="' + escapeHtml(r.date + "，在历史归档中定位当日全部记录") + '"';
+  return '<div class="wk-row is-new" role="listitem">' +
+    '<div class="wk-head">' + dateEl +
+    '<span class="wk-num">新增 <b>' + c.nNew + '</b> 条</span>' +
     '<span class="wk-sub">' + (c.nUp ? c.nUp + ' 个节点' : '无节点') + '</span>' +
-    '<span class="wk-go" aria-hidden="true">' + (isLatest ? '今日 →' : '归档 →') + '</span>' +
-    '</a>';
+    '<a class="wk-go" ' + goAttrs + '>' + goLabel + '</a>' +
+    '</div>' +
+    '<ul class="wk-items" aria-label="' + escapeHtml(r.date + " 新增公告，点击标题直达原文") + '">' + items.map(weekItemHtml).join("") + '</ul>' +
+    '</div>';
 }
 
-/* === 归档条目：折叠行只放事实，正文首次展开时再生成（适配数百天） === */
-function entrySummaryHtml(r) {
-  var c = reportCounts(r);
-  var cls = "entry" + (!c.nNew ? " is-quiet" : "");
-  var brief = [];
-  brief.push('<span class="entry-num ' + (c.nNew ? 'is-new' : 'is-quiet') + '">' + (c.nNew ? '新增 ' + c.nNew + ' 条' : '无新增') + '</span>');
-  brief.push('<span class="entry-up ' + (c.nUp ? '' : 'is-quiet') + '">' + (c.nUp ? c.nUp + ' 个节点' : '无节点') + '</span>');
-  var tags = "";
-  if (r.backfill) tags += '<span class="entry-tag">回填</span>';
-  if (r.auto_backfill) tags += '<span class="entry-tag">自动补登</span>';
-  return '<details class="' + cls + '" id="arc-' + escapeHtml(r.date) + '" data-date="' + escapeHtml(r.date) + '">' +
-    '<summary>' +
-    '<time class="entry-date" datetime="' + escapeHtml(r.date) + '">' + escapeHtml(r.date) + '</time>' +
-    '<span class="entry-wd">' + escapeHtml(reportWeekday(r)) + '</span>' +
-    '<span class="entry-brief">' + brief.join("") + '</span>' + tags +
-    '</summary>' +
-    '<div class="entry-body"></div>' +
-    '</details>';
-}
-
+/* === 归档：有新增的日子平铺展开（标题即原文链接）；零新增日子收成一行 === */
 function arcItemHtml(it) {
   var p = ['<div class="entry-item">'];
   var head = [];
   if (it.id) head.push('<span class="entry-item-id">' + escapeHtml(it.id) + '</span>');
+  head.push('<span>' + escapeHtml(announcementType(it)) + '</span>');
   if (it.publish_date) head.push('<span>发布 ' + escapeHtml(it.publish_date) + '</span>');
-  if (it.type) head.push('<span>' + escapeHtml(it.type) + '</span>');
-  if (head.length) p.push('<p class="entry-item-head">' + head.join("") + '</p>');
-  p.push('<p class="entry-item-title">' + escapeHtml(it.title || "未命名公告") + '</p>');
+  p.push('<p class="entry-item-head">' + head.join("") + '</p>');
+  var url = safeUrl(it.url);
+  if (url) {
+    p.push('<p class="entry-item-title"><a class="title-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看原文：' + escapeHtml(it.title || "公告") + '（在新标签页打开）"><span class="title-text">' + escapeHtml(it.title || "未命名公告") + '</span>' + extIcon() + '</a></p>');
+  } else {
+    p.push('<p class="entry-item-title is-plain"><span class="title-text">' + escapeHtml(it.title || "未命名公告") + '</span></p>');
+  }
   var meta = [];
   if (it.buyer) meta.push('<span>采购人 <b>' + escapeHtml(it.buyer) + '</b></span>');
   if (it.winner) meta.push('<span>中标人 <b>' + escapeHtml(it.winner) + '</b></span>');
   if (it.amount) meta.push('<span>金额 <b>' + escapeHtml(it.amount) + '</b></span>');
-  var url = safeUrl(it.url);
-  if (url) meta.push('<a class="entry-item-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer" aria-label="查看原文：' + escapeHtml(it.title || "公告") + '，在新标签页打开">原文 ' + icon("link") + '</a>');
-  else meta.push('<span>暂无公开原文</span>');
+  if (!url) meta.push('<span class="entry-nourl">暂无公开原文</span>');
   p.push('<p class="entry-item-meta">' + meta.join("") + '</p>');
   if (it.note) p.push('<p class="entry-item-note">' + escapeHtml(it.note) + '</p>');
   p.push('</div>');
@@ -5976,48 +6092,72 @@ function arcUpcomingHtml(u) {
     '</div>';
 }
 
-function entryBodyHtml(r) {
-  var p = ['<div class="entry-body-inner">'];
-  var items = Array.isArray(r.new_items) ? r.new_items : [];
-  p.push('<section><h4 class="entry-h">新增公告 · ' + items.length + ' 条</h4>');
-  if (items.length) p.push('<div class="entry-items">' + items.map(arcItemHtml).join("") + '</div>');
-  else p.push('<p class="entry-empty">当日无新增公告。</p>');
-  p.push('</section>');
+function entryExtrasHtml(r) {
+  var p = [];
   var ups = r.upcoming || [];
   if (ups.length) {
-    p.push('<section><h4 class="entry-h">近期关键节点 · ' + ups.length + ' 项</h4><div class="entry-ups">' + ups.map(arcUpcomingHtml).join("") + '</div></section>');
+    p.push('<section class="entry-sec"><h4 class="entry-h">近期关键节点 · ' + ups.length + ' 项</h4><div class="entry-ups">' + ups.map(arcUpcomingHtml).join("") + '</div></section>');
   }
   var cons = (r.constraints || "").trim();
   if (cons && cons !== "无") {
     p.push('<p class="entry-limit">' + icon("alert") + '<span>' + escapeHtml(cons) + '</span></p>');
   }
-  p.push('</div>');
   return p.join("");
 }
 
-function ensureEntryBody(details) {
-  var body = details.querySelector(":scope > .entry-body");
-  if (!body || body.getAttribute("data-built") === "true") return;
-  var reports = ARC_DATA || (siteData && siteData.reports) || [];
-  var date = details.getAttribute("data-date");
-  var r = null;
-  for (var i = 0; i < reports.length; i++) if (reports[i].date === date) { r = reports[i]; break; }
-  body.innerHTML = r ? entryBodyHtml(r) : '<p class="entry-empty">未找到当日记录。</p>';
-  body.setAttribute("data-built", "true");
+/* Expanded day (has new_items): title links are visible without any click. */
+function entryOpenHtml(r) {
+  var c = reportCounts(r);
+  var items = reportItems(r);
+  var tags = "";
+  if (r.backfill) tags += '<span class="entry-tag">回填</span>';
+  if (r.auto_backfill) tags += '<span class="entry-tag">自动补登</span>';
+  var p = ['<section class="entry is-open" id="arc-' + escapeHtml(r.date) + '" data-date="' + escapeHtml(r.date) + '">'];
+  p.push('<div class="entry-head">' +
+    '<time class="entry-date" datetime="' + escapeHtml(r.date) + '">' + escapeHtml(r.date) + '</time>' +
+    '<span class="entry-wd">' + escapeHtml(reportWeekday(r)) + '</span>' +
+    '<span class="entry-brief"><span class="entry-num is-new">新增 ' + c.nNew + ' 条</span>' +
+    '<span class="entry-up' + (c.nUp ? '' : ' is-quiet') + '">' + (c.nUp ? c.nUp + ' 个节点' : '无节点') + '</span></span>' + tags +
+    '</div>');
+  p.push('<div class="entry-body"><div class="entry-body-inner">');
+  p.push('<section class="entry-sec"><h4 class="entry-h">新增公告 · ' + items.length + ' 条 · 点击标题直达原文</h4><div class="entry-items">' + items.map(arcItemHtml).join("") + '</div></section>');
+  p.push(entryExtrasHtml(r));
+  p.push('</div></div></section>');
+  return p.join("");
+}
+
+/* Quiet day (no new_items): one compact line, optional details stay collapsed. */
+function entryQuietHtml(r) {
+  var c = reportCounts(r);
+  var tags = "";
+  if (r.backfill) tags += '<span class="entry-tag">回填</span>';
+  if (r.auto_backfill) tags += '<span class="entry-tag">自动补登</span>';
+  var extras = entryExtrasHtml(r);
+  var head = '<summary>' +
+    '<time class="entry-date" datetime="' + escapeHtml(r.date) + '">' + escapeHtml(r.date) + '</time>' +
+    '<span class="entry-wd">' + escapeHtml(reportWeekday(r)) + '</span>' +
+    '<span class="entry-brief"><span class="entry-num is-quiet">无新增</span>' +
+    '<span class="entry-up' + (c.nUp ? '' : ' is-quiet') + '">' + (c.nUp ? c.nUp + ' 个节点' : '无节点') + '</span></span>' + tags +
+    '</summary>';
+  var body = extras ? '<div class="entry-body"><div class="entry-body-inner">' + extras + '</div></div>' : '';
+  return '<details class="entry is-quiet" id="arc-' + escapeHtml(r.date) + '" data-date="' + escapeHtml(r.date) + '">' + head + body + '</details>';
+}
+
+function entryHtml(r) {
+  return reportItems(r).length ? entryOpenHtml(r) : entryQuietHtml(r);
 }
 
 function openArchiveDate(date) {
-  var details = document.getElementById("arc-" + date);
-  if (!details) return false;
-  var group = details.closest(".month-group");
+  var el = document.getElementById("arc-" + date);
+  if (!el) return false;
+  var group = el.closest(".month-group");
   if (group) group.open = true;
-  details.open = true;
-  ensureEntryBody(details);
+  if (el.tagName === "DETAILS") el.open = true;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var top = details.getBoundingClientRect().top + window.scrollY - 88;
+  var top = el.getBoundingClientRect().top + window.scrollY - 88;
   window.scrollTo({ top: Math.max(0, top), behavior: reduce ? "instant" : "smooth" });
-  var sum = details.querySelector("summary");
-  if (sum) sum.focus({ preventScroll: true });
+  var focusEl = el.tagName === "DETAILS" ? el.querySelector("summary") : (el.querySelector(".title-link") || el.querySelector(".entry-head"));
+  if (focusEl) focusEl.focus({ preventScroll: true });
   return true;
 }
 
@@ -6033,34 +6173,39 @@ function renderHistory(reports) {
     : '<p class="wk-empty">近 7 天没有日报记录。</p>';
 
   var hist = document.getElementById("historyList");
+  // The latest issue lives in #today; the archive holds every earlier day, plus it when it has items.
   var rest = reports.slice(1);
-  if (!rest.length) {
+  var latest = reports[0];
+  var archiveRows = reportItems(latest).length ? reports.slice() : rest;
+  if (!rest.length && !archiveRows.length) {
     hist.innerHTML = '<p class="empty-line">暂无更多历史归档。</p>';
     return;
   }
-  // Group by month; the month of the latest issue is the current month and opens by default.
+  // Group by month. Every month body is built eagerly and opened by default, so all
+  // source links are visible flat like the old page; the toolbar can collapse months.
   var groups = [];
   var byMonth = {};
-  rest.forEach(function (r) {
+  archiveRows.forEach(function (r) {
     var m = r.date.slice(0, 7);
     if (!byMonth[m]) { byMonth[m] = { month: m, rows: [] }; groups.push(byMonth[m]); }
     byMonth[m].rows.push(r);
   });
-  var currentMonth = reports[0].date.slice(0, 7);
-  var totalDays = rest.length;
+  var totalDays = archiveRows.length;
+  var totalLinks = 0;
+  archiveRows.forEach(function (r) { reportItems(r).forEach(function (it) { if (safeUrl(it.url)) totalLinks++; }); });
   var html = ['<div class="arc-tools">',
-    '<span class="arc-count">共 ' + totalDays + ' 期 · ' + groups.length + ' 个月</span>',
-    '<button type="button" class="arc-tool-btn" data-arc-all="open">展开全部</button>',
-    '<button type="button" class="arc-tool-btn" data-arc-all="close">收起全部</button>',
+    '<span class="arc-count">共 ' + totalDays + ' 期 · ' + groups.length + ' 个月 · 原文链接 ' + totalLinks + ' 条</span>',
+    '<button type="button" class="arc-tool-btn" data-arc-all="open">展开全部月份</button>',
+    '<button type="button" class="arc-tool-btn" data-arc-all="close">收起全部月份</button>',
     '</div><div class="arc-months">'];
   groups.forEach(function (g) {
-    var nNew = 0, openMonth = g.month === currentMonth;
+    var nNew = 0;
     g.rows.forEach(function (r) { nNew += reportCounts(r).nNew; });
     var label = g.month.replace("-", " 年 ") + " 月";
-    html.push('<details class="month-group" data-month="' + escapeHtml(g.month) + '"' + (openMonth ? ' open' : '') + '>');
+    html.push('<details class="month-group" data-month="' + escapeHtml(g.month) + '" open>');
     html.push('<summary class="month">' + escapeHtml(label) +
       '<span class="month-meta">' + g.rows.length + ' 期' + (nNew ? ' · 新增 <b>' + nNew + '</b> 条' : ' · 无新增') + '</span></summary>');
-    html.push('<div class="month-body"><div class="month-list">' + g.rows.map(entrySummaryHtml).join("") + '</div></div>');
+    html.push('<div class="month-body"><div class="month-list">' + g.rows.map(entryHtml).join("") + '</div></div>');
     html.push('</details>');
   });
   html.push('</div>');
@@ -6082,18 +6227,9 @@ function setupHistoryInteractions() {
   }
   var hist = document.getElementById("historyList");
   if (!hist) return;
-  hist.addEventListener("toggle", function (ev) {
-    var t = ev.target;
-    if (t && t.classList && t.classList.contains("entry") && t.open) ensureEntryBody(t);
-  }, true);
-  // Build the body as soon as the summary is activated, so the first open does not wait for the toggle event.
   hist.addEventListener("click", function (ev) {
-    var sum = ev.target.closest ? ev.target.closest("details.entry > summary") : null;
-    if (sum) {
-      var d = sum.parentElement;
-      if (!d.open) ensureEntryBody(d);
-      return;
-    }
+    // Archive title links are normal external links; only month buttons are handled here.
+    if (ev.target.closest && ev.target.closest("a[target='_blank']")) return;
     var btn = ev.target.closest ? ev.target.closest("[data-arc-all]") : null;
     if (!btn) return;
     var open = btn.getAttribute("data-arc-all") === "open";
