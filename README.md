@@ -10,6 +10,8 @@
 
 ```
 ├── index.html                        # 主页面（Hero / 标语区 / 今日详情 / 每日知识卡 / 本周汇总 / 历史归档 / 跟踪项目表 / 关于）
+├── css/                              # 样式表（tokens / base / mast / today / card / history / tracked / about）
+├── js/                               # 脚本（core / today / card / history / tracked）
 ├── hall-thruster.html                # 霍尔推力器 3D 拆解页（Three.js，几何体全部代码生成）
 ├── vendor/
 │   ├── three.module.min.js           # Three.js r186 ESM 构建（本地自带，不依赖 CDN）
@@ -20,11 +22,12 @@
 │   └── daily_cards.json              # 知识卡每日记录（云端 Action 自动写入，含连续更新天数）
 ├── scripts/
 │   ├── watchman.py                   # 云端哨兵：断更检测 + 线索抓取
+│   ├── build_offline.py              # 从 index.html + css/ + js/ + data/ 生成离线单文件版
 │   └── daily_card.py                 # 每日知识卡生成器：按日期确定性轮换
 ├── .github/workflows/
 │   ├── daily-watch.yml               # 日报哨兵（每天 17:00）
 │   └── daily-card.yml                # 每日知识卡（每天 08:00）
-├── 霍尔电推进日报_离线单文件版.html   # 三个 JSON 全部内联，双击即可查看、可单独转发
+├── 霍尔电推进日报_离线单文件版.html   # 样式、脚本与三个 JSON 全部内联，双击即可查看、可单独转发（由 scripts/build_offline.py 生成）
 ├── .nojekyll                         # 关闭 GitHub Pages 的 Jekyll 处理
 └── README.md
 ```
@@ -119,7 +122,7 @@
 日报依赖「本机 AI 跑一轮检索」，机器不开机就会断更（页面上那些「补更说明」就是这么来的）。
 知识卡是**不依赖任何人工或联网检索**的第二路更新：只要日期变了，页面就有新内容。
 
-**轮换算法**（`scripts/daily_card.py` 与 `index.html` 内 JS **必须完全一致**）：
+**轮换算法**（`scripts/daily_card.py` 与 `js/card.js` 中的 `buildCardOrder` / `cardForDate` **必须完全一致**）：
 
 1. 读 `data/knowledge_cards.json`；
 2. 按 `categories` 顺序对卡片「轮转发牌」，得到 72 张的播放顺序（相邻两天一定来自不同类别）；
@@ -131,7 +134,7 @@
 | 通道 | 作用 | 失效后果 |
 |---|---|---|
 | `.github/workflows/daily-card.yml`（每天 08:00 北京时间） | 跑脚本 → 写 `data/daily_cards.json` → 提交推送，记录期号与连续更新天数 | 页面仍按日期自行推算，只是底部状态显示「云端最近一次记录 …」 |
-| `index.html` 内 JS | 用同一套算法在浏览器里算出当天的卡 | 不会失效（纯本地计算） |
+| `js/card.js` | 用同一套算法在浏览器里算出当天的卡 | 不会失效（纯本地计算） |
 
 因此**云端 Action 挂了页面也不会停在旧内容**——这是刻意设计，不是兜底妥协。
 
@@ -200,7 +203,7 @@ python scripts/daily_card.py --write              # 生成当天记录
 - **动效**：统一曲线 `cubic-bezier(0.22, 1, 0.36, 1)`；只动 `transform` / `opacity`；滚动进入用 IntersectionObserver 只播一次；标语区用一个 `requestAnimationFrame` 节流的滚动监听逐字点亮；`prefers-reduced-motion` 下全部降级为纯透明度或无动效。
 - **状态**：链接与按钮有 hover / active（`scale(0.98)`）与 `:focus-visible` 描边；加载时显示与版式同形的骨架；数据加载失败在卡片内写明原因，不弹窗。
 
-改完 `index.html` 后，离线单文件版要一起重建：把 `data/` 三个 JSON 以 `<script id="offline-data">`、`offline-cards`、`offline-cardlog`（`type="application/json"`）内联到主 `<script>` 之前即可。
+改完 `index.html`、`css/` 或 `js/` 后，离线单文件版要一起重建：运行 `python scripts/build_offline.py`。脚本会把每个 `<link rel="stylesheet" href="./css/*.css">` 内联为 `<style>`、每个 `<script defer src="./js/*.js">` 内联为 `<script>`，再把 `data/` 三个 JSON 以 `<script id="offline-data">`、`offline-cards`、`offline-cardlog`（`type="application/json"`）注入到第一个代码脚本之前。`--check` 只比较是否需要重建（0=最新，1=已过期，2=构建出错）。
 ## 3D 拆解页（hall-thruster.html）
 
 独立的三栏交互页：左侧部件清单（26 件）、中间三维舞台、右侧部件详情与整机参数，底部是四条操作引导。所有几何由 Three.js 代码生成，不加载任何外部模型文件；**比例尺 1 场景单位 = 50 mm**。

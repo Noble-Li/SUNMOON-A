@@ -1,0 +1,112 @@
+/* === 跟踪项目台账：工具条、筛选、可排序表头、粘性首列 === */
+  .tr-tools { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2) var(--s3); margin-bottom: var(--s3); }
+  .tr-filter { position: relative; display: flex; align-items: center; flex: 1 1 240px; max-width: 400px; min-width: 0; }
+  .tr-filter-ico { position: absolute; left: var(--s3); color: var(--ink-3); pointer-events: none; }
+  .tr-filter input {
+    width: 100%; min-width: 0; height: 36px; margin: 0;
+    padding: var(--s2) var(--s6) var(--s2) calc(var(--s6) + var(--s1));
+    border: 1px solid var(--line); border-radius: var(--radius);
+    background: var(--paper); color: var(--ink);
+    font: inherit; font-size: var(--fs-15); line-height: 20px;
+    -webkit-appearance: none; appearance: none;
+    transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+  }
+  .tr-filter input::placeholder { color: var(--ink-3); opacity: 1; }
+  .tr-filter input::-webkit-search-cancel-button, .tr-filter input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
+  .tr-filter input:hover { border-color: var(--ink-3); }
+  .tr-filter input:focus { outline: none; border-color: var(--ink-3); }
+  .tr-filter input:focus-visible { box-shadow: var(--focus-ring); border-color: var(--ink-3); }
+  .tr-clear {
+    position: absolute; right: var(--s1); display: inline-flex; align-items: center; justify-content: center;
+    width: 28px; height: 28px; padding: 0; border: 0; border-radius: var(--radius);
+    background: transparent; color: var(--ink-3); font-size: var(--fs-17); line-height: 1; cursor: pointer;
+    transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  .tr-clear:hover { color: var(--ink); background: var(--surface); }
+  .tr-count { margin: 0 0 0 auto; font-size: var(--fs-12); line-height: 18px; color: var(--ink-3);
+    letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .tr-count.is-filtered { color: var(--ink-2); }
+
+  /* 滚动容器同时承担纵向与横向滚动：表头吸顶、窄屏首列吸左 */
+  .table-wrap { position: relative; overflow: auto; max-height: 72vh; max-height: 72dvh;
+    border-bottom: 1px solid var(--line); overscroll-behavior: contain; }
+  .table-wrap:focus-visible { box-shadow: var(--focus-ring); }
+
+  .tracked-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed;
+    font-size: var(--fs-13); line-height: 21px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tr-col-id { width: 64px; }
+  .tr-col-name { width: 22%; }
+  .tr-col-buyer { width: 15%; }
+  .tr-col-amount { width: 14%; }
+  .tr-col-status { width: 12%; }
+  .tr-col-next { width: auto; }
+
+  .tracked-table thead th {
+    position: sticky; top: 0; z-index: 2; padding: 0; background: var(--paper);
+    border-bottom: 1px solid var(--line); text-align: left; vertical-align: bottom;
+  }
+  .tr-sort {
+    display: inline-flex; align-items: center; gap: var(--s1);
+    padding: var(--s2) var(--s4) var(--s2) 0; margin: 0; border: 0; border-radius: var(--radius);
+    background: transparent; color: var(--ink-3); font: inherit;
+    font-size: var(--fs-12); line-height: 18px; font-weight: var(--fw-semibold); letter-spacing: 0.04em;
+    white-space: nowrap; cursor: pointer;
+    transition: color var(--dur) var(--ease), transform var(--dur-fast) var(--ease);
+  }
+  .tr-sort:hover { color: var(--ink); }
+  .tr-sort:active { transform: translateY(1px); }
+  .tr-th-amount .tr-sort { justify-content: flex-end; width: 100%; }
+  .tr-ind { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; flex: none;
+    opacity: 0.4; transition: opacity var(--dur) var(--ease), color var(--dur) var(--ease); }
+  .tr-ind::before, .tr-ind::after { content: ""; width: 0; height: 0; border-left: 3px solid transparent; border-right: 3px solid transparent; }
+  .tr-ind::before { border-bottom: 4px solid currentColor; }
+  .tr-ind::after { border-top: 4px solid currentColor; }
+  .tr-sort:hover .tr-ind { opacity: 0.8; }
+  .tr-th[aria-sort="ascending"] .tr-sort, .tr-th[aria-sort="descending"] .tr-sort { color: var(--ink); }
+  .tr-th[aria-sort="ascending"] .tr-ind, .tr-th[aria-sort="descending"] .tr-ind { opacity: 1; color: var(--ink); }
+  .tr-th[aria-sort="ascending"] .tr-ind::after { display: none; }
+  .tr-th[aria-sort="descending"] .tr-ind::before { display: none; }
+
+  .tracked-table tbody tr { transition: background-color var(--dur) var(--ease); }
+  .tracked-table tbody tr:not(.tr-empty):not(.tr-skel-row):hover { background: var(--surface); }
+  .tracked-table td { padding: var(--s3) var(--s4) var(--s3) 0; border-bottom: 1px solid var(--line-2);
+    vertical-align: top; text-align: left; overflow-wrap: anywhere; }
+  .tracked-table tbody tr:last-child td { border-bottom: 0; }
+  .tracked-table th:last-child .tr-sort, .tracked-table td:last-child { padding-right: 0; }
+
+  .tracked-id { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: var(--fs-12); line-height: 21px; font-weight: var(--fw-semibold); color: var(--ink-2); white-space: nowrap; }
+  .tr-name { font-weight: var(--fw-medium); color: var(--ink); }
+  .tr-buyer { color: var(--ink-2); }
+  .tracked-table td.tr-amount { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .tracked-table th.tr-th-amount { text-align: right; }
+  .tr-status { color: var(--ink-2); }
+  .tr-status.is-active { color: var(--accent); font-weight: var(--fw-semibold); }
+  .tr-dash { color: var(--ink-3); font-weight: var(--fw-regular); }
+  .tr-next { color: var(--ink-2); }
+
+  .tr-empty td { padding: var(--s5) 0; text-align: left !important; color: var(--ink-3); font-size: var(--fs-13); line-height: 22px; }
+  .tr-skel-row td { padding: var(--s3) 0; }
+  .tr-skel-row .skeleton { padding: 0; }
+
+  /* 720px 以下：表格保持表格语义，横向滚动，首列固定 */
+  @media (max-width: 719px) {
+    .tr-filter { max-width: none; flex-basis: 100%; }
+    .tr-count { margin-left: 0; }
+    .table-wrap { max-height: 68vh; }
+    .tracked-table { min-width: 856px; }
+    .tr-col-id { width: 60px; }
+    .tr-col-name { width: 204px; }
+    .tr-col-buyer { width: 128px; }
+    .tr-col-amount { width: 132px; }
+    .tr-col-status { width: 110px; }
+    .tr-col-next { width: 222px; }
+    .tracked-table thead th:first-child, .tracked-table tbody td:first-child {
+      position: sticky; left: 0; z-index: 1; background: var(--paper); padding-left: var(--s3);
+      border-right: 1px solid var(--line);
+      transition: background-color var(--dur) var(--ease);
+    }
+    .tracked-table thead th:first-child { z-index: 3; }
+    .tracked-table tbody tr:not(.tr-empty):not(.tr-skel-row):hover td:first-child { background: var(--surface); }
+    .tracked-table thead th:last-child .tr-sort, .tracked-table td:last-child { padding-right: var(--s3); }
+  }

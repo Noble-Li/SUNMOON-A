@@ -1,0 +1,55 @@
+/* SUNMOON-A design tokens. Raw palette and scale values live here. */
+:root {
+  --paper: #FFFFFF;
+  --surface: #F7F7F8;
+  --ink: #111214;
+  --ink-2: #4B4F56;
+  --ink-3: #6E737B;
+  --line: #E4E5E7;
+  --line-2: #F0F1F2;
+  --accent: #0F4C81;
+  --accent-ink: #0B3A62;
+  --accent-soft: #EEF3F8;
+  --danger-ink: #A61B12;
+
+  --fs-12: 12px;
+  --fs-13: 13px;
+  --fs-15: 15px;
+  --fs-17: 17px;
+  --fs-21: 21px;
+  --fs-28: 28px;
+  --fs-40: 40px;
+  --lh-tight: 1.25;
+  --lh-body: 1.6;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --s9: 96px;
+  --radius: 6px;
+  --measure: 68ch;
+  --container: 1080px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 120ms;
+  --dur: 200ms;
+  --focus-ring: 0 0 0 2px var(--paper), 0 0 0 4px var(--accent);
+
+  /* Legacy aliases retained for the section styles being migrated. */
+  --new-bg: var(--accent-soft);
+  --new-ink: var(--accent);
+  --none-bg: var(--surface);
+  --none-ink: var(--ink-3);
+  --back-bg: var(--surface);
+  --back-ink: var(--ink-2);
+  --warn-bg: var(--surface);
+  --warn-ink: var(--ink-2);
+  --warn-line: var(--line);
+}
