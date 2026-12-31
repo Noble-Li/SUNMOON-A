@@ -1,9 +1,15 @@
 {
-  "updated": "2026-12-30",
-  "streak": 15,
-  "issue": 66,
+  "updated": "2026-12-31",
+  "streak": 16,
+  "issue": 67,
   "total": 72,
   "days": [
+    {
+      "date": "2026-12-31",
+      "card_id": "K36",
+      "index": 66,
+      "issue": 67
+    },
     {
       "date": "2026-12-30",
       "card_id": "K19",
