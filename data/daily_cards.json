@@ -1,9 +1,15 @@
 {
-  "updated": "2027-01-01",
-  "streak": 17,
-  "issue": 68,
+  "updated": "2027-01-02",
+  "streak": 18,
+  "issue": 69,
   "total": 72,
   "days": [
+    {
+      "date": "2027-01-02",
+      "card_id": "K63",
+      "index": 68,
+      "issue": 69
+    },
     {
       "date": "2027-01-01",
       "card_id": "K45",
